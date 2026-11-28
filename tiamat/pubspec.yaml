@@ -14,7 +14,7 @@ dependencies:
 
   cupertino_icons: ^2.0.0
   widgetbook_annotation: ^3.11.0
-  dropdown_button2: ^4.0.0
+  dropdown_button2: ^2.3.9
   just_the_tooltip: ^0.0.12
   path: ^1.9.1
   dynamic_color: 
