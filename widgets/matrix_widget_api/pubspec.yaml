@@ -4,15 +4,15 @@ version: 1.0.0
 # repository: https://github.com/my_org/my_repo
 
 environment: 
-  sdk: '>=3.6.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
 resolution: workspace
 # Add regular dependencies here.
 dependencies:
-  path: ^1.9.0
+  path: ^1.9.1
   js_interop: ^0.0.1
-  js_interop_utils: ^1.0.9
-  web: ^1.1.1
+  js_interop_utils: ^1.1.1
+  web: ^1.1.2
 
 dev_dependencies:
-  lints: ^6.0.0
+  lints: ^6.1.0
 
