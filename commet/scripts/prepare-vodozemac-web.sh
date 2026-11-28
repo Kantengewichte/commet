@@ -42,7 +42,7 @@ fi
 # FRB's web build uses nightly's build-std support on CI.
 rustup toolchain install nightly --component rust-src --target wasm32-unknown-unknown
 
-git clone --depth 1 --branch 0.9.0 \
+git clone --depth 1 --branch 0.9.2 \
   https://github.com/famedly/dart-vodozemac.git "$VODOZEMAC_TMP/source"
 
 (
