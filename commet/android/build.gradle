@@ -16,7 +16,7 @@ subprojects {
                 project.plugins.hasPlugin("com.android.library")) {
             project.android {
                 compileSdkVersion 37
-                buildToolsVersion "37.0.2"
+                buildToolsVersion "37.0.0"
             }
         }
     }
