@@ -19,7 +19,7 @@ dependencies:
   path: ^1.9.1
   dynamic_color: 
     git: 
-      url: https://github.com/Airyzz/material-flutter-packages.git
+      url: https://github.com/Kantengewichte/material-flutter-packages-commet.git
       path: ./packages/dynamic_color
 
 dev_dependencies:

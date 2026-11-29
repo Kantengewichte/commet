@@ -318,10 +318,10 @@ packages:
     dependency: transitive
     description:
       name: csslib
-      sha256: "831883fb353c8bdc1d71979e5b342c7d88acfbc643113c14ae51e2442ea0f20f"
+      sha256: "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e"
       url: "https://pub.dev"
     source: hosted
-    version: "0.17.3"
+    version: "1.0.2"
   cupertino_icons:
     dependency: transitive
     description:
@@ -439,10 +439,10 @@ packages:
     description:
       path: "packages/dynamic_color"
       ref: HEAD
-      resolved-ref: f8a2817197fb68bac47bd1067152c46a4ab56cab
-      url: "https://github.com/Airyzz/material-flutter-packages.git"
+      resolved-ref: "56e8a380f93a6103ab659ba02ad02dbf28c56969"
+      url: "https://github.com/Kantengewichte/material-flutter-packages-commet.git"
     source: git
-    version: "1.7.0"
+    version: "2.1.0"
   equatable:
     dependency: transitive
     description:
@@ -644,8 +644,8 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "1a2539aa10047b557f590abe21e8a5be0a93be70"
-      url: "https://github.com/commetchat/flutter_html.git"
+      resolved-ref: "4053a42eeaeb4a382f1ce497efff7250fdc3016f"
+      url: "https://github.com/Kantengewichte/flutter_html-commet.git"
     source: git
     version: "3.0.0-beta.2"
   flutter_inappwebview:
@@ -962,10 +962,10 @@ packages:
     dependency: transitive
     description:
       name: html
-      sha256: "3a7812d5bcd2894edf53dfaf8cd640876cf6cef50a8f238745c8b8120ea74d3a"
+      sha256: "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.4"
+    version: "0.15.7"
   html_unescape:
     dependency: transitive
     description:
@@ -1256,10 +1256,18 @@ packages:
     dependency: transitive
     description:
       name: livekit_client
-      sha256: c63211bd5073b308417de2b048809c156f50cb5bda02713150478742be2a1bc1
+      sha256: d13e2d38f0795c416f65c3e2decb03e451d48bf03baa4c8225c8a8baa8b470ca
       url: "https://pub.dev"
     source: hosted
-    version: "2.13.2"
+    version: "2.14.0"
+  livekit_ffi:
+    dependency: transitive
+    description:
+      name: livekit_ffi
+      sha256: c107a4c63d5c2a37f878bf9af7582238e12dec69f3041c80193dd6a2ccb2c694
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.15.0"
   logger:
     dependency: transitive
     description:
@@ -1313,20 +1321,20 @@ packages:
     dependency: transitive
     description:
       path: "."
-      ref: "upstream-15.0.0"
-      resolved-ref: bcb85a42c1b9405f6e7bd420a4b02ab9bcf955fe
-      url: "https://github.com/commetchat/matrix-dart-sdk.git"
+      ref: commet
+      resolved-ref: bf8883374e614f18c39db6a06819299c5e8cebf4
+      url: "https://github.com/Kantengewichte/matrix-dart-sdk-commet.git"
     source: git
     version: "15.0.0"
   matrix_dart_sdk_drift_db:
     dependency: transitive
     description:
       path: "."
-      ref: "sdk-update-15.0.0"
-      resolved-ref: "735424661b3bba1b9139862dcce5480f64902c21"
-      url: "https://github.com/commetchat/matrix-dart-sdk-drift-db.git"
+      ref: commet
+      resolved-ref: "66d0bed367e4dcfb2859ca10e37bbc1b56656951"
+      url: "https://github.com/Kantengewichte/matrix-dart-sdk-drift-db-commet.git"
     source: git
-    version: "0.0.1"
+    version: "0.0.2"
   media_kit:
     dependency: transitive
     description:
@@ -1850,10 +1858,10 @@ packages:
     dependency: transitive
     description:
       name: sdp_transform
-      sha256: "73e412a5279a5c2de74001535208e20fff88f225c9a4571af0f7146202755e45"
+      sha256: "8bf8144bb612ff308896eb665a5045e2551038ebfbd3bc067969653dce7f1c90"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.2"
+    version: "0.4.0"
   shared_preferences:
     dependency: transitive
     description:
@@ -2202,10 +2210,10 @@ packages:
     dependency: transitive
     description:
       name: universal_html
-      sha256: "56536254004e24d9d8cfdb7dbbf09b74cf8df96729f38a2f5c238163e3d58971"
+      sha256: c0bcae5c733c60f26c7dfc88b10b0fd27cbcc45cb7492311cdaa6067e21c9cd4
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.4"
+    version: "2.3.0"
   universal_io:
     dependency: transitive
     description:
