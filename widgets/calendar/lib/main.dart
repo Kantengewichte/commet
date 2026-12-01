@@ -8,7 +8,7 @@ import 'package:commet_calendar_widget/calendar_view_month.dart';
 import 'package:commet_calendar_widget/calendar_view_week.dart';
 import 'package:commet_calendar_widget/event_editor.dart';
 import 'package:commet_calendar_widget/rfc8984.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:matrix_widget_api/matrix_widget_api.dart';
 import 'package:tiamat/config/config.dart';
@@ -37,6 +37,7 @@ class CalendarWidgetApp extends StatelessWidget {
       theme: themeBrightness == Brightness.dark
           ? ThemeDark.theme
           : ThemeLight.theme,
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child),
       home: IframeCalendarWidgetView(parameters: parameters),
     );
   }
