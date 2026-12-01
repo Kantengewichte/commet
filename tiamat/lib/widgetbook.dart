@@ -9,7 +9,7 @@ import 'dart:io' show Platform;
 import 'widgetbook.directories.g.dart';
 
 void main() {
-  runApp(WidgetbookApp());
+  flutter_material.runApp(WidgetbookApp());
 }
 
 @widgetbook.App()
