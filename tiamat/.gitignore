@@ -9,7 +9,6 @@
 .history
 .svn/
 *.g.dart
-lib/widgetbook.dart
 migrate_working_dir/
 
 # IntelliJ related
