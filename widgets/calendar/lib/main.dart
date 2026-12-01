@@ -37,8 +37,9 @@ class CalendarWidgetApp extends StatelessWidget {
       theme: themeBrightness == Brightness.dark
           ? ThemeDark.theme
           : ThemeLight.theme,
-      builder: (context, child) => MaterialUiCompatibilityBridge(child: child),
-      builder: (context, child) => MaterialUiCompatibilityBridge(child: child),
+      builder: (context, child) => MaterialUiCompatibilityBridge(
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: IframeCalendarWidgetView(parameters: parameters),
     );
   }
@@ -226,42 +227,7 @@ class _CalendarWidgetViewState extends State<CalendarWidgetView> {
 
   @override
   Widget build(BuildContext context) {
-    var theme = Theme.of(context);
-    var extensions = theme.extensions.values.toList();
-
-    extensions.addAll(
-      [
-        WeekViewThemeData(
-          weekDayTileColor: theme.colorScheme.surfaceContainerLow,
-          weekDayTextColor: Colors.red,
-          hourLineColor: Colors.red,
-          halfHourLineColor: Colors.red,
-          quarterHourLineColor: Colors.red,
-          liveIndicatorColor: Colors.red,
-          pageBackgroundColor: Colors.red,
-          headerIconColor: Colors.red,
-          headerTextColor: Colors.red,
-          headerBackgroundColor: Colors.red,
-          timelineTextColor: theme.colorScheme.onSurface,
-          borderColor: Colors.transparent,
-          verticalLinesColor: theme.colorScheme.surfaceContainerLow,
-        ),
-        DayViewThemeData(
-            hourLineColor: Colors.red,
-            halfHourLineColor: Colors.red,
-            quarterHourLineColor: Colors.red,
-            pageBackgroundColor: Colors.red,
-            liveIndicatorColor: Colors.red,
-            headerIconColor: Colors.red,
-            headerTextColor: Colors.red,
-            headerBackgroundColor: Colors.red,
-            timelineTextColor: theme.colorScheme.onSurface),
-      ],
-    );
-
-    return Theme(
-      data: theme.copyWith(extensions: extensions),
-      child: Material(
+    return Material(
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -318,7 +284,6 @@ class _CalendarWidgetViewState extends State<CalendarWidgetView> {
               ),
           ],
         ),
-      ),
     ); // CalendarViewMonth(calendar: calendar);
   }
 }
