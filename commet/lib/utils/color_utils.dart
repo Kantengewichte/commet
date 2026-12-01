@@ -1,3 +1,5 @@
+import 'dart:ui' show Brightness, Color;
+
 import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart' as material_ui;
 
