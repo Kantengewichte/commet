@@ -14,6 +14,7 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^2.0.0
+  widgetbook: ^3.25.0
   widgetbook_annotation: ^3.11.0
   dropdown_button2: ^2.3.9
   just_the_tooltip: ^0.0.12
@@ -24,7 +25,7 @@ dependencies:
       path: ./packages/dynamic_color
 
 dev_dependencies:
-  widgetbook: ^3.25.0
+  widgetbook_generator: ^3.24.0
   build_runner: ^2.17.1
   flutter_lints: ^6.0.0
 
@@ -45,4 +46,3 @@ flutter:
         - asset: assets/font/roboto/Roboto-Regular.ttf
         - asset: assets/font/roboto/Roboto-Bold.ttf
           weight: 700
-
