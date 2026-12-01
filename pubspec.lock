@@ -439,7 +439,7 @@ packages:
     description:
       path: "packages/dynamic_color"
       ref: HEAD
-      resolved-ref: "56e8a380f93a6103ab659ba02ad02dbf28c56969"
+      resolved-ref: "2151fbd6fa38c9d30e07ecd1b1c377407036d5f6"
       url: "https://github.com/Kantengewichte/material-flutter-packages-commet.git"
     source: git
     version: "2.1.0"
@@ -644,7 +644,7 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "4053a42eeaeb4a382f1ce497efff7250fdc3016f"
+      resolved-ref: "6c66abf1c0f73f0f8de3792299d4cc4b46f49585"
       url: "https://github.com/Kantengewichte/flutter_html-commet.git"
     source: git
     version: "3.0.0-beta.2"
