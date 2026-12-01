@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tiamat/config/style/theme_extensions.dart';
 import 'package:tiamat/utils.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
-import 'package:flutter/material.dart' as m;
+import 'package:material_ui/material_ui.dart' as m;
 import './text.dart' as tiamat;
 
 @UseCase(name: 'Default', type: ImageButton)

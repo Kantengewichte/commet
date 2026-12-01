@@ -17,12 +17,12 @@ index f139440b..08f505b4 100644
 +++ b/commet/android/settings.gradle
 @@ -20,7 +20,7 @@ plugins {
      id "dev.flutter.flutter-plugin-loader" version "1.0.0" // apply true
-     id "com.android.application" version "9.5.0" apply false
+     id "com.android.application" version "9.5.1" apply false
      // START: FlutterFire Configuration
 -    // id "com.google.gms.google-services" version "4.3.10" apply false
 +    id "com.google.gms.google-services" version "4.3.10" apply false
      // END: FlutterFire Configuration
-     id "org.jetbrains.kotlin.android" version "2.4.10" apply false
+     id "org.jetbrains.kotlin.android" version "2.4.21" apply false
  }
 diff --git a/commet/lib/client/components/push_notification/android/firebase_push_notifier.dart b/commet/lib/client/components/push_notification/android/firebase_push_notifier.dart
 index 0c39f98f..a53c381c 100644
@@ -85,10 +85,10 @@ index e16377db..298f41e7 100644
    ## ---- Putting some extra lines in here to help git with the diff
    ## ---- Probably good to keep this stuff at the bottom of the list
    ## Begin Google Services Dependencies
--  #firebase_core: ^2.30.0
--  #firebase_messaging: ^14.7.10
-+  firebase_core: ^2.30.0
-+  firebase_messaging: ^14.7.10
+-  #firebase_core: ^5.2.0
+-  #firebase_messaging: ^17.1.0
++  firebase_core: ^5.2.0
++  firebase_messaging: ^17.1.0
    ## End Google Services Dependencies
    ## ----
    ## ----

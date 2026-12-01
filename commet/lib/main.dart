@@ -43,7 +43,7 @@ import 'package:commet/utils/update_checker.dart';
 import 'package:commet/utils/window_management.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -54,9 +54,7 @@ import 'package:provider/provider.dart';
 import 'package:receive_intent/receive_intent.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:tiamat/config/style/theme_changer.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:tiamat/config/style/theme_dark.dart';
-import 'package:desktop_webview_window/desktop_webview_window.dart';
 import 'package:tiamat/tiamat.dart' as tiamat;
 
 final GlobalKey<NavigatorState> navigator = GlobalKey();
@@ -117,14 +115,12 @@ void bubble() async {
       theme: initialTheme,
       navigatorKey: navigator,
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      builder: (context, child) => Provider<ClientManager>(
-        create: (context) => clientManager!,
-        child: child,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => MaterialUiCompatibilityBridge(
+        child: Provider<ClientManager>(
+          create: (context) => clientManager!,
+          child: child,
+        ),
       ),
       home: BubblePage(
         clientManager!,
@@ -141,10 +137,6 @@ void main(List<String> args) async {
 
   if (args.contains("--unifiedpush-bg")) {
     unifiedPushEntry();
-    return;
-  }
-
-  if (runWebViewTitleBarWidget(args)) {
     return;
   }
 
@@ -414,9 +406,11 @@ class App extends StatelessWidget {
                       preferences.showPerformanceOverlay.value,
                   debugShowCheckedModeBanner: false,
                   navigatorKey: navigator,
-                  builder: (context, child) => Provider<ClientManager>(
-                    create: (context) => clientManager,
-                    child: child,
+                  builder: (context, child) => MaterialUiCompatibilityBridge(
+                    child: Provider<ClientManager>(
+                      create: (context) => clientManager,
+                      child: child,
+                    ),
                   ),
                   home: AppView(
                     clientManager: clientManager,
