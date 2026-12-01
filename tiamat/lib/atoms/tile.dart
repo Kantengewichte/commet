@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tiamat/atoms/foundation.dart';
 import 'package:tiamat/atoms/glass_tile.dart';
 import 'package:tiamat/config/style/theme_extensions.dart';
