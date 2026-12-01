@@ -24,6 +24,7 @@ dependencies:
       path: ./packages/dynamic_color
 
 dev_dependencies:
+  widgetbook: ^3.25.0
   build_runner: ^2.17.1
   flutter_lints: ^6.0.0
 
