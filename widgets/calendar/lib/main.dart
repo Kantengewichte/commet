@@ -38,6 +38,7 @@ class CalendarWidgetApp extends StatelessWidget {
           ? ThemeDark.theme
           : ThemeLight.theme,
       builder: (context, child) => MaterialUiCompatibilityBridge(child: child),
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child),
       home: IframeCalendarWidgetView(parameters: parameters),
     );
   }
