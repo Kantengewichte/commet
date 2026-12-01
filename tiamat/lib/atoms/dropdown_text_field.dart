@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 import 'package:tiamat/atoms/text.dart';
 import 'package:tiamat/config/config.dart';
@@ -120,7 +121,7 @@ class DropdownTextFieldState extends State<DropdownTextField> {
                   selectedItemBuilder: (context) {
                     return _items.mapIndexed<Widget>((value, index) {
                       if (index == _items.length - 1) {
-                        return DropdownMenuItem(
+                        return flutter_material.DropdownMenuItem(
                           alignment: Alignment.centerLeft,
                           value: value,
                           child: SizedBox(
@@ -134,7 +135,7 @@ class DropdownTextFieldState extends State<DropdownTextField> {
                               )),
                         );
                       }
-                      return DropdownMenuItem(
+                      return flutter_material.DropdownMenuItem(
                         alignment: Alignment.centerLeft,
                         value: value,
                         child: SizedBox(
@@ -146,7 +147,7 @@ class DropdownTextFieldState extends State<DropdownTextField> {
                   items: _items
                       .mapIndexed<DropdownMenuItem<String>>((value, index) {
                     if (index == _items.length - 1) {
-                      return DropdownMenuItem(
+                      return flutter_material.DropdownMenuItem(
                         alignment: Alignment.centerLeft,
                         value: value,
                         child: SizedBox(
@@ -156,7 +157,7 @@ class DropdownTextFieldState extends State<DropdownTextField> {
                                 : widget.editableEntryPlaceholder)),
                       );
                     }
-                    return DropdownMenuItem(
+                    return flutter_material.DropdownMenuItem(
                       alignment: Alignment.centerLeft,
                       value: value,
                       child: SizedBox(
