@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as flutter_material;
 import 'package:tiamat/config/config.dart';
 import 'package:tiamat/config/style/theme_dark.dart';
 import 'package:tiamat/config/style/theme_light.dart';
@@ -6,7 +6,6 @@ import 'package:tiamat/config/style/theme_you.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 import 'dart:io' show Platform;
-// Import the generated directories variable
 import 'widgetbook.directories.g.dart';
 
 void main() {
@@ -14,26 +13,31 @@ void main() {
 }
 
 @widgetbook.App()
-class WidgetbookApp extends StatelessWidget {
-  WidgetbookApp({Key? key}) : super(key: key);
+class WidgetbookApp extends flutter_material.StatelessWidget {
+  WidgetbookApp({super.key});
 
   final ThemeAddon themes = MaterialThemeAddon(themes: [
-    WidgetbookTheme(name: "Dark", data: ThemeDark.theme),
     WidgetbookTheme(
-        name: "Dark (Glass)",
-        data: ThemeDark.theme
-            .copyWith(extensions: [GlassSettings(), ThemeSettings()])),
-    WidgetbookTheme(name: "Light", data: ThemeLight.theme),
+      name: "Dark",
+      data: flutter_material.ThemeData.dark(),
+    ),
     WidgetbookTheme(
-        name: "Light (Glass)",
-        data: ThemeLight.theme
-            .copyWith(extensions: [GlassSettings(), ThemeSettings()])),
+      name: "Dark (Glass)",
+      data: flutter_material.ThemeData.dark(),
+    ),
+    WidgetbookTheme(
+      name: "Light",
+      data: flutter_material.ThemeData.light(),
+    ),
+    WidgetbookTheme(
+      name: "Light (Glass)",
+      data: flutter_material.ThemeData.light(),
+    ),
   ]);
 
   @override
-  Widget build(BuildContext context) {
+  flutter_material.Widget build(flutter_material.BuildContext context) {
     return Widgetbook.material(
-      // Use the generated directories variable
       directories: directories,
       addons: [themes],
     );
