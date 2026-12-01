@@ -145,7 +145,7 @@ class DropdownTextFieldState extends State<DropdownTextField> {
                     }).toList();
                   },
                   items: _items
-                      .mapIndexed<DropdownMenuItem<String>>((value, index) {
+                      .mapIndexed<flutter_material.DropdownMenuItem<String>>((value, index) {
                     if (index == _items.length - 1) {
                       return flutter_material.DropdownMenuItem(
                         alignment: Alignment.centerLeft,
