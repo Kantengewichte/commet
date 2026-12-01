@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart' as flutter_material;
 import 'package:material_ui/material_ui.dart';
 
 class DropdownSelector<T> extends StatelessWidget {
@@ -46,7 +47,7 @@ class DropdownSelector<T> extends StatelessWidget {
                         bottomLeft: Radius.circular(10)),
                     color: Theme.of(context).colorScheme.surfaceContainerHigh)),
             items: items.map((value) {
-              return DropdownMenuItem(
+              return flutter_material.DropdownMenuItem(
                 alignment: Alignment.centerLeft,
                 value: value,
                 child: SizedBox(
