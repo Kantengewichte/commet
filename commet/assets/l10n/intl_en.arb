@@ -3163,5 +3163,269 @@
         "description": "Error shown when browser push notifications could not be enabled",
         "type": "text",
         "placeholders": {}
-    }
+    },
+    "promptConfirmationUnblockUser": "Are you sure you want to unblock the user `{user}`?",
+    "@promptConfirmationUnblockUser": {
+        "description": "Confirmation text shown before unblocking a user",
+        "type": "text",
+        "placeholders": {"user":{}}
+    },
+    "labelNoUsersBlocked": "You have not blocked anyone!",
+    "@labelNoUsersBlocked": {
+        "description": "Empty state shown when no accounts are blocked",
+        "type": "text",
+        "placeholders": {}
+    },
+    "headerBlockedAccounts": "Blocked Accounts",
+    "@headerBlockedAccounts": {
+        "description": "Header for the list of blocked accounts",
+        "type": "text",
+        "placeholders": {}
+    },
+    "promptUnblockTitle": "Unblock?",
+    "@promptUnblockTitle": {
+        "description": "Title of the unblock confirmation dialog",
+        "type": "text",
+        "placeholders": {}
+    },
+    "changeImageDialogTitle": "Change Image",
+    "@changeImageDialogTitle": {
+        "description": "Title for the dialog used to change an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "removeImagePrompt": "Remove Image",
+    "@removeImagePrompt": {
+        "description": "Button text for removing an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pickImagePrompt": "Pick Image",
+    "@pickImagePrompt": {
+        "description": "Button text for picking an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "confirmRemovePrompt": "Are you sure you want to remove this image?",
+    "@confirmRemovePrompt": {
+        "description": "Prompt text for confirming image removal",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emptyImagePrompt": "No image set",
+    "@emptyImagePrompt": {
+        "description": "Text shown when there is no image to display",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelMatrixPermissionsMentionRoomTitle": "Use @room mentions",
+    "@labelMatrixPermissionsMentionRoomTitle": {
+        "description": "Title for permission to use @room mentions",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelMatrixPermissionsMentionRoomDescription": "Allow use of '@room' to notify all members of the room",
+    "@labelMatrixPermissionsMentionRoomDescription": {
+        "description": "Description for permission to use @room mentions",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollQuestion": "Question",
+    "@pollQuestion": {
+        "description": "Label for the poll question field",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOpen": "Open Poll",
+    "@pollOpen": {
+        "description": "Poll type where voters can see results as they arrive",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollClosed": "Closed Poll",
+    "@pollClosed": {
+        "description": "Poll type where results are hidden until the poll ends",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOpenDescription": "Voters can see results as they come in",
+    "@pollOpenDescription": {
+        "description": "Description of an open poll",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollClosedDescription": "Votes are hidden until the poll ends",
+    "@pollClosedDescription": {
+        "description": "Description of a closed poll",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOption": "Option {number}",
+    "@pollOption": {
+        "description": "Label for a poll answer option",
+        "type": "text",
+        "placeholders": {"number":{}}
+    },
+    "pollAllowMultipleAnswers": "Allow multiple answers",
+    "@pollAllowMultipleAnswers": {
+        "description": "Setting that allows voters to select multiple poll answers",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollAddOption": "Add Option",
+    "@pollAddOption": {
+        "description": "Button to add another poll option",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollMissingQuestion": "Poll must have a question",
+    "@pollMissingQuestion": {
+        "description": "Validation error shown when the poll question is empty",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollBlankOption": "Poll cannot have a blank option",
+    "@pollBlankOption": {
+        "description": "Validation error shown when a poll option is empty",
+        "type": "text",
+        "placeholders": {}
+    },
+    "loginForgotPassword": "Forgot password?",
+    "@loginForgotPassword": {
+        "description": "Link to the password reset flow",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackSourceTitle": "Select pack source",
+    "@emojiPackSourceTitle": {
+        "description": "Header for selecting an emoji pack import source",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackEnterUrl": "Enter URL",
+    "@emojiPackEnterUrl": {
+        "description": "Placeholder for the emoji pack URL field",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackSupportedSources": "Supports: sgnl:// and signal.art",
+    "@emojiPackSupportedSources": {
+        "description": "Hint listing supported Signal sticker pack URL formats",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackProxyNotice": "Request will be proxied via {proxyUrl}",
+    "@emojiPackProxyNotice": {
+        "description": "Notice showing which proxy is used to fetch a Signal sticker pack",
+        "type": "text",
+        "placeholders": {"proxyUrl":{}}
+    },
+    "emojiPackSelectFiles": "Select Files",
+    "@emojiPackSelectFiles": {
+        "description": "Button to select local emoji pack files",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackName": "Pack Name",
+    "@emojiPackName": {
+        "description": "Label for the imported emoji pack name",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackOptional": "Optional:",
+    "@emojiPackOptional": {
+        "description": "Label introducing optional emoji pack settings",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackPrefix": "Prefix",
+    "@emojiPackPrefix": {
+        "description": "Label for an optional emoji name prefix",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackOverrideName": "Override Name",
+    "@emojiPackOverrideName": {
+        "description": "Label for overriding imported emoji names",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackImportCount": "Import {count} Emoticons!",
+    "@emojiPackImportCount": {
+        "description": "Button to import the selected emoticons",
+        "type": "text",
+        "placeholders": {"count":{}}
+    },
+    "widgetPermissionCustomEvents": "Custom Events",
+    "@widgetPermissionCustomEvents": {
+        "description": "Name of the custom events widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCustomEventsDescription": "Send and receive custom event data",
+    "@widgetPermissionCustomEventsDescription": {
+        "description": "Description of the custom events permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionMedia": "Media",
+    "@widgetPermissionMedia": {
+        "description": "Name of the media widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionMediaDescription": "Upload and download files from your homeserver",
+    "@widgetPermissionMediaDescription": {
+        "description": "Description of the media permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionReadRoom": "Read Room Information",
+    "@widgetPermissionReadRoom": {
+        "description": "Name of the read room information widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionReadRoomDescription": "Read information about the current room state, such as name and members",
+    "@widgetPermissionReadRoomDescription": {
+        "description": "Description of the read room information permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionManageChat": "Manage Chat",
+    "@widgetPermissionManageChat": {
+        "description": "Name of the manage chat widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionManageChatDescription": "Read, send and delete messages in this room",
+    "@widgetPermissionManageChatDescription": {
+        "description": "Description of the manage chat permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionAdminPowers": "Admin Powers",
+    "@widgetPermissionAdminPowers": {
+        "description": "Name of the admin powers widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionAdminPowersDescription": "Change permissions and user roles / power levels.\\nAdditional confirmation will be asked later, when the widget attempts to make changes",
+    "@widgetPermissionAdminPowersDescription": {
+        "description": "Description of the admin powers permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCalls": "Call Permissions",
+    "@widgetPermissionCalls": {
+        "description": "Name of the call permissions widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCallsDescription": "Make, manage and join calls",
+    "@widgetPermissionCallsDescription": {
+        "description": "Description of the call permissions group",
+        "type": "text",
+        "placeholders": {}
+    },
 }
