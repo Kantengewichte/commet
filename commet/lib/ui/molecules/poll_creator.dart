@@ -54,8 +54,14 @@ class _PollCreatorState extends State<PollCreator> {
                     ? Intl.message("Open Poll", name: "pollOpen")
                     : Intl.message("Closed Poll", name: "pollClosed");
                 var descriptor = item
-                    ? Intl.message("Voters can see results as they come in", name: "pollOpenDescription")
-                    : Intl.message("Votes are hidden until the poll ends", name: "pollClosedDescription");
+                    ? Intl.message(
+                        "Voters can see results as they come in",
+                        name: "pollOpenDescription",
+                      )
+                    : Intl.message(
+                        "Votes are hidden until the poll ends",
+                        name: "pollClosedDescription",
+                      );
                 return Padding(
                   padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
                   child: Column(
@@ -128,7 +134,12 @@ class _PollCreatorState extends State<PollCreator> {
                 Flexible(
                   child: CheckboxListTile(
                     dense: true,
-                    title: tiamat.Text(Intl.message("Allow multiple answers", name: "pollAllowMultipleAnswers")),
+                    title: tiamat.Text(
+                      Intl.message(
+                        "Allow multiple answers",
+                        name: "pollAllowMultipleAnswers",
+                      ),
+                    ),
                     value: multiAnswer,
                     controlAffinity: ListTileControlAffinity.leading,
                     onChanged: (value) {
@@ -141,7 +152,9 @@ class _PollCreatorState extends State<PollCreator> {
                   ),
                 ),
                 TextButton.icon(
-                  label: Text(Intl.message("Add Option", name: "pollAddOption")),
+                  label: Text(
+                    Intl.message("Add Option", name: "pollAddOption"),
+                  ),
                   onPressed: () {
                     setState(() {
                       options.add(TextEditingController());

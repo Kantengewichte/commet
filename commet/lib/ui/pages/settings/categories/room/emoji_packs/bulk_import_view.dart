@@ -299,7 +299,10 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                       Flexible(
                         child: tiamat.TextInput(
                           controller: _emotePrefixEditor,
-                          label: Intl.message("Prefix", name: "emojiPackPrefix"),
+                          label: Intl.message(
+                            "Prefix",
+                            name: "emojiPackPrefix",
+                          ),
                           maxLines: 1,
                         ),
                       ),
@@ -307,7 +310,10 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                       Flexible(
                         child: tiamat.TextInput(
                           controller: _overrideNameEditor,
-                          label: Intl.message("Override Name", name: "emojiPackOverrideName"),
+                          label: Intl.message(
+                            "Override Name",
+                            name: "emojiPackOverrideName",
+                          ),
                           maxLines: 1,
                         ),
                       ),
@@ -324,10 +330,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
 
   Widget sourceSelection() {
     return Panel(
-      header: Intl.message(
-        "Select pack source",
-        name: "emojiPackSourceTitle",
-      ),
+      header: Intl.message("Select pack source", name: "emojiPackSourceTitle"),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -323,7 +323,9 @@ class _LoginPageViewState extends State<LoginPageView> {
               context,
               PasswordResetPage(homeserver: _homeserverTextField.text),
             ),
-            child: Text(Intl.message('Forgot password?', name: 'loginForgotPassword')), 
+            child: Text(
+              Intl.message('Forgot password?', name: 'loginForgotPassword'),
+            ),
           ),
         ),
       ],

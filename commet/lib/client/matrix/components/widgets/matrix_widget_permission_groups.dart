@@ -105,7 +105,10 @@ class MatrixWidgetPermissionGroup {
       permissions: List.empty(growable: true),
       icon: Icons.code,
       severity: WidgetPermissionSeverity.low,
-      description: Intl.message("Send and receive custom event data", name: "widgetPermissionCustomEventsDescription"),
+      description: Intl.message(
+        "Send and receive custom event data",
+        name: "widgetPermissionCustomEventsDescription",
+      ),
     );
 
     List<MatrixWidgetCapabilityString> ungrouped = List.empty(growable: true);
@@ -158,7 +161,10 @@ class MatrixWidgetPermissionGroup {
   static MatrixWidgetPermissionGroup media() {
     return MatrixWidgetPermissionGroup(
       name: Intl.message("Media", name: "widgetPermissionMedia"),
-      description: Intl.message("Upload and download files from your homeserver", name: "widgetPermissionMediaDescription"),
+      description: Intl.message(
+        "Upload and download files from your homeserver",
+        name: "widgetPermissionMediaDescription",
+      ),
       severity: WidgetPermissionSeverity.low,
       defaultValue: true,
       icon: Icons.file_copy_rounded,
@@ -171,8 +177,14 @@ class MatrixWidgetPermissionGroup {
 
   static MatrixWidgetPermissionGroup readRoomInformation() {
     return MatrixWidgetPermissionGroup(
-      name: Intl.message("Read Room Information", name: "widgetPermissionReadRoom"),
-      description: Intl.message("Read information about the current room state, such as name and members", name: "widgetPermissionReadRoomDescription"),
+      name: Intl.message(
+        "Read Room Information",
+        name: "widgetPermissionReadRoom",
+      ),
+      description: Intl.message(
+        "Read information about the current room state, such as name and members",
+        name: "widgetPermissionReadRoomDescription",
+      ),
       severity: WidgetPermissionSeverity.low,
       defaultValue: true,
       icon: Icons.tag,
@@ -189,7 +201,10 @@ class MatrixWidgetPermissionGroup {
   static MatrixWidgetPermissionGroup modifyChats() {
     return MatrixWidgetPermissionGroup(
       name: Intl.message("Manage Chat", name: "widgetPermissionManageChat"),
-      description: Intl.message("Read, send and delete messages in this room", name: "widgetPermissionManageChatDescription"),
+      description: Intl.message(
+        "Read, send and delete messages in this room",
+        name: "widgetPermissionManageChatDescription",
+      ),
       defaultValue: false,
       icon: Icons.message_rounded,
       severity: WidgetPermissionSeverity.high,
@@ -207,7 +222,10 @@ class MatrixWidgetPermissionGroup {
   static MatrixWidgetPermissionGroup adminPowers() {
     return MatrixWidgetPermissionGroup(
       name: Intl.message("Admin Powers", name: "widgetPermissionAdminPowers"),
-      description: Intl.message("Change permissions and user roles / power levels.\nAdditional confirmation will be asked later, when the widget attempts to make changes", name: "widgetPermissionAdminPowersDescription"),
+      description: Intl.message(
+        "Change permissions and user roles / power levels.\nAdditional confirmation will be asked later, when the widget attempts to make changes",
+        name: "widgetPermissionAdminPowersDescription",
+      ),
       defaultValue: true,
       icon: Icons.security,
       severity: WidgetPermissionSeverity.mild,
@@ -220,7 +238,10 @@ class MatrixWidgetPermissionGroup {
   static MatrixWidgetPermissionGroup callPermissions() {
     return MatrixWidgetPermissionGroup(
       name: Intl.message("Call Permissions", name: "widgetPermissionCalls"),
-      description: Intl.message("Make, manage and join calls", name: "widgetPermissionCallsDescription"),
+      description: Intl.message(
+        "Make, manage and join calls",
+        name: "widgetPermissionCallsDescription",
+      ),
       icon: Icons.call_rounded,
       defaultValue: true,
       severity: WidgetPermissionSeverity.mild,
