@@ -7,6 +7,7 @@ import 'package:commet/utils/emoji/unicode_emoji.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:signal_sticker_api/signal_sticker_api.dart';
 import 'package:tiamat/atoms/panel.dart';
@@ -234,7 +235,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
               padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
               child: tiamat.Button(
                 isLoading: !loadingFinished,
-                text: "Import ${names!.length} Emoticons!",
+                text: Intl.message("Import {count} Emoticons!", name: "emojiPackImportCount", args: [names!.length],) ,
                 onTap: () {
                   if (canCreatePack()) {
                     var finalNames = names!
@@ -279,12 +280,12 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                 children: [
                   tiamat.TextInput(
                     controller: _packNameEditor,
-                    label: "Pack Name",
+                    label: Intl.message("Pack Name", name: "emojiPackName"),
                     maxLines: 1,
                   ),
                   const Padding(
                     padding: EdgeInsets.all(8.0),
-                    child: tiamat.Text.labelLow("Optional:"),
+                    child: tiamat.Text.labelLow(Intl.message("Optional:", name: "emojiPackOptional")),
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -292,7 +293,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                       Flexible(
                         child: tiamat.TextInput(
                           controller: _emotePrefixEditor,
-                          label: "Prefix",
+                          label: Intl.message("Prefix", name: "emojiPackPrefix"),
                           maxLines: 1,
                         ),
                       ),
@@ -300,7 +301,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                       Flexible(
                         child: tiamat.TextInput(
                           controller: _overrideNameEditor,
-                          label: "Override Name",
+                          label: Intl.message("Override Name", name: "emojiPackOverrideName"),
                           maxLines: 1,
                         ),
                       ),
@@ -317,12 +318,12 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
 
   Widget sourceSelection() {
     return Panel(
-      header: "Select pack source",
+      header: Intl.message("Select pack source", name: "emojiPackSourceTitle"),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           tiamat.TextInput(
-            placeholder: "Enter URL",
+            placeholder: Intl.message("Enter URL", name: "emojiPackEnterUrl"),
             controller: _controller,
             maxLines: 1,
           ),
@@ -330,11 +331,11 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Flexible(
-                child: tiamat.Text.labelLow("Supports: sgnl:// and signal.art"),
+                child: tiamat.Text.labelLow(Intl.message("Supports: sgnl:// and signal.art", name: "emojiPackSupportedSources")),
               ),
               Flexible(
                 child: tiamat.Text.labelLow(
-                  "Request will be proxied via ${preferences.proxyUrl.value}",
+                  Intl.message("Request will be proxied via {proxyUrl}", name: "emojiPackProxyNotice", args: [preferences.proxyUrl.value]),
                 ),
               ),
             ],
@@ -359,7 +360,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
               ],
             ),
           ),
-          tiamat.Button(text: "Select Files", onTap: pickFolder),
+          tiamat.Button(text: Intl.message("Select Files", name: "emojiPackSelectFiles"), onTap: pickFolder),
         ],
       ),
     );
