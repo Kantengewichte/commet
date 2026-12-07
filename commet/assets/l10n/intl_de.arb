@@ -3601,5 +3601,4 @@
         "description": "Description of the call permissions group",
         "type": "text",
         "placeholders": {}
-    },
-}
+    }}
