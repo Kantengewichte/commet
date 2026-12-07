@@ -50,7 +50,9 @@ class _PollCreatorState extends State<PollCreator> {
                 }
               },
               itemBuilder: (item) {
-                var msg = item ? Intl.message("Open Poll", name: "pollOpen") : Intl.message("Closed Poll", name: "pollClosed");
+                var msg = item
+                    ? Intl.message("Open Poll", name: "pollOpen")
+                    : Intl.message("Closed Poll", name: "pollClosed");
                 var descriptor = item
                     ? Intl.message("Voters can see results as they come in", name: "pollOpenDescription")
                     : Intl.message("Votes are hidden until the poll ends", name: "pollClosedDescription");
@@ -102,7 +104,11 @@ class _PollCreatorState extends State<PollCreator> {
                                           : null,
                                     ),
                                     border: const OutlineInputBorder(),
-                                    labelText: Intl.message("Option {number}", name: "pollOption", args: [i + 1]),
+                                    labelText: Intl.message(
+                                      "Option {number}",
+                                      name: "pollOption",
+                                      args: [i + 1],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -156,7 +162,10 @@ class _PollCreatorState extends State<PollCreator> {
                 String question = questionController.text;
                 if (question.isEmpty) {
                   setState(() {
-                    errorMessage = Intl.message("Poll must have a question", name: "pollMissingQuestion");
+                    errorMessage = Intl.message(
+                      "Poll must have a question",
+                      name: "pollMissingQuestion",
+                    );
                   });
                   return;
                 }
@@ -166,7 +175,10 @@ class _PollCreatorState extends State<PollCreator> {
                 for (var controller in options) {
                   if (controller.text.trim().isEmpty) {
                     setState(() {
-                      errorMessage = Intl.message("Poll cannot have a blank option", name: "pollBlankOption");
+                      errorMessage = Intl.message(
+                        "Poll cannot have a blank option",
+                        name: "pollBlankOption",
+                      );
                     });
                     return;
                   }
