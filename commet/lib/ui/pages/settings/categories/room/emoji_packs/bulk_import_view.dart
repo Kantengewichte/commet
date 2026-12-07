@@ -287,7 +287,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                     label: Intl.message("Pack Name", name: "emojiPackName"),
                     maxLines: 1,
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.all(8.0),
                     child: tiamat.Text.labelLow(
                       Intl.message("Optional:", name: "emojiPackOptional"),
@@ -342,7 +342,7 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Flexible(
+              Flexible(
                 child: tiamat.Text.labelLow(
                   Intl.message(
                     "Supports: sgnl:// and signal.art",
