@@ -3337,5 +3337,269 @@
         "description": "Error shown when browser push notifications could not be enabled",
         "type": "text",
         "placeholders": {}
-    }
+    },
+    "promptConfirmationUnblockUser": "Möchtest du den Benutzer `{user}` wirklich entblockieren?",
+    "@promptConfirmationUnblockUser": {
+        "description": "Confirmation text shown before unblocking a user",
+        "type": "text",
+        "placeholders": {"user":{}}
+    },
+    "labelNoUsersBlocked": "Du hast niemanden blockiert!",
+    "@labelNoUsersBlocked": {
+        "description": "Empty state shown when no accounts are blocked",
+        "type": "text",
+        "placeholders": {}
+    },
+    "headerBlockedAccounts": "Blockierte Konten",
+    "@headerBlockedAccounts": {
+        "description": "Header for the list of blocked accounts",
+        "type": "text",
+        "placeholders": {}
+    },
+    "promptUnblockTitle": "Entblockieren?",
+    "@promptUnblockTitle": {
+        "description": "Title of the unblock confirmation dialog",
+        "type": "text",
+        "placeholders": {}
+    },
+    "changeImageDialogTitle": "Bild ändern",
+    "@changeImageDialogTitle": {
+        "description": "Title for the dialog used to change an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "removeImagePrompt": "Bild entfernen",
+    "@removeImagePrompt": {
+        "description": "Button text for removing an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pickImagePrompt": "Bild auswählen",
+    "@pickImagePrompt": {
+        "description": "Button text for picking an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "confirmRemovePrompt": "Möchtest du dieses Bild wirklich entfernen?",
+    "@confirmRemovePrompt": {
+        "description": "Prompt text for confirming image removal",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emptyImagePrompt": "Kein Bild festgelegt",
+    "@emptyImagePrompt": {
+        "description": "Text shown when there is no image to display",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelMatrixPermissionsMentionRoomTitle": "@room-Erwähnungen verwenden",
+    "@labelMatrixPermissionsMentionRoomTitle": {
+        "description": "Title for permission to use @room mentions",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelMatrixPermissionsMentionRoomDescription": "Die Verwendung von '@room' erlauben, um alle Mitglieder des Raums zu benachrichtigen",
+    "@labelMatrixPermissionsMentionRoomDescription": {
+        "description": "Description for permission to use @room mentions",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollQuestion": "Frage",
+    "@pollQuestion": {
+        "description": "Label for the poll question field",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOpen": "Offene Umfrage",
+    "@pollOpen": {
+        "description": "Poll type where voters can see results as they arrive",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollClosed": "Geschlossene Umfrage",
+    "@pollClosed": {
+        "description": "Poll type where results are hidden until the poll ends",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOpenDescription": "Teilnehmende können die Ergebnisse live sehen",
+    "@pollOpenDescription": {
+        "description": "Description of an open poll",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollClosedDescription": "Die Stimmen bleiben bis zum Ende der Umfrage verborgen",
+    "@pollClosedDescription": {
+        "description": "Description of a closed poll",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOption": "Option {number}",
+    "@pollOption": {
+        "description": "Label for a poll answer option",
+        "type": "text",
+        "placeholders": {"number":{}}
+    },
+    "pollAllowMultipleAnswers": "Mehrere Antworten erlauben",
+    "@pollAllowMultipleAnswers": {
+        "description": "Setting that allows voters to select multiple poll answers",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollAddOption": "Option hinzufügen",
+    "@pollAddOption": {
+        "description": "Button to add another poll option",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollMissingQuestion": "Die Umfrage benötigt eine Frage",
+    "@pollMissingQuestion": {
+        "description": "Validation error shown when the poll question is empty",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollBlankOption": "Umfrageoptionen dürfen nicht leer sein",
+    "@pollBlankOption": {
+        "description": "Validation error shown when a poll option is empty",
+        "type": "text",
+        "placeholders": {}
+    },
+    "loginForgotPassword": "Passwort vergessen?",
+    "@loginForgotPassword": {
+        "description": "Link to the password reset flow",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackSourceTitle": "Quelle des Pakets auswählen",
+    "@emojiPackSourceTitle": {
+        "description": "Header for selecting an emoji pack import source",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackEnterUrl": "URL eingeben",
+    "@emojiPackEnterUrl": {
+        "description": "Placeholder for the emoji pack URL field",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackSupportedSources": "Unterstützt: sgnl:// und signal.art",
+    "@emojiPackSupportedSources": {
+        "description": "Hint listing supported Signal sticker pack URL formats",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackProxyNotice": "Die Anfrage wird über {proxyUrl} weitergeleitet",
+    "@emojiPackProxyNotice": {
+        "description": "Notice showing which proxy is used to fetch a Signal sticker pack",
+        "type": "text",
+        "placeholders": {"proxyUrl":{}}
+    },
+    "emojiPackSelectFiles": "Dateien auswählen",
+    "@emojiPackSelectFiles": {
+        "description": "Button to select local emoji pack files",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackName": "Paketname",
+    "@emojiPackName": {
+        "description": "Label for the imported emoji pack name",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackOptional": "Optional:",
+    "@emojiPackOptional": {
+        "description": "Label introducing optional emoji pack settings",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackPrefix": "Präfix",
+    "@emojiPackPrefix": {
+        "description": "Label for an optional emoji name prefix",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackOverrideName": "Name überschreiben",
+    "@emojiPackOverrideName": {
+        "description": "Label for overriding imported emoji names",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackImportCount": "{count} Emoticons importieren!",
+    "@emojiPackImportCount": {
+        "description": "Button to import the selected emoticons",
+        "type": "text",
+        "placeholders": {"count":{}}
+    },
+    "widgetPermissionCustomEvents": "Benutzerdefinierte Ereignisse",
+    "@widgetPermissionCustomEvents": {
+        "description": "Name of the custom events widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCustomEventsDescription": "Benutzerdefinierte Ereignisdaten senden und empfangen",
+    "@widgetPermissionCustomEventsDescription": {
+        "description": "Description of the custom events permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionMedia": "Medien",
+    "@widgetPermissionMedia": {
+        "description": "Name of the media widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionMediaDescription": "Dateien auf deinen Homeserver hochladen und von dort herunterladen",
+    "@widgetPermissionMediaDescription": {
+        "description": "Description of the media permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionReadRoom": "Rauminformationen lesen",
+    "@widgetPermissionReadRoom": {
+        "description": "Name of the read room information widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionReadRoomDescription": "Informationen über den aktuellen Raumstatus lesen, z. B. Name und Mitglieder",
+    "@widgetPermissionReadRoomDescription": {
+        "description": "Description of the read room information permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionManageChat": "Chat verwalten",
+    "@widgetPermissionManageChat": {
+        "description": "Name of the manage chat widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionManageChatDescription": "Nachrichten in diesem Raum lesen, senden und löschen",
+    "@widgetPermissionManageChatDescription": {
+        "description": "Description of the manage chat permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionAdminPowers": "Administratorrechte",
+    "@widgetPermissionAdminPowers": {
+        "description": "Name of the admin powers widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionAdminPowersDescription": "Berechtigungen und Benutzerrollen / Power-Level ändern.\\nWenn das Widget Änderungen vornehmen möchte, wird später eine zusätzliche Bestätigung angefordert",
+    "@widgetPermissionAdminPowersDescription": {
+        "description": "Description of the admin powers permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCalls": "Anrufberechtigungen",
+    "@widgetPermissionCalls": {
+        "description": "Name of the call permissions widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCallsDescription": "Anrufe tätigen, verwalten und ihnen beitreten",
+    "@widgetPermissionCallsDescription": {
+        "description": "Description of the call permissions group",
+        "type": "text",
+        "placeholders": {}
+    },
 }
