@@ -235,7 +235,11 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
               padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
               child: tiamat.Button(
                 isLoading: !loadingFinished,
-                text: Intl.message("Import {count} Emoticons!", name: "emojiPackImportCount", args: [names!.length],) ,
+                text: Intl.message(
+                  "Import {count} Emoticons!",
+                  name: "emojiPackImportCount",
+                  args: [names!.length],
+                ),
                 onTap: () {
                   if (canCreatePack()) {
                     var finalNames = names!
@@ -285,7 +289,9 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
                   ),
                   const Padding(
                     padding: EdgeInsets.all(8.0),
-                    child: tiamat.Text.labelLow(Intl.message("Optional:", name: "emojiPackOptional")),
+                    child: tiamat.Text.labelLow(
+                      Intl.message("Optional:", name: "emojiPackOptional"),
+                    ),
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -318,7 +324,10 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
 
   Widget sourceSelection() {
     return Panel(
-      header: Intl.message("Select pack source", name: "emojiPackSourceTitle"),
+      header: Intl.message(
+        "Select pack source",
+        name: "emojiPackSourceTitle",
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -331,11 +340,20 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Flexible(
-                child: tiamat.Text.labelLow(Intl.message("Supports: sgnl:// and signal.art", name: "emojiPackSupportedSources")),
+                child: tiamat.Text.labelLow(
+                  Intl.message(
+                    "Supports: sgnl:// and signal.art",
+                    name: "emojiPackSupportedSources",
+                  ),
+                ),
               ),
               Flexible(
                 child: tiamat.Text.labelLow(
-                  Intl.message("Request will be proxied via {proxyUrl}", name: "emojiPackProxyNotice", args: [preferences.proxyUrl.value]),
+                  Intl.message(
+                    "Request will be proxied via {proxyUrl}",
+                    name: "emojiPackProxyNotice",
+                    args: [preferences.proxyUrl.value],
+                  ),
                 ),
               ),
             ],
@@ -360,7 +378,10 @@ class _EmoticonBulkImportDialogState extends State<EmoticonBulkImportDialog> {
               ],
             ),
           ),
-          tiamat.Button(text: Intl.message("Select Files", name: "emojiPackSelectFiles"), onTap: pickFolder),
+          tiamat.Button(
+            text: Intl.message("Select Files", name: "emojiPackSelectFiles"),
+            onTap: pickFolder,
+          ),
         ],
       ),
     );
