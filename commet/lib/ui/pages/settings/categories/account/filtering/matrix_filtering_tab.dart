@@ -93,7 +93,7 @@ class _MatrixFilteringSettingsTabState
             await AdaptiveDialog.confirmation(
               context,
               prompt: promptConfirmationUnblockUser(userId),
-              title: "Unblock?",
+              title: Intl.message("Unblock?", name: "promptUnblockTitle"),
             )) {
           await widget.client.unblockUser(userId);
         }
