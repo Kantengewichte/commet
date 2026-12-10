@@ -1389,7 +1389,7 @@
         "type": "text",
         "placeholders": {}
     },
-    "labelMatrixPermissionsRoomDeleteMessagesDescription": "rmöglicht es dem Benutzer, von anderen gesendete Nachrichten zu löschen",
+    "labelMatrixPermissionsRoomDeleteMessagesDescription": "Ermöglicht es dem Benutzer, von anderen gesendete Nachrichten zu löschen",
     "@labelMatrixPermissionsRoomDeleteMessagesDescription": {
         "description": "Describes the permission to delete messages",
         "type": "text",
