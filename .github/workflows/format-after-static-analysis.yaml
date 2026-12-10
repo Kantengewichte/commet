@@ -78,7 +78,7 @@ jobs:
           script: |
             const issue_number = Number(process.env.PR_NUMBER);
             const marker = '<!-- commet-format-approval -->';
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}?pr=${issue_number}`;
             const body = [
               marker,
               '### Formatting changes need approval',
