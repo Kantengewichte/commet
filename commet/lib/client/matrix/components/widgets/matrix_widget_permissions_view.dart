@@ -56,7 +56,11 @@ class _MatrixWidgetPermissionsViewState
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: tiamat.Text.label(
-                  Intl.message("'{name}' would like permission to do the following actions on your behalf:", name: "widgetPermissionRequestIntro", args: [widget.runner.info.name]),
+                  Intl.message(
+                    "'{name}' would like permission to do the following actions on your behalf:",
+                    name: "widgetPermissionRequestIntro",
+                    args: [widget.runner.info.name],
+                  ),
                 ),
               ),
               buildGroups(),
@@ -75,7 +79,12 @@ class _MatrixWidgetPermissionsViewState
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    tiamat.Text.labelLow(Intl.message("Remember choices:", name: "widgetPermissionRememberChoices")),
+                    tiamat.Text.labelLow(
+                      Intl.message(
+                        "Remember choices:",
+                        name: "widgetPermissionRememberChoices",
+                      ),
+                    ),
                     tiamat.Switch(
                       state: rememberChoice,
                       onChanged: (value) {
@@ -91,7 +100,10 @@ class _MatrixWidgetPermissionsViewState
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: tiamat.Text.labelLow(
-                    Intl.message("Some permissions will not be granted, the widget may not function as intended", name: "widgetPermissionPartialWarning"),
+                    Intl.message(
+                      "Some permissions will not be granted, the widget may not function as intended",
+                      name: "widgetPermissionPartialWarning",
+                    ),
                   ),
                 ),
               tiamat.Button(
@@ -253,7 +265,11 @@ class _MatrixWidgetPermissionsViewState
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              tiamat.Text.labelLow(capability.eventType == null ? capability.raw : capability.localizedEventType),
+              tiamat.Text.labelLow(
+                capability.eventType == null
+                    ? capability.raw
+                    : capability.localizedEventType,
+              ),
               if (capability.eventType != null)
                 tiamat.Text.tiny(capability.localizedDescription),
             ],

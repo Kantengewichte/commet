@@ -47,7 +47,11 @@ class RoomMemberList extends StatefulWidget {
               ErrorUtils.tryRun(context, () async {
                 var role = await AdaptiveDialog.pickOne(
                   context,
-                  title: Intl.message("Pick Role for {user}", name: "memberActionPickRole", args: [userDisplayName]),
+                  title: Intl.message(
+                    "Pick Role for {user}",
+                    name: "memberActionPickRole",
+                    args: [userDisplayName],
+                  ),
                   items: room.availableRoles,
                   itemBuilder: (context, item, callback) {
                     return SizedBox(
@@ -98,7 +102,11 @@ class RoomMemberList extends StatefulWidget {
             onPressed: () async {
               if (await AdaptiveDialog.confirmation(
                     context,
-                    prompt: Intl.message("Are you sure you want to kick {user} from the room?", name: "memberConfirmKick", args: [userDisplayName]),
+                    prompt: Intl.message(
+                      "Are you sure you want to kick {user} from the room?",
+                      name: "memberConfirmKick",
+                      args: [userDisplayName],
+                    ),
                   ) ==
                   true) {
                 ErrorUtils.tryRun(context, () async {
@@ -116,7 +124,11 @@ class RoomMemberList extends StatefulWidget {
             onPressed: () async {
               if (await AdaptiveDialog.confirmation(
                     context,
-                    prompt: Intl.message("Are you sure you want to ban {user} from the room?", name: "memberConfirmBan", args: [userDisplayName]),
+                    prompt: Intl.message(
+                      "Are you sure you want to ban {user} from the room?",
+                      name: "memberConfirmBan",
+                      args: [userDisplayName],
+                    ),
                   ) ==
                   true) {
                 ErrorUtils.tryRun(context, () async {

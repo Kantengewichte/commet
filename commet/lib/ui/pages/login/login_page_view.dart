@@ -261,7 +261,11 @@ class _LoginPageViewState extends State<LoginPageView> {
                   ),
                 if (defaultSso != null)
                   tiamat.Button.secondary(
-                    text: Intl.message("Login with {provider}", name: "loginWithProvider", args: [defaultSso.name]),
+                    text: Intl.message(
+                      "Login with {provider}",
+                      name: "loginWithProvider",
+                      args: [defaultSso.name],
+                    ),
                     onTap: () => {widget.doSsoLogin?.call(defaultSso!)},
                   ),
                 if (ssoFlows != null)
@@ -282,7 +286,13 @@ class _LoginPageViewState extends State<LoginPageView> {
                                       ? Image(image: e.icon!)
                                       : null,
                                 ),
-                                label: Text(Intl.message("Continue with {provider}", name: "loginContinueWithProvider", args: [e.name])),
+                                label: Text(
+                                  Intl.message(
+                                    "Continue with {provider}",
+                                    name: "loginContinueWithProvider",
+                                    args: [e.name],
+                                  ),
+                                ),
                                 onPressed: () => widget.doSsoLogin?.call(e),
                               ),
                             )

@@ -15,10 +15,22 @@ class MatrixWidgetCapabilityString {
   });
 
   String get localizedEventType => switch (eventType) {
-    "m.room.encryption" => Intl.message("Room encryption", name: "widgetEventRoomEncryption"),
-    "m.room.server_acl" => Intl.message("Server access control list", name: "widgetEventServerAcl"),
-    "m.room.tombstone" => Intl.message("Room replacement", name: "widgetEventTombstone"),
-    "m.room.canonical_alias" => Intl.message("Canonical room alias", name: "widgetEventCanonicalAlias"),
+    "m.room.encryption" => Intl.message(
+      "Room encryption",
+      name: "widgetEventRoomEncryption",
+    ),
+    "m.room.server_acl" => Intl.message(
+      "Server access control list",
+      name: "widgetEventServerAcl",
+    ),
+    "m.room.tombstone" => Intl.message(
+      "Room replacement",
+      name: "widgetEventTombstone",
+    ),
+    "m.room.canonical_alias" => Intl.message(
+      "Canonical room alias",
+      name: "widgetEventCanonicalAlias",
+    ),
     _ => eventType ?? raw,
   };
 

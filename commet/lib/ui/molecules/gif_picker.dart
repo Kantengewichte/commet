@@ -36,7 +36,8 @@ class GifPicker extends StatefulWidget {
   @override
   State<GifPicker> createState() => _GifPickerState();
 
-  static String get promptSearchGif => Intl.message("Search GIF", name: "promptSearchGif");
+  static String get promptSearchGif =>
+      Intl.message("Search GIF", name: "promptSearchGif");
 
   static String get promptUnfavoriteGif => Intl.message(
     "Unfavorite GIF",

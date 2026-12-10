@@ -829,7 +829,10 @@ class UserProfileViewState extends State<UserProfileView> {
                       onTap: (_) async {
                         var hexCode = await AdaptiveDialog.textPrompt(
                           context,
-                          title: Intl.message("Enter Color Code", name: "userProfileEnterColorCode"),
+                          title: Intl.message(
+                            "Enter Color Code",
+                            name: "userProfileEnterColorCode",
+                          ),
                           hintText: "#FFFFFF",
                         );
                         if (hexCode != null) {
