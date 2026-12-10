@@ -20,8 +20,7 @@ void notificationSyncCallbackDispatcher() {
     Log.prefix = 'notification-worker';
 
     try {
-      await initNecessary(isBackgroundNotificationWorker: true);
-      await NotificationManager.notifierLoading;
+      await preferences.init();
 
       final manager = BackgroundNotificationsManager2(null);
       await manager.init();
