@@ -652,6 +652,7 @@ class MatrixRoom extends Room {
         'org.matrix.msc4075.rtc.notification',
         'org.matrix.msc4310.rtc.decline',
         'org.matrix.msc3381.poll.response',
+        'org.matrix.msc3381.poll.end',
         'm.space.parent',
       };
       if (hiddenEventTypes.contains(event.type)) {
