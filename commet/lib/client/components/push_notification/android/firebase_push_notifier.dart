@@ -78,7 +78,10 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
     notificationSyncUniqueName,
     notificationSyncTaskName,
     constraints: Constraints(networkType: NetworkType.connected),
-    existingWorkPolicy: ExistingWorkPolicy.append,
+    // The queue is durable in SharedPreferences. Replace any previous unique
+    // work chain so a failed predecessor cannot cancel this sync request.
+    // The new worker drains every event in the persistent queue.
+    existingWorkPolicy: ExistingWorkPolicy.replace,
     backoffPolicy: BackoffPolicy.exponential,
     backoffPolicyDelay: const Duration(seconds: 10),
     tag: notificationSyncUniqueName,
