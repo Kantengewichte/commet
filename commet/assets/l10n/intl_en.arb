@@ -3629,5 +3629,11 @@
         "description": "Localized label for the permissionEventDescription UI text",
         "type": "text",
         "placeholders": {"eventType": {}}
+    },
+    "labelSettingsTabFiltering": "Content Filtering",
+    "@labelSettingsTabFiltering": {
+        "description": "Label for the Content Filtering settings page",
+        "type": "text",
+        "placeholders": {}
     }
 }
