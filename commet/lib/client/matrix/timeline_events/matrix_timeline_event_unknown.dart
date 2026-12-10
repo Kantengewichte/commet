@@ -171,3 +171,11 @@ class MatrixTimelineEventUnknown extends MatrixTimelineEvent
   @override
   bool get showSenderAvatar => false;
 }
+
+
+class MatrixTimelineEventHidden extends MatrixTimelineEvent implements TimelineEventUnknown {
+  MatrixTimelineEventHidden(super.event, {required super.client});
+
+  @override
+  String get plainTextBody => '';
+}
