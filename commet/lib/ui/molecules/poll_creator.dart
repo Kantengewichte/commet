@@ -31,6 +31,7 @@ class _PollCreatorState extends State<PollCreator> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            tiamat.Text.title(Intl.message("Create Poll", name: "pollCreateTitle")),
             TextField(
               controller: questionController,
               decoration: InputDecoration(
@@ -166,7 +167,7 @@ class _PollCreatorState extends State<PollCreator> {
             if (errorMessage != null) tiamat.Text.error(errorMessage!),
             SizedBox(height: 12),
             tiamat.Button(
-              text: "Create",
+              text: Intl.message("Create", name: "pollCreateAction"),
               onTap: () async {
                 setState(() {
                   errorMessage = null;
