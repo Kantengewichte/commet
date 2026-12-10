@@ -41,6 +41,26 @@ class NotificationManager {
   static Future<void> showSyncingNotification() async {
     if (!PlatformUtils.isAndroid) return;
     final plugin = FlutterLocalNotificationsPlugin();
+    final channelName = Intl.message(
+      'Background updates',
+      name: 'notificationBackgroundUpdates',
+    );
+    final channelDescription = Intl.message(
+      'Manages tasks in the background.',
+      name: 'notificationBackgroundUpdatesDescription',
+    );
+    await plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(
+          AndroidNotificationChannel(
+            _syncingChannelId,
+            channelName,
+            description: channelDescription,
+            importance: Importance.low,
+          ),
+        );
     await plugin.show(
       _syncingNotificationId,
       Intl.message('Syncing messages', name: 'notificationSyncingMessages'),
@@ -48,11 +68,8 @@ class NotificationManager {
       NotificationDetails(
         android: AndroidNotificationDetails(
           _syncingChannelId,
-          Intl.message('Background updates', name: 'notificationBackgroundUpdates'),
-          channelDescription: Intl.message(
-            'Manages tasks in the background.',
-            name: 'notificationBackgroundUpdatesDescription',
-          ),
+          channelName,
+          channelDescription: channelDescription,
           category: AndroidNotificationCategory.service,
           ongoing: true,
           silent: true,
