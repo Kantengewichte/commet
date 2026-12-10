@@ -427,26 +427,26 @@ class _MatrixRoomPermissionsPageState extends State<MatrixRoomPermissionsPage> {
             ))
               continue;
 
+            final eventLabels = {
+              "m.room.encryption": Intl.message(
+                "Room encryption",
+                name: "permissionRoomEncryption",
+              ),
+              "m.room.server_acl": Intl.message(
+                "Server access control list",
+                name: "permissionServerAcl",
+              ),
+              "m.room.tombstone": Intl.message(
+                "Room replacement",
+                name: "permissionRoomTombstone",
+              ),
+              "m.room.canonical_alias": Intl.message(
+                "Canonical room alias",
+                name: "permissionCanonicalAlias",
+              ),
+            };
+            final eventLabel = eventLabels[entry.key] ?? entry.key;
             permissions.add(
-              final eventLabels = {
-                "m.room.encryption": Intl.message(
-                  "Room encryption",
-                  name: "permissionRoomEncryption",
-                ),
-                "m.room.server_acl": Intl.message(
-                  "Server access control list",
-                  name: "permissionServerAcl",
-                ),
-                "m.room.tombstone": Intl.message(
-                  "Room replacement",
-                  name: "permissionRoomTombstone",
-                ),
-                "m.room.canonical_alias": Intl.message(
-                  "Canonical room alias",
-                  name: "permissionCanonicalAlias",
-                ),
-              };
-              final eventLabel = eventLabels[entry.key] ?? entry.key;
               MatrixRoomPermissionEntry(
                 key: entry.key,
                 title: eventLabel,
