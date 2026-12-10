@@ -21,7 +21,6 @@ class BackgroundNotificationsManager2 {
   Timer? shutdownTimer;
 
   List<Map<String, dynamic>> queue = List.empty(growable: true);
-  final Map<String, int> _retryAttempts = {};
   bool _isFlushing = false;
 
   Future<void> init() async {
@@ -85,14 +84,14 @@ class BackgroundNotificationsManager2 {
         try {
           await handleMessage(entry);
           queue.removeAt(0);
-          _retryAttempts.remove(key);
           await preferences.removePendingNotificationEvent(
             entry["room_id"] as String,
             entry["event_id"] as String,
           );
         } catch (e, s) {
-          Log.w("Notification sync failed; retaining event for retry: $key");
+          Log.w("Notification sync failed; retaining event for WorkManager retry: $key");
           Log.onError(e, s);
+          rethrow;
 
           final attempt = (_retryAttempts[key] ?? 0) + 1;
           _retryAttempts[key] = attempt;
@@ -117,13 +116,12 @@ class BackgroundNotificationsManager2 {
     } finally {
       _isFlushing = false;
 
-      // onReceived may have appended an event while the worker was winding
-      // down. Restart the loop instead of stopping with work still pending.
-      if (queue.isNotEmpty) {
-        unawaited(flushQueueLoop());
-      } else {
-        Log.i("Notification queue drained; stopping background service");
-        instance?.stopSelf();
+      // Never discard pending work. WorkManager owns retries and starts a
+      // fresh isolate when the network is available again.
+      if (queue.isEmpty &&
+          preferences.getPendingNotificationEvents().isEmpty) {
+        Log.i("Notification queue drained");
+        await NotificationManager.cancelSyncingNotification();
       }
     }
   }
