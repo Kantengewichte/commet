@@ -358,8 +358,7 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
           break;
         }
 
-        if (type != TimelineEventWidgetDisplayType.hidden ||
-            preferences.developerMode.value) {
+        if (type != TimelineEventWidgetDisplayType.hidden) {
           count += 1;
           if (bodies.length < maxBodies) {
             bodies.add(event.plainTextBody);
