@@ -468,7 +468,8 @@ class _MatrixRoomPermissionsPageState extends State<MatrixRoomPermissionsPage> {
                 key: entry.key,
                 title: eventLabels[entry.key] ?? entry.key,
                 keyParent: "events",
-                description: eventDescriptions[entry.key] ??
+                description:
+                    eventDescriptions[entry.key] ??
                     Intl.message(
                       "Allows the user to send events of type '{eventType}'.",
                       name: "permissionEventDescription",

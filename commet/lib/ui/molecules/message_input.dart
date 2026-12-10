@@ -1071,7 +1071,10 @@ class MessageInputState extends State<MessageInput> {
                               var createArgs =
                                   await AdaptiveDialog.show<PollCreateArgs>(
                                     context,
-                                    title: Intl.message("Create Poll", name: "pollCreateTitle"),
+                                    title: Intl.message(
+                                      "Create Poll",
+                                      name: "pollCreateTitle",
+                                    ),
                                     builder: (context) => PollCreator(),
                                   );
 
