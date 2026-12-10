@@ -201,10 +201,12 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
   }
 
   bool isEventTypeCollapsible(TimelineEventWidgetDisplayType eventType) {
-    // Hidden protocol events must not start or terminate collapsed groups.
-    // They are omitted from the timeline and must not suppress visible
-    // generic events in the same section.
-    const collapsibleTypes = [TimelineEventWidgetDisplayType.generic];
+    // Hidden protocol events are transparent to collapsed groups: they
+    // neither appear in the summary nor split adjacent visible state events.
+    const collapsibleTypes = [
+      TimelineEventWidgetDisplayType.generic,
+      TimelineEventWidgetDisplayType.hidden,
+    ];
 
     return collapsibleTypes.contains(eventType);
   }
