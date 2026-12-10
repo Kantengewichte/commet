@@ -16,29 +16,47 @@ class MatrixWidgetCapabilityString {
 
   String get localizedEventType => switch (eventType) {
     "m.room.encryption" => Intl.message(
-      "Room encryption",
+      "Enable room encryption",
       name: "widgetEventRoomEncryption",
     ),
     "m.room.server_acl" => Intl.message(
-      "Server access control list",
+      "Manage allowed servers",
       name: "widgetEventServerAcl",
     ),
     "m.room.tombstone" => Intl.message(
-      "Room replacement",
+      "Replace or retire the room",
       name: "widgetEventTombstone",
     ),
     "m.room.canonical_alias" => Intl.message(
-      "Canonical room alias",
+      "Set the primary room address",
       name: "widgetEventCanonicalAlias",
     ),
     _ => eventType ?? raw,
   };
 
-  String get localizedDescription => Intl.message(
-    "Allow the user to send events of type '{eventType}'",
-    name: "widgetPermissionEventDescription",
-    args: [localizedEventType],
-  );
+  String get localizedDescription => switch (eventType) {
+    "m.room.encryption" => Intl.message(
+      "Enables end-to-end encryption for the room. Once enabled, clients do not allow it to be turned off.",
+      name: "widgetEventRoomEncryptionDescription",
+    ),
+    "m.room.server_acl" => Intl.message(
+      "Controls which homeservers may participate in the room. Incorrect rules can block your own or other trusted servers.",
+      name: "widgetEventServerAclDescription",
+    ),
+    "m.room.tombstone" => Intl.message(
+      "Retires this room during an upgrade and directs users to its replacement room.",
+      name: "widgetEventTombstoneDescription",
+    ),
+    "m.room.canonical_alias" => Intl.message(
+      "Sets the room's primary human-readable address. The alias must already exist and point to this room.",
+      name: "widgetEventCanonicalAliasDescription",
+    ),
+    _ => Intl.message(
+      "Allow the user to send events of type '{eventType}'",
+      name: "widgetPermissionEventDescription",
+      args: [localizedEventType],
+    ),
+  };
 
   static MatrixWidgetCapabilityString parse(String name) {
     var split = name.split((":"));
