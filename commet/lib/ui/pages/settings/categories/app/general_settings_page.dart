@@ -33,9 +33,9 @@ class GeneralSettingsPageState extends State<GeneralSettingsPage> {
     proxyUrl,
     serviceName,
   ) => Intl.message(
-    "Enable use of $serviceName GIF search. Requests will be proxied via $proxyUrl",
+    "Enable use of {serviceName} GIF search. Requests will be proxied via {proxyUrl}",
     desc: "Explains that gifs will be fetched via proxy",
-    args: [proxyUrl, serviceName],
+    args: [serviceName, proxyUrl],
     name: "labelGifSearchDescriptionGeneric",
   );
 
