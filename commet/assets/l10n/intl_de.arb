@@ -3868,5 +3868,163 @@
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
+    },
+    "messageRoomAccessPublic": "Der Raum ist jetzt öffentlich zugänglich",
+    "@messageRoomAccessPublic": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessInvite": "Nur eingeladene Mitglieder können dem Raum beitreten",
+    "@messageRoomAccessInvite": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessKnock": "Benutzer können jetzt den Beitritt zum Raum anfragen",
+    "@messageRoomAccessKnock": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessRestricted": "Der Raumzugriff ist auf berechtigte Benutzer beschränkt",
+    "@messageRoomAccessRestricted": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessPrivate": "Der Raum ist jetzt privat",
+    "@messageRoomAccessPrivate": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessChanged": "Die Zugriffsregeln des Raums wurden geändert",
+    "@messageRoomAccessChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomHistoryVisibilityChanged": "Die Sichtbarkeit des Raumverlaufs wurde auf „{visibility}“ geändert",
+    "@messageRoomHistoryVisibilityChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "visibility": {}
+        }
+    },
+    "messageRoomGuestAccessAllowed": "Gäste dürfen dem Raum jetzt beitreten",
+    "@messageRoomGuestAccessAllowed": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomGuestAccessRestricted": "Der Gastzugriff ist jetzt eingeschränkt",
+    "@messageRoomGuestAccessRestricted": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomEncryptionEnabled": "Die Verschlüsselung des Raums wurde aktiviert",
+    "@messageRoomEncryptionEnabled": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomNameChangedTo": "Der Raumname wurde in „{name}“ geändert",
+    "@messageRoomNameChangedTo": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "messageRoomNameChanged": "Der Raumname wurde geändert",
+    "@messageRoomNameChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomTopicChangedTo": "Das Raumthema wurde in „{topic}“ geändert",
+    "@messageRoomTopicChangedTo": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "topic": {}
+        }
+    },
+    "messageRoomTopicChanged": "Das Raumthema wurde geändert",
+    "@messageRoomTopicChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAvatarChanged": "Das Raumavatar wurde geändert",
+    "@messageRoomAvatarChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageSpaceHierarchyUpdated": "Die übergeordnete Space-Beziehung wurde aktualisiert",
+    "@messageSpaceHierarchyUpdated": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messagePollResponseReceived": "Eine Umfrageantwort ist eingegangen",
+    "@messagePollResponseReceived": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallConnectionInformation": "Verbindungsinformationen für den Anruf",
+    "@messageCallConnectionInformation": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallNegotiation": "Anrufverhandlung",
+    "@messageCallNegotiation": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallAnswerSelected": "Die Anrufantwort wurde ausgewählt",
+    "@messageCallAnswerSelected": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallStreamMetadataUpdated": "Die Metadaten des Anrufstreams wurden aktualisiert",
+    "@messageCallStreamMetadataUpdated": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallParticipantUpdated": "Anruferinformationen wurden aktualisiert",
+    "@messageCallParticipantUpdated": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallNotificationReceived": "Anrufbenachrichtigung empfangen",
+    "@messageCallNotificationReceived": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallDeclined": "Anruf abgelehnt",
+    "@messageCallDeclined": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageUnsupportedEvent": "Nicht unterstütztes Ereignis ({type})",
+    "@messageUnsupportedEvent": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "type": {}
+        }
     }
 }
