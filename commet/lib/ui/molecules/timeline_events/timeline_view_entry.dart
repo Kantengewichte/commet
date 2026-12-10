@@ -317,9 +317,10 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
 
     if (redacted) return Container();
 
-    // Hidden protocol events must not leave an empty timeline row or date marker.
-    if (_widgetType == TimelineEventWidgetDisplayType.hidden &&
-        preferences.developerMode.value == false) {
+    // Protocol events classified as hidden must never create a timeline row.
+    // Developer mode can expose unknown events, but not protocol noise that
+    // this client deliberately suppresses.
+    if (_widgetType == TimelineEventWidgetDisplayType.hidden) {
       return const SizedBox.shrink();
     }
 
@@ -685,8 +686,7 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
       );
     }
 
-    if (preferences.developerMode.value == false &&
-        _widgetType == TimelineEventWidgetDisplayType.hidden) {
+    if (_widgetType == TimelineEventWidgetDisplayType.hidden) {
       return null;
     }
 
