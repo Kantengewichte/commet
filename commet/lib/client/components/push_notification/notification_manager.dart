@@ -64,7 +64,10 @@ class NotificationManager {
     await plugin.show(
       _syncingNotificationId,
       Intl.message('Syncing messages', name: 'notificationSyncingMessages'),
-      Intl.message('Fetching new messages…', name: 'notificationFetchingNewMessages'),
+      Intl.message(
+        'Fetching new messages…',
+        name: 'notificationFetchingNewMessages',
+      ),
       NotificationDetails(
         android: AndroidNotificationDetails(
           _syncingChannelId,

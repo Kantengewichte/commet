@@ -18,9 +18,9 @@ void notificationSyncCallbackDispatcher() {
     if (task != notificationSyncTaskName) return true;
 
     WidgetsFlutterBinding.ensureInitialized();
-  final locale = WidgetsBinding.instance.platformDispatcher.locale;
-  Intl.defaultLocale = locale.languageCode;
-  await initializeMessages(locale.languageCode);
+    final locale = WidgetsBinding.instance.platformDispatcher.locale;
+    Intl.defaultLocale = locale.languageCode;
+    await initializeMessages(locale.languageCode);
     isHeadless = true;
     Log.prefix = 'notification-worker';
 
