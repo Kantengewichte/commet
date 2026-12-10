@@ -3761,5 +3761,47 @@
         "description": "Title of the dialog for entering a custom profile color",
         "type": "text",
         "placeholders": {}
+    },
+    "imageDialogCancel": "Abbrechen",
+    "@imageDialogCancel": {
+        "description": "Localized label for the imageDialogCancel UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "inviteRecommended": "Empfohlen",
+    "@inviteRecommended": {
+        "description": "Localized label for the inviteRecommended UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionRoomEncryption": "Raumverschlüsselung",
+    "@permissionRoomEncryption": {
+        "description": "Localized label for the permissionRoomEncryption UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionServerAcl": "Server-Zugriffskontrollliste",
+    "@permissionServerAcl": {
+        "description": "Localized label for the permissionServerAcl UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionRoomTombstone": "Raumersetzung",
+    "@permissionRoomTombstone": {
+        "description": "Localized label for the permissionRoomTombstone UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionCanonicalAlias": "Kanonischer Raumalias",
+    "@permissionCanonicalAlias": {
+        "description": "Localized label for the permissionCanonicalAlias UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionEventDescription": "Dem Benutzer erlauben, Ereignisse des Typs '{eventType}' zu senden",
+    "@permissionEventDescription": {
+        "description": "Localized label for the permissionEventDescription UI text",
+        "type": "text",
+        "placeholders": {"eventType": {}}
     }
 }
