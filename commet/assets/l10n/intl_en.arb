@@ -3874,5 +3874,15 @@
         "description": "Notice shown when a poll has ended",
         "type": "text",
         "placeholders": {}
+    },
+    "timelineCollapsedMoreEvents": "{count, plural, one{and 1 more} other{and {count} more}}",
+    "@timelineCollapsedMoreEvents": {
+        "description": "Number of additional events summarized in a collapsed timeline group",
+        "type": "text",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }
