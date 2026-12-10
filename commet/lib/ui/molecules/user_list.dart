@@ -13,6 +13,7 @@ import 'package:commet/ui/navigation/adaptive_dialog.dart';
 import 'package:commet/ui/organisms/user_profile/user_profile.dart';
 import 'package:commet/utils/error_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import 'package:tiamat/tiamat.dart' as tiamat;
 
@@ -40,13 +41,13 @@ class RoomMemberList extends StatefulWidget {
       items: [
         if (room.permissions.canChangeRoles)
           tiamat.ContextMenuItem(
-            text: "Set Role",
+            text: Intl.message("Set Role", name: "memberActionSetRole"),
             icon: Icons.shield,
             onPressed: () async {
               ErrorUtils.tryRun(context, () async {
                 var role = await AdaptiveDialog.pickOne(
                   context,
-                  title: "Pick Role for $userDisplayName",
+                  title: Intl.message("Pick Role for {user}", name: "memberActionPickRole", args: [userDisplayName]),
                   items: room.availableRoles,
                   itemBuilder: (context, item, callback) {
                     return SizedBox(
@@ -69,7 +70,7 @@ class RoomMemberList extends StatefulWidget {
           ),
         if (!isSelf && !room.client.isUserBlocked(userId))
           tiamat.ContextMenuItem(
-            text: "Block",
+            text: Intl.message("Block", name: "memberActionBlock"),
             icon: Icons.block,
             color: ColorScheme.of(context).error,
             onPressed: () async {
@@ -80,7 +81,7 @@ class RoomMemberList extends StatefulWidget {
           ),
         if (!isSelf && room.client.isUserBlocked(userId))
           tiamat.ContextMenuItem(
-            text: "Unblock",
+            text: Intl.message("Unblock", name: "memberActionUnblock"),
             icon: Icons.block,
             color: ColorScheme.of(context).error,
             onPressed: () async {
@@ -91,14 +92,13 @@ class RoomMemberList extends StatefulWidget {
           ),
         if (room.permissions.canKick && !isSelf)
           tiamat.ContextMenuItem(
-            text: "Kick",
+            text: Intl.message("Kick", name: "memberActionKick"),
             icon: Icons.subdirectory_arrow_left_rounded,
             color: ColorScheme.of(context).error,
             onPressed: () async {
               if (await AdaptiveDialog.confirmation(
                     context,
-                    prompt:
-                        "Are you sure you want to kick $userDisplayName from the room?",
+                    prompt: Intl.message("Are you sure you want to kick {user} from the room?", name: "memberConfirmKick", args: [userDisplayName]),
                   ) ==
                   true) {
                 ErrorUtils.tryRun(context, () async {
@@ -110,14 +110,13 @@ class RoomMemberList extends StatefulWidget {
           ),
         if (room.permissions.canBan && !isSelf)
           tiamat.ContextMenuItem(
-            text: "Ban",
+            text: Intl.message("Ban", name: "memberActionBan"),
             icon: Icons.shield,
             color: ColorScheme.of(context).error,
             onPressed: () async {
               if (await AdaptiveDialog.confirmation(
                     context,
-                    prompt:
-                        "Are you sure you want to ban $userDisplayName from the room?",
+                    prompt: Intl.message("Are you sure you want to ban {user} from the room?", name: "memberConfirmBan", args: [userDisplayName]),
                   ) ==
                   true) {
                 ErrorUtils.tryRun(context, () async {
