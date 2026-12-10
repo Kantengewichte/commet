@@ -311,6 +311,14 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
     desc: "Label for the add reaction button in the context menu",
   );
 
+  String _collapsedMoreEvents(int count) => Intl.plural(
+    count,
+    one: 'and 1 more',
+    other: 'and $count more',
+    args: [count],
+    name: 'timelineCollapsedMoreEvents',
+  );
+
   @override
   Widget build(BuildContext context) {
     BenchmarkValues.numTimelineEventsBuilt += 1;
@@ -366,7 +374,7 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
       var diff = count - bodies.length;
       var text = bodies.join(", ");
       if (diff > 0) {
-        text += " and $diff more";
+        text += " ${_collapsedMoreEvents(diff)}";
       }
       return ExpansionTile(
         title: Padding(
