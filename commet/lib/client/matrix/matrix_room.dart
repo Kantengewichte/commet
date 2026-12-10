@@ -642,6 +642,22 @@ class MatrixRoom extends Room {
         return MatrixTimelineEventUnknown(event, client: c);
       }
 
+      // Protocol events are retained for developer inspection, but hidden in normal timelines.
+      const hiddenEventTypes = {
+        'm.call.candidates',
+        'm.call.negotiate',
+        'm.call.select_answer',
+        'm.call.sdp_stream_metadata_changed',
+        'org.matrix.msc3401.call.member',
+        'org.matrix.msc4075.rtc.notification',
+        'org.matrix.msc4310.rtc.decline',
+        'org.matrix.msc3381.poll.response',
+        'm.space.parent',
+      };
+      if (hiddenEventTypes.contains(event.type)) {
+        return MatrixTimelineEventHidden(event, client: c);
+      }
+
       if (event.type == matrix.EventTypes.Message) {
         if (event.relationshipType == "m.replace")
           return MatrixTimelineEventEdit(event, client: c);
