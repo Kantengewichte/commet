@@ -4058,5 +4058,11 @@
                 "type": "int"
             }
         }
+    },
+    "messagePowerLevelsChanged": "$user hat die Berechtigungsstufen des Raums geändert",
+    "@messagePowerLevelsChanged": {
+        "description": "Timeline message shown when a user changes room power levels",
+        "type": "text",
+        "placeholders": { "user": {} }
     }
 }
