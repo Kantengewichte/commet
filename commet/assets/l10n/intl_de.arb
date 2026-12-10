@@ -3821,49 +3821,49 @@
             "proxyUrl": {}
         }
     },
-    "permissionRoomEncryptionDescription": "Aktiviert Ende-zu-Ende-Verschlüsselung für den Raum. Nach der Aktivierung kann sie von Clients nicht mehr deaktiviert werden.",
+    "permissionRoomEncryptionDescription": "Aktiviert Ende-zu-Ende-Verschlüsselung für den Raum. Sie kann nach der Aktivierung nicht mehr ausgeschaltet werden und ist daher üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100).",
     "@permissionRoomEncryptionDescription": {
         "description": "Description of the Matrix room encryption permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionServerAclDescription": "Legt fest, welche Homeserver am Raum teilnehmen dürfen. Falsche Regeln können den eigenen oder andere vertrauenswürdige Homeserver aussperren.",
+    "permissionServerAclDescription": "Legt fest, welche Homeserver am Raum teilnehmen dürfen. Sperrregeln haben Vorrang; die Platzhalter * und ? werden unterstützt. Üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100); falsche Regeln können vertrauenswürdige Server aussperren.",
     "@permissionServerAclDescription": {
         "description": "Description of the Matrix server ACL permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionRoomTombstoneDescription": "Legt diesen Raum bei einer Migration still und verweist Benutzer auf den Ersatzraum.",
+    "permissionRoomTombstoneDescription": "Legt diesen Raum bei einer Migration still und verweist Benutzer auf den Ersatzraum. Der alte Raum wird dadurch praktisch geschlossen; diese Berechtigung sollte Administratoren vorbehalten sein (Berechtigungsstufe 100).",
     "@permissionRoomTombstoneDescription": {
         "description": "Description of the Matrix room tombstone permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionCanonicalAliasDescription": "Legt die primäre lesbare Adresse des Raums fest. Der Alias muss bereits existieren und auf diesen Raum verweisen.",
+    "permissionCanonicalAliasDescription": "Legt die primäre lesbare Adresse des Raums fest. Der Alias muss bereits existieren und auf diesen Raum verweisen. Diese Berechtigung liegt üblicherweise auf Moderatorenstufe (Berechtigungsstufe 50).",
     "@permissionCanonicalAliasDescription": {
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventRoomEncryptionDescription": "Aktiviert Ende-zu-Ende-Verschlüsselung für den Raum. Nach der Aktivierung kann sie von Clients nicht mehr deaktiviert werden.",
+    "widgetEventRoomEncryptionDescription": "Aktiviert Ende-zu-Ende-Verschlüsselung für den Raum. Sie kann nach der Aktivierung nicht mehr ausgeschaltet werden und ist daher üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100).",
     "@widgetEventRoomEncryptionDescription": {
         "description": "Description of the Matrix room encryption permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventServerAclDescription": "Legt fest, welche Homeserver am Raum teilnehmen dürfen. Falsche Regeln können den eigenen oder andere vertrauenswürdige Homeserver aussperren.",
+    "widgetEventServerAclDescription": "Legt fest, welche Homeserver am Raum teilnehmen dürfen. Sperrregeln haben Vorrang; die Platzhalter * und ? werden unterstützt. Üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100); falsche Regeln können vertrauenswürdige Server aussperren.",
     "@widgetEventServerAclDescription": {
         "description": "Description of the Matrix server ACL permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventTombstoneDescription": "Legt diesen Raum bei einer Migration still und verweist Benutzer auf den Ersatzraum.",
+    "widgetEventTombstoneDescription": "Legt diesen Raum bei einer Migration still und verweist Benutzer auf den Ersatzraum. Der alte Raum wird dadurch praktisch geschlossen; diese Berechtigung sollte Administratoren vorbehalten sein (Berechtigungsstufe 100).",
     "@widgetEventTombstoneDescription": {
         "description": "Description of the Matrix room tombstone permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventCanonicalAliasDescription": "Legt die primäre lesbare Adresse des Raums fest. Der Alias muss bereits existieren und auf diesen Raum verweisen.",
+    "widgetEventCanonicalAliasDescription": "Legt die primäre lesbare Adresse des Raums fest. Der Alias muss bereits existieren und auf diesen Raum verweisen. Diese Berechtigung liegt üblicherweise auf Moderatorenstufe (Berechtigungsstufe 50).",
     "@widgetEventCanonicalAliasDescription": {
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
