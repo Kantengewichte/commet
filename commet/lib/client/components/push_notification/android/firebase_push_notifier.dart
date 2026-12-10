@@ -66,12 +66,8 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
   // stopped between these steps, the next worker startup can still recover it.
   await preferences.enqueuePendingNotificationEvent(data);
 
-  // Show one stable progress notification immediately, then hand the
-  // durable queue to WorkManager. This callback never starts an FGS.
-  await NotificationManager.init(isBackgroundService: true);
-  await NotificationManager.notifierLoading;
-  await NotificationManager.showSyncingNotification();
-
+  // Queue work before showing progress so a scheduling failure cannot
+  // leave a permanent syncing notification behind.
   await Workmanager().initialize(notificationSyncCallbackDispatcher);
   await Workmanager().registerOneOffTask(
     notificationSyncUniqueName,
@@ -82,6 +78,12 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
     backoffPolicyDelay: const Duration(seconds: 10),
     tag: notificationSyncUniqueName,
   );
+
+  // This is a local notification, not a foreground-service start. It uses
+  // the same fixed ID for every FCM event, so bursts update one notice.
+  await NotificationManager.init(isBackgroundService: true);
+  await NotificationManager.notifierLoading;
+  await NotificationManager.showSyncingNotification();
 }
 
 class FirebasePushNotifier implements Notifier {
