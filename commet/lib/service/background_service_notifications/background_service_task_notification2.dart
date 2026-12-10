@@ -106,10 +106,10 @@ class BackgroundNotificationsManager2 {
             Duration(minutes: 2),
             Duration(minutes: 5),
           ];
-          final delay = retryDelays[(attempt - 1).clamp(
-            0,
-            retryDelays.length - 1,
-          ).toInt()];
+          final delay =
+              retryDelays[(attempt - 1)
+                  .clamp(0, retryDelays.length - 1)
+                  .toInt()];
           Log.i("Retrying notification event in ${delay.inSeconds}s");
           await Future.delayed(delay);
         }

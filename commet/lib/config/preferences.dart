@@ -38,10 +38,7 @@ class Preferences {
   static const String _pendingNotificationEventPrefix =
       "pending_notification_event:";
 
-  String _pendingNotificationEventKey(
-    String roomId,
-    String eventId,
-  ) =>
+  String _pendingNotificationEventKey(String roomId, String eventId) =>
       "$_pendingNotificationEventPrefix${base64Url.encode(utf8.encode(roomId))}:${base64Url.encode(utf8.encode(eventId))}";
 
   /// Store each event under its own key. This avoids read/modify/write races
@@ -81,11 +78,8 @@ class Preferences {
     String roomId,
     String eventId,
   ) async {
-    await _preferences!.remove(
-      _pendingNotificationEventKey(roomId, eventId),
-    );
+    await _preferences!.remove(_pendingNotificationEventKey(roomId, eventId));
   }
-
 
   static final StreamController onSettingChangedController =
       StreamController.broadcast();
