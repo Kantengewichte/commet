@@ -2,6 +2,7 @@ import 'package:commet/client/client.dart';
 import 'package:commet/client/components/push_notification/android/android_notifier.dart';
 import 'package:commet/client/components/push_notification/android/firebase_push_notifier.dart';
 import 'package:commet/client/components/push_notification/android/unified_push_notifier.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:commet/client/components/push_notification/linux/linux_notifier.dart';
 import 'package:commet/client/components/push_notification/modifiers/censor_content_from_blocked_users.dart';
 import 'package:commet/client/components/push_notification/modifiers/linux_notification_formatting.dart';
@@ -32,6 +33,36 @@ class NotificationManager {
   static Future<void>? notifierLoading;
 
   static Player? _player;
+
+  static const int _syncingNotificationId = 888;
+  static const String _syncingChannelId = 'background_service';
+
+  static Future<void> showSyncingNotification() async {
+    if (!PlatformUtils.isAndroid) return;
+    final plugin = FlutterLocalNotificationsPlugin();
+    await plugin.show(
+      _syncingNotificationId,
+      'Syncing messages',
+      'Fetching new messages…',
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _syncingChannelId,
+          'Background Updates',
+          channelDescription: 'Manages tasks in the background.',
+          category: AndroidNotificationCategory.service,
+          ongoing: true,
+          silent: true,
+          showProgress: true,
+          indeterminate: true,
+        ),
+      ),
+    );
+  }
+
+  static Future<void> cancelSyncingNotification() async {
+    if (!PlatformUtils.isAndroid) return;
+    await FlutterLocalNotificationsPlugin().cancel(_syncingNotificationId);
+  }
 
   static Player getSoundPlayer() {
     _player ??= Player(configuration: PlayerConfiguration());
