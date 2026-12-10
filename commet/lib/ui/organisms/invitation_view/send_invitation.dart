@@ -117,7 +117,7 @@ class _SendInvitationWidgetState extends State<SendInvitationWidget> {
                   Column(
                     children: [
                       const tiamat.Seperator(),
-                      const tiamat.Text.labelLow("Recommended"),
+                      tiamat.Text.labelLow(Intl.message("Recommended", name: "inviteRecommended")),
                       ListView.builder(
                         shrinkWrap: true,
                         itemCount: recommended.length,
