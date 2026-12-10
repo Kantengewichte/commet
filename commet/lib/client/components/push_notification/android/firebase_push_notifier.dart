@@ -9,8 +9,8 @@ import 'package:commet/client/room.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/utils/event_bus.dart';
 import 'package:commet/main.dart';
-import 'package:commet/service/background_service.dart';
-import 'package:commet/service/background_service_notifications/background_service_task_notification.dart';
+import 'package:commet/service/background_notification_worker.dart';
+import 'package:workmanager/workmanager.dart';
 import 'package:flutter/widgets.dart';
 
 // Manage these to enable / disable firebase
@@ -65,10 +65,19 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
   // stopped between these steps, the next worker startup can still recover it.
   await preferences.enqueuePendingNotificationEvent(data);
 
-  // The callback performs no Matrix or HTTP work. Starting the existing
-  // foreground service shows one shared, silent "Syncing messages" notice.
-  await doBackgroundServiceTask(
-    BackgroundServiceTaskNotification(roomId, eventId),
+  // Show one stable progress notification immediately, then hand the
+  // durable queue to WorkManager. This callback never starts an FGS.
+  await NotificationManager.showSyncingNotification();
+
+  await Workmanager().initialize(notificationSyncCallbackDispatcher);
+  await Workmanager().registerOneOffTask(
+    'commet-notification-$eventId',
+    notificationSyncTaskName,
+    constraints: Constraints(networkType: NetworkType.connected),
+    existingWorkPolicy: ExistingWorkPolicy.append,
+    backoffPolicy: BackoffPolicy.exponential,
+    backoffPolicyDelay: const Duration(seconds: 10),
+    tag: notificationSyncUniqueName,
   );
 }
 
