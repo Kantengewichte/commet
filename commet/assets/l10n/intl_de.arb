@@ -4059,10 +4059,21 @@
             }
         }
     },
-    "messagePowerLevelsChanged": "$user hat die Berechtigungsstufen des Raums geändert",
+    "messagePowerLevelsChanged": "$user hat die Raumberechtigungen geändert",
     "@messagePowerLevelsChanged": {
         "description": "Timeline message shown when a user changes room power levels",
         "type": "text",
-        "placeholders": { "user": {} }
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "messageUserKicked": "$user wurde von $sender aus dem Raum geworfen",
+    "@messageUserKicked": {
+        "description": "Timeline message shown when a user is kicked from a room",
+        "type": "text",
+        "placeholders": {
+            "user": {},
+            "sender": {}
+        }
     }
 }
