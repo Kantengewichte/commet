@@ -317,6 +317,12 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
 
     if (redacted) return Container();
 
+    // Hidden protocol events must not leave an empty timeline row or date marker.
+    if (_widgetType == TimelineEventWidgetDisplayType.hidden &&
+        preferences.developerMode.value == false) {
+      return const SizedBox.shrink();
+    }
+
     if (widget.canCollapse && collapse == TimelineEventWidgetCollapseType.child)
       return Container();
 
