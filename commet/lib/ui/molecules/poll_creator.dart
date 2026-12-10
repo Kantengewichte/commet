@@ -31,7 +31,7 @@ class _PollCreatorState extends State<PollCreator> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            tiamat.Text.title(Intl.message("Create Poll", name: "pollCreateTitle")),
+            tiamat.Text.labelEmphasised(Intl.message("Create Poll", name: "pollCreateTitle")),
             TextField(
               controller: questionController,
               decoration: InputDecoration(
