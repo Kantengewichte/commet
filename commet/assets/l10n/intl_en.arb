@@ -3168,7 +3168,9 @@
     "@promptConfirmationUnblockUser": {
         "description": "Confirmation text shown before unblocking a user",
         "type": "text",
-        "placeholders": {"user":{}}
+        "placeholders": {
+            "user": {}
+        }
     },
     "labelNoUsersBlocked": "You have not blocked anyone!",
     "@labelNoUsersBlocked": {
@@ -3264,7 +3266,9 @@
     "@pollOption": {
         "description": "Label for a poll answer option",
         "type": "text",
-        "placeholders": {"number":{}}
+        "placeholders": {
+            "number": {}
+        }
     },
     "pollAllowMultipleAnswers": "Allow multiple answers",
     "@pollAllowMultipleAnswers": {
@@ -3318,7 +3322,9 @@
     "@emojiPackProxyNotice": {
         "description": "Notice showing which proxy is used to fetch a Signal sticker pack",
         "type": "text",
-        "placeholders": {"proxyUrl":{}}
+        "placeholders": {
+            "proxyUrl": {}
+        }
     },
     "emojiPackSelectFiles": "Select Files",
     "@emojiPackSelectFiles": {
@@ -3354,7 +3360,9 @@
     "@emojiPackImportCount": {
         "description": "Button to import the selected emoticons",
         "type": "text",
-        "placeholders": {"count":{}}
+        "placeholders": {
+            "count": {}
+        }
     },
     "widgetPermissionCustomEvents": "Custom Events",
     "@widgetPermissionCustomEvents": {
@@ -3427,4 +3435,151 @@
         "description": "Description of the call permissions group",
         "type": "text",
         "placeholders": {}
-    }}
+    },
+    "memberActionSetRole": "Set Role",
+    "@memberActionSetRole": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionPickRole": "Pick Role for {user}",
+    "@memberActionPickRole": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "memberActionBlock": "Block",
+    "@memberActionBlock": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionUnblock": "Unblock",
+    "@memberActionUnblock": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionKick": "Kick",
+    "@memberActionKick": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionBan": "Ban",
+    "@memberActionBan": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberConfirmKick": "Are you sure you want to kick {user} from the room?",
+    "@memberConfirmKick": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "memberConfirmBan": "Are you sure you want to ban {user} from the room?",
+    "@memberConfirmBan": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "pollCreateTitle": "Create Poll",
+    "@pollCreateTitle": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollCreateAction": "Create",
+    "@pollCreateAction": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "loginWithProvider": "Login with {provider}",
+    "@loginWithProvider": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "provider": {}
+        }
+    },
+    "loginContinueWithProvider": "Continue with {provider}",
+    "@loginContinueWithProvider": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "provider": {}
+        }
+    },
+    "promptSearchGif": "Search GIF",
+    "@promptSearchGif": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionRequestIntro": "'{name}' would like permission to do the following actions on your behalf:",
+    "@widgetPermissionRequestIntro": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "widgetPermissionRememberChoices": "Remember choices:",
+    "@widgetPermissionRememberChoices": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionPartialWarning": "Some permissions will not be granted, the widget may not function as intended",
+    "@widgetPermissionPartialWarning": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionSubmit": "Submit",
+    "@widgetPermissionSubmit": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventRoomEncryption": "Room encryption",
+    "@widgetEventRoomEncryption": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventServerAcl": "Server access control list",
+    "@widgetEventServerAcl": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventTombstone": "Room replacement",
+    "@widgetEventTombstone": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventCanonicalAlias": "Canonical room alias",
+    "@widgetEventCanonicalAlias": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionEventDescription": "Allow the user to send events of type '{eventType}'",
+    "@widgetPermissionEventDescription": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "eventType": {}
+        }
+    }
+}
