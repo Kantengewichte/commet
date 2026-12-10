@@ -3809,5 +3809,11 @@
         "description": "Label for the Content Filtering settings page",
         "type": "text",
         "placeholders": {}
+    },
+    "labelGifSearchDescriptionGeneric": "Die GIF-Suche von {serviceName} verwenden. Anfragen werden über {proxyUrl} weitergeleitet",
+    "@labelGifSearchDescriptionGeneric": {
+        "description": "Description explaining that GIF searches use a proxy",
+        "type": "text",
+        "placeholders": {"serviceName": {}, "proxyUrl": {}}
     }
 }
