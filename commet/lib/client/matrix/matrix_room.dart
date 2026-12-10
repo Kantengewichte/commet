@@ -670,6 +670,15 @@ class MatrixRoom extends Room {
         return MatrixTimelineEventMessage(event, client: c);
       }
 
+      // Handle the canonical Matrix event type strings explicitly. This keeps
+      // reactions and redactions from falling through as unknown message formats.
+      if (event.type == 'm.reaction') {
+        return MatrixTimelineEventAddReaction(event, client: c);
+      }
+      if (event.type == 'm.room.redaction') {
+        return MatrixTimelineEventRedaction(event, client: c);
+      }
+
       final result = switch (event.type) {
         matrix.EventTypes.Sticker =>
           event.content['url'] is String || event.content.containsKey('file')
