@@ -93,24 +93,7 @@ class BackgroundNotificationsManager2 {
           Log.onError(e, s);
           rethrow;
 
-          final attempt = (_retryAttempts[key] ?? 0) + 1;
-          _retryAttempts[key] = attempt;
-          const retryDelays = [
-            Duration(seconds: 2),
-            Duration(seconds: 5),
-            Duration(seconds: 10),
-            Duration(seconds: 20),
-            Duration(seconds: 30),
-            Duration(minutes: 1),
-            Duration(minutes: 2),
-            Duration(minutes: 5),
-          ];
-          final delay =
-              retryDelays[(attempt - 1)
-                  .clamp(0, retryDelays.length - 1)
-                  .toInt()];
-          Log.i("Retrying notification event in ${delay.inSeconds}s");
-          await Future.delayed(delay);
+
         }
       }
     } finally {
