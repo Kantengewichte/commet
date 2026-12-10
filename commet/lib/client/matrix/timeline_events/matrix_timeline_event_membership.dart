@@ -92,6 +92,13 @@ class MatrixTimelineEventMembership extends MatrixTimelineEvent
     name: "messageUserAcceptedInvite",
   );
 
+  String messageUserKicked(String sender, String user) => Intl.message(
+    "$user was kicked from the room by $sender",
+    desc: "Message body for when a user is kicked from the room",
+    args: [user, sender],
+    name: "messageUserKicked",
+  );
+
   String messageUserBanned(String sender, String user) => Intl.message(
     "$sender banned $user",
     desc: "Message body for when a user bans another user from the room",
@@ -188,7 +195,7 @@ class MatrixTimelineEventMembership extends MatrixTimelineEvent
       case _MembershipType.leave:
         return messagePlaceholderUserLeftRoom(memberName);
       case _MembershipType.kick:
-        return "$memberName was kicked from the room by $sender";
+        return messageUserKicked(sender, memberName);
       case _MembershipType.invite:
         return messagePlaceholderUserInvited(sender, memberName);
       case _MembershipType.updateDisplayName:

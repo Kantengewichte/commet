@@ -157,40 +157,56 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
 
     _widgetType = eventToDisplayType(event, polls: polls);
 
-    bool isCollapsible = false;
+    // Hidden protocol events are omitted from the widget tree. They must
+    // therefore never become the root or a child of a collapsed group.
+    // When looking for adjacent visible events, skip over them so they remain
+    // transparent to grouping.
+    final isCollapsible =
+        _widgetType != TimelineEventWidgetDisplayType.hidden &&
+        isEventTypeCollapsible(_widgetType);
+
     bool isPrevCollapsible = false;
     bool isNextCollapsible = false;
-
-    isCollapsible = isEventTypeCollapsible(_widgetType);
-
     bool showRedactions = false;
 
-    if (widget.timeline.events.length > eventIndex + 1) {
-      var prevEvent = widget.timeline.events[eventIndex + 1];
-      var prevEventType = eventToDisplayType(prevEvent, polls: polls);
+    var prevIndex = eventIndex + 1;
+    while (prevIndex < widget.timeline.events.length) {
+      var prevEvent = widget.timeline.events[prevIndex];
+      var prevType = eventToDisplayType(prevEvent, polls: polls);
+      if (prevType == TimelineEventWidgetDisplayType.hidden) {
+        prevIndex += 1;
+        continue;
+      }
 
-      isPrevCollapsible = isEventTypeCollapsible(prevEventType);
+      isPrevCollapsible = isEventTypeCollapsible(prevType);
       if (widget.timeline.isEventRedacted(prevEvent) == true) {
         isPrevCollapsible = !showRedactions;
       }
+      break;
     }
 
-    if (eventIndex > 0) {
-      var nextEvent = widget.timeline.events[eventIndex - 1];
-      var nextEventType = eventToDisplayType(nextEvent, polls: polls);
-      isNextCollapsible = isEventTypeCollapsible(nextEventType);
+    var nextIndex = eventIndex - 1;
+    while (nextIndex >= 0) {
+      var nextEvent = widget.timeline.events[nextIndex];
+      var nextType = eventToDisplayType(nextEvent, polls: polls);
+      if (nextType == TimelineEventWidgetDisplayType.hidden) {
+        nextIndex -= 1;
+        continue;
+      }
 
+      isNextCollapsible = isEventTypeCollapsible(nextType);
       if (widget.timeline.isEventRedacted(nextEvent) == true) {
         isNextCollapsible = !showRedactions;
       }
+      break;
     }
 
-    if (preferences.collapseStateEvents.value) {
-      if (isCollapsible && isNextCollapsible && !isPrevCollapsible) {
+    if (preferences.collapseStateEvents.value && isCollapsible) {
+      if (isNextCollapsible && !isPrevCollapsible) {
         collapse = TimelineEventWidgetCollapseType.root;
       }
 
-      if (isCollapsible && isPrevCollapsible) {
+      if (isPrevCollapsible) {
         collapse = TimelineEventWidgetCollapseType.child;
       }
     }
@@ -201,6 +217,8 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
   }
 
   bool isEventTypeCollapsible(TimelineEventWidgetDisplayType eventType) {
+    // Hidden protocol events are transparent to collapsed groups: they
+    // neither appear in the summary nor split adjacent visible state events.
     const collapsibleTypes = [
       TimelineEventWidgetDisplayType.generic,
       TimelineEventWidgetDisplayType.hidden,
@@ -227,12 +245,15 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
       return TimelineEventWidgetDisplayType.emote;
     }
 
-    if (event is TimelineEventGeneric) {
-      return TimelineEventWidgetDisplayType.generic;
-    }
-
+    // Poll start events are also represented by MatrixTimelineEventUnknown.
+    // Check the poll component before the generic-event fallback so polls keep
+    // using the dedicated poll widget.
     if (polls?.isPollEvent(event) == true) {
       return TimelineEventWidgetDisplayType.poll;
+    }
+
+    if (event is TimelineEventGeneric) {
+      return TimelineEventWidgetDisplayType.generic;
     }
 
     if (event.status == TimelineEventStatus.error) {
@@ -308,11 +329,26 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
     desc: "Label for the add reaction button in the context menu",
   );
 
+  String _collapsedMoreEvents(int count) => Intl.plural(
+    count,
+    one: 'and 1 more',
+    other: 'and $count more',
+    args: [count],
+    name: 'timelineCollapsedMoreEvents',
+  );
+
   @override
   Widget build(BuildContext context) {
     BenchmarkValues.numTimelineEventsBuilt += 1;
 
     if (redacted) return Container();
+
+    // Protocol events classified as hidden must never create a timeline row.
+    // Developer mode can expose unknown events, but not protocol noise that
+    // this client deliberately suppresses.
+    if (_widgetType == TimelineEventWidgetDisplayType.hidden) {
+      return const SizedBox.shrink();
+    }
 
     if (widget.canCollapse && collapse == TimelineEventWidgetCollapseType.child)
       return Container();
@@ -340,8 +376,7 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
           break;
         }
 
-        if (type != TimelineEventWidgetDisplayType.hidden ||
-            preferences.developerMode.value) {
+        if (type != TimelineEventWidgetDisplayType.hidden) {
           count += 1;
           if (bodies.length < maxBodies) {
             bodies.add(event.plainTextBody);
@@ -356,7 +391,7 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
       var diff = count - bodies.length;
       var text = bodies.join(", ");
       if (diff > 0) {
-        text += " and $diff more";
+        text += " ${_collapsedMoreEvents(diff)}";
       }
       return ExpansionTile(
         title: Padding(
@@ -676,8 +711,7 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
       );
     }
 
-    if (preferences.developerMode.value == false &&
-        _widgetType == TimelineEventWidgetDisplayType.hidden) {
+    if (_widgetType == TimelineEventWidgetDisplayType.hidden) {
       return null;
     }
 

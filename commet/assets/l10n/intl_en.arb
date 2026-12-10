@@ -3694,5 +3694,212 @@
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
+    },
+    "messageRoomAccessPublic": "Room access changed to public",
+    "@messageRoomAccessPublic": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessInvite": "Room access restricted to invited members",
+    "@messageRoomAccessInvite": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessKnock": "Room access allows users to request an invite",
+    "@messageRoomAccessKnock": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessRestricted": "Room access restricted to eligible users",
+    "@messageRoomAccessRestricted": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessPrivate": "Room access changed to private",
+    "@messageRoomAccessPrivate": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAccessChanged": "Room access rules changed",
+    "@messageRoomAccessChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomHistoryVisibilityChanged": "Room history visibility changed to {visibility}",
+    "@messageRoomHistoryVisibilityChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "visibility": {}
+        }
+    },
+    "messageRoomGuestAccessAllowed": "Guests are now allowed to join",
+    "@messageRoomGuestAccessAllowed": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomGuestAccessRestricted": "Guest access is now restricted",
+    "@messageRoomGuestAccessRestricted": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomEncryptionEnabled": "Room encryption enabled",
+    "@messageRoomEncryptionEnabled": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomNameChangedTo": "Room name changed to {name}",
+    "@messageRoomNameChangedTo": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "messageRoomNameChanged": "Room name changed",
+    "@messageRoomNameChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomTopicChangedTo": "Room topic changed to {topic}",
+    "@messageRoomTopicChangedTo": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "topic": {}
+        }
+    },
+    "messageRoomTopicChanged": "Room topic changed",
+    "@messageRoomTopicChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageRoomAvatarChanged": "Room avatar changed",
+    "@messageRoomAvatarChanged": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageSpaceHierarchyUpdated": "Space hierarchy updated",
+    "@messageSpaceHierarchyUpdated": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messagePollResponseReceived": "Poll response received",
+    "@messagePollResponseReceived": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallConnectionInformation": "Call connection information",
+    "@messageCallConnectionInformation": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallNegotiation": "Call negotiation",
+    "@messageCallNegotiation": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallAnswerSelected": "Call answer selected",
+    "@messageCallAnswerSelected": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallStreamMetadataUpdated": "Call stream metadata updated",
+    "@messageCallStreamMetadataUpdated": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallParticipantUpdated": "Call participant information updated",
+    "@messageCallParticipantUpdated": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallNotificationReceived": "Call notification received",
+    "@messageCallNotificationReceived": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageCallDeclined": "Call declined",
+    "@messageCallDeclined": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {}
+    },
+    "messageUnsupportedEvent": "Unsupported event ({type})",
+    "@messageUnsupportedEvent": {
+        "description": "Localized timeline message for a Matrix event",
+        "type": "text",
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "pollVoteCount": "{count, plural, =0{0 votes} one{1 vote} other{{count} votes}}",
+    "@pollVoteCount": {
+        "description": "Number of votes in a poll",
+        "type": "text",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "pollResultsVisibilityNotice": "Results will be visible once the poll has ended",
+    "@pollResultsVisibilityNotice": {
+        "description": "Notice shown while poll results are hidden",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollEndedNotice": "This poll has ended",
+    "@pollEndedNotice": {
+        "description": "Notice shown when a poll has ended",
+        "type": "text",
+        "placeholders": {}
+    },
+    "timelineCollapsedMoreEvents": "{count, plural, one{and 1 more} other{and {count} more}}",
+    "@timelineCollapsedMoreEvents": {
+        "description": "Number of additional events summarized in a collapsed timeline group",
+        "type": "text",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "messagePowerLevelsChanged": "{user} changed the room power levels",
+    "@messagePowerLevelsChanged": {
+        "description": "Timeline message shown when a user changes room power levels",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "messageUserKicked": "{user} was kicked from the room by {sender}",
+    "@messageUserKicked": {
+        "description": "Timeline message shown when a user is kicked from a room",
+        "type": "text",
+        "placeholders": {
+            "user": {},
+            "sender": {}
+        }
     }
 }
