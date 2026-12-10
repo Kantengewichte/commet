@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:commet/client/components/push_notification/android/android_notifier.dart';
+import 'package:commet/client/components/push_notification/notification_content.dart';
 import 'package:commet/client/components/push_notification/notifier.dart';
 import 'package:commet/client/room.dart';
 import 'package:commet/debug/log.dart';
