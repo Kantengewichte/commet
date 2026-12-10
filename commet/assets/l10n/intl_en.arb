@@ -3885,7 +3885,7 @@
             }
         }
     },
-    "messagePowerLevelsChanged": "{user changed the room power levels",
+    "messagePowerLevelsChanged": "{user} changed the room power levels",
     "@messagePowerLevelsChanged": {
         "description": "Timeline message shown when a user changes room power levels",
         "type": "text",
@@ -3893,7 +3893,7 @@
             "user": {}
         }
     },
-    "messageUserKicked": "{user was kicked from the room by {sender}",
+    "messageUserKicked": "{user} was kicked from the room by {sender}",
     "@messageUserKicked": {
         "description": "Timeline message shown when a user is kicked from a room",
         "type": "text",
