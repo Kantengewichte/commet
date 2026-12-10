@@ -318,6 +318,11 @@ class MatrixBackgroundRoom implements Room {
     if ([
       matrix.EventTypes.Encrypted,
       matrix.EventTypes.Message,
+      // Poll start/end events have a plain-text fallback, just like messages.
+      "org.matrix.msc3381.poll.start",
+      "org.matrix.msc3381.poll.end",
+      "m.poll.start",
+      "m.poll.end",
     ].contains(result.type)) {
       return MatrixBackgroundTimelineEventMessage(result);
     }

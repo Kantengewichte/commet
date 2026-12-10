@@ -58,6 +58,11 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
       }
     }
 
+    // MSC1767 fallback text used by extensible events such as MSC3381 polls.
+    if (event.content["org.matrix.msc1767.text"] is String) {
+      return event.content["org.matrix.msc1767.text"] as String;
+    }
+
     return "Unknown event type";
   }
 
