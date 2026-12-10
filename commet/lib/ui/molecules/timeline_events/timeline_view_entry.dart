@@ -227,12 +227,15 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
       return TimelineEventWidgetDisplayType.emote;
     }
 
-    if (event is TimelineEventGeneric) {
-      return TimelineEventWidgetDisplayType.generic;
-    }
-
+    // Poll start events are also represented by MatrixTimelineEventUnknown.
+    // Check the poll component before the generic-event fallback so polls keep
+    // using the dedicated poll widget.
     if (polls?.isPollEvent(event) == true) {
       return TimelineEventWidgetDisplayType.poll;
+    }
+
+    if (event is TimelineEventGeneric) {
+      return TimelineEventWidgetDisplayType.generic;
     }
 
     if (event.status == TimelineEventStatus.error) {
