@@ -3647,49 +3647,49 @@
             "proxyUrl": {}
         }
     },
-    "permissionRoomEncryptionDescription": "Enables end-to-end encryption for the room. Once enabled, clients do not allow it to be turned off.",
+    "permissionRoomEncryptionDescription": "Enables end-to-end encryption for the room. It cannot be turned off once enabled, so this is normally restricted to administrators (power level 100).",
     "@permissionRoomEncryptionDescription": {
         "description": "Description of the Matrix room encryption permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionServerAclDescription": "Controls which homeservers may participate in the room. Incorrect rules can block your own or other trusted servers.",
+    "permissionServerAclDescription": "Controls which homeservers may participate in the room. Deny rules take precedence and support * and ? wildcards. Usually restricted to administrators (power level 100); incorrect rules can block trusted servers.",
     "@permissionServerAclDescription": {
         "description": "Description of the Matrix server ACL permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionRoomTombstoneDescription": "Retires this room during an upgrade and directs users to its replacement room.",
+    "permissionRoomTombstoneDescription": "Retires this room during an upgrade and directs users to its replacement. This effectively closes the old room and should be restricted to administrators (power level 100).",
     "@permissionRoomTombstoneDescription": {
         "description": "Description of the Matrix room tombstone permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionCanonicalAliasDescription": "Sets the room's primary human-readable address. The alias must already exist and point to this room.",
+    "permissionCanonicalAliasDescription": "Sets the room's primary human-readable address. The alias must already exist and point to this room. This is commonly a moderator-level permission (power level 50).",
     "@permissionCanonicalAliasDescription": {
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventRoomEncryptionDescription": "Enables end-to-end encryption for the room. Once enabled, clients do not allow it to be turned off.",
+    "widgetEventRoomEncryptionDescription": "Enables end-to-end encryption for the room. It cannot be turned off once enabled, so this is normally restricted to administrators (power level 100).",
     "@widgetEventRoomEncryptionDescription": {
         "description": "Description of the Matrix room encryption permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventServerAclDescription": "Controls which homeservers may participate in the room. Incorrect rules can block your own or other trusted servers.",
+    "widgetEventServerAclDescription": "Controls which homeservers may participate in the room. Deny rules take precedence and support * and ? wildcards. Usually restricted to administrators (power level 100); incorrect rules can block trusted servers.",
     "@widgetEventServerAclDescription": {
         "description": "Description of the Matrix server ACL permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventTombstoneDescription": "Retires this room during an upgrade and directs users to its replacement room.",
+    "widgetEventTombstoneDescription": "Retires this room during an upgrade and directs users to its replacement. This effectively closes the old room and should be restricted to administrators (power level 100).",
     "@widgetEventTombstoneDescription": {
         "description": "Description of the Matrix room tombstone permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventCanonicalAliasDescription": "Sets the room's primary human-readable address. The alias must already exist and point to this room.",
+    "widgetEventCanonicalAliasDescription": "Sets the room's primary human-readable address. The alias must already exist and point to this room. This is commonly a moderator-level permission (power level 50).",
     "@widgetEventCanonicalAliasDescription": {
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
