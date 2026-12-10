@@ -3884,5 +3884,11 @@
                 "type": "int"
             }
         }
+    },
+    "messagePowerLevelsChanged": "$user changed the room power levels",
+    "@messagePowerLevelsChanged": {
+        "description": "Timeline message shown when a user changes room power levels",
+        "type": "text",
+        "placeholders": { "user": {} }
     }
 }
