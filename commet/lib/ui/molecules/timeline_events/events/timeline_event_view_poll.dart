@@ -9,6 +9,7 @@ import 'package:commet/ui/molecules/user_panel.dart';
 import 'package:commet/ui/navigation/adaptive_dialog.dart';
 import 'package:commet/utils/error_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import 'package:tiamat/tiamat.dart' as tiamat;
 
@@ -40,6 +41,25 @@ class _TimelineEventViewPollState extends State<TimelineEventViewPoll>
   List<PollAnswer> allowedAnswers = [];
   Map<String, Set<String>> pollResponses = {};
   TimelineEvent? event;
+
+  String _pollVoteCount(int count) => Intl.plural(
+    count,
+    zero: '0 votes',
+    one: '1 vote',
+    other: '$count votes',
+    args: [count],
+    name: 'pollVoteCount',
+  );
+
+  String get _pollResultsVisibilityNotice => Intl.message(
+    'Results will be visible once the poll has ended',
+    name: 'pollResultsVisibilityNotice',
+  );
+
+  String get _pollEndedNotice => Intl.message(
+    'This poll has ended',
+    name: 'pollEndedNotice',
+  );
 
   @override
   void initState() {
@@ -80,15 +100,13 @@ class _TimelineEventViewPollState extends State<TimelineEventViewPoll>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                tiamat.Text.labelLow("$totalVotes votes"),
+                tiamat.Text.labelLow(_pollVoteCount(totalVotes)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     if (!showResults)
-                      tiamat.Text.labelLow(
-                        "Results will be visible once the poll has ended",
-                      ),
-                    if (isFinished) tiamat.Text.labelLow("This poll has ended"),
+                      tiamat.Text.labelLow(_pollResultsVisibilityNotice),
+                    if (isFinished) tiamat.Text.labelLow(_pollEndedNotice),
                   ],
                 ),
               ],
