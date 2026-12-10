@@ -3635,5 +3635,11 @@
         "description": "Label for the Content Filtering settings page",
         "type": "text",
         "placeholders": {}
+    },
+    "labelGifSearchDescriptionGeneric": "Enable use of {serviceName} GIF search. Requests will be proxied via {proxyUrl}",
+    "@labelGifSearchDescriptionGeneric": {
+        "description": "Description explaining that GIF searches use a proxy",
+        "type": "text",
+        "placeholders": {"serviceName": {}, "proxyUrl": {}}
     }
 }
