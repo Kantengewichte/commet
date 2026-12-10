@@ -3550,27 +3550,27 @@
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventRoomEncryption": "Room encryption",
+    "widgetEventRoomEncryption": "Enable room encryption",
     "@widgetEventRoomEncryption": {
-        "description": "Localized UI text",
+        "description": "Name of the Matrix room encryption permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventServerAcl": "Server access control list",
+    "widgetEventServerAcl": "Manage allowed servers",
     "@widgetEventServerAcl": {
-        "description": "Localized UI text",
+        "description": "Name of the Matrix server ACL permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventTombstone": "Room replacement",
+    "widgetEventTombstone": "Replace or retire the room",
     "@widgetEventTombstone": {
-        "description": "Localized UI text",
+        "description": "Name of the Matrix room tombstone permission",
         "type": "text",
         "placeholders": {}
     },
-    "widgetEventCanonicalAlias": "Canonical room alias",
+    "widgetEventCanonicalAlias": "Set the primary room address",
     "@widgetEventCanonicalAlias": {
-        "description": "Localized UI text",
+        "description": "Name of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
     },
@@ -3600,27 +3600,27 @@
         "type": "text",
         "placeholders": {}
     },
-    "permissionRoomEncryption": "Room encryption",
+    "permissionRoomEncryption": "Enable room encryption",
     "@permissionRoomEncryption": {
-        "description": "Localized label for the permissionRoomEncryption UI text",
+        "description": "Name of the Matrix room encryption permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionServerAcl": "Server access control list",
+    "permissionServerAcl": "Manage allowed servers",
     "@permissionServerAcl": {
-        "description": "Localized label for the permissionServerAcl UI text",
+        "description": "Name of the Matrix server ACL permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionRoomTombstone": "Room replacement",
+    "permissionRoomTombstone": "Replace or retire the room",
     "@permissionRoomTombstone": {
-        "description": "Localized label for the permissionRoomTombstone UI text",
+        "description": "Name of the Matrix room tombstone permission",
         "type": "text",
         "placeholders": {}
     },
-    "permissionCanonicalAlias": "Canonical room alias",
+    "permissionCanonicalAlias": "Set the primary room address",
     "@permissionCanonicalAlias": {
-        "description": "Localized label for the permissionCanonicalAlias UI text",
+        "description": "Name of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
     },
@@ -3628,7 +3628,9 @@
     "@permissionEventDescription": {
         "description": "Localized label for the permissionEventDescription UI text",
         "type": "text",
-        "placeholders": {"eventType": {}}
+        "placeholders": {
+            "eventType": {}
+        }
     },
     "labelSettingsTabFiltering": "Content Filtering",
     "@labelSettingsTabFiltering": {
@@ -3640,6 +3642,57 @@
     "@labelGifSearchDescriptionGeneric": {
         "description": "Description explaining that GIF searches use a proxy",
         "type": "text",
-        "placeholders": {"serviceName": {}, "proxyUrl": {}}
+        "placeholders": {
+            "serviceName": {},
+            "proxyUrl": {}
+        }
+    },
+    "permissionRoomEncryptionDescription": "Enables end-to-end encryption for the room. Once enabled, clients do not allow it to be turned off.",
+    "@permissionRoomEncryptionDescription": {
+        "description": "Description of the Matrix room encryption permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionServerAclDescription": "Controls which homeservers may participate in the room. Incorrect rules can block your own or other trusted servers.",
+    "@permissionServerAclDescription": {
+        "description": "Description of the Matrix server ACL permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionRoomTombstoneDescription": "Retires this room during an upgrade and directs users to its replacement room.",
+    "@permissionRoomTombstoneDescription": {
+        "description": "Description of the Matrix room tombstone permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionCanonicalAliasDescription": "Sets the room's primary human-readable address. The alias must already exist and point to this room.",
+    "@permissionCanonicalAliasDescription": {
+        "description": "Description of the Matrix canonical alias permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventRoomEncryptionDescription": "Enables end-to-end encryption for the room. Once enabled, clients do not allow it to be turned off.",
+    "@widgetEventRoomEncryptionDescription": {
+        "description": "Description of the Matrix room encryption permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventServerAclDescription": "Controls which homeservers may participate in the room. Incorrect rules can block your own or other trusted servers.",
+    "@widgetEventServerAclDescription": {
+        "description": "Description of the Matrix server ACL permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventTombstoneDescription": "Retires this room during an upgrade and directs users to its replacement room.",
+    "@widgetEventTombstoneDescription": {
+        "description": "Description of the Matrix room tombstone permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventCanonicalAliasDescription": "Sets the room's primary human-readable address. The alias must already exist and point to this room.",
+    "@widgetEventCanonicalAliasDescription": {
+        "description": "Description of the Matrix canonical alias permission",
+        "type": "text",
+        "placeholders": {}
     }
 }
