@@ -35,6 +35,36 @@ class Preferences {
 
   static const String _systemHotkey = "system_wide_hotkey";
 
+  static const String _pendingNotificationEvents = "pending_notification_events";
+
+  /// Pending FCM event references owned by the background notification worker.
+  /// Only the worker writes this key, so its queue survives service/process restarts.
+  List<Map<String, dynamic>> getPendingNotificationEvents() {
+    final raw = _preferences?.getString(_pendingNotificationEvents);
+    if (raw == null || raw.isEmpty) return [];
+
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return [];
+      return decoded
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: true);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> setPendingNotificationEvents(
+    List<Map<String, dynamic>> events,
+  ) async {
+    await _preferences!.setString(
+      _pendingNotificationEvents,
+      jsonEncode(events),
+    );
+  }
+
+
   static final StreamController onSettingChangedController =
       StreamController.broadcast();
   Stream get onSettingChanged => onSettingChangedController.stream;

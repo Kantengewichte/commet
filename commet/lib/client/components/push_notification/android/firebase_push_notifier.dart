@@ -1,18 +1,14 @@
 // ignore_for_file: non_constant_identifier_names
 
 import 'dart:async';
-import 'dart:convert';
-
-import 'package:commet/client/client.dart';
 import 'package:commet/client/components/push_notification/android/android_notifier.dart';
-import 'package:commet/client/components/push_notification/notification_content.dart';
-import 'package:commet/client/components/push_notification/notification_manager.dart';
 import 'package:commet/client/components/push_notification/notifier.dart';
 import 'package:commet/client/room.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/utils/event_bus.dart';
 import 'package:commet/main.dart';
-import 'package:commet/service/background_service_notifications/background_service_task_notification2.dart';
+import 'package:commet/service/background_service.dart';
+import 'package:commet/service/background_service_notifications/background_service_task_notification.dart';
 import 'package:flutter/widgets.dart';
 
 // Manage these to enable / disable firebase
@@ -43,52 +39,32 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
     );
   } catch (e) {
     if (e.runtimeType.toString() == 'FirebaseException' &&
-        (e as dynamic).code != 'duplicate-app')
+        (e as dynamic).code != 'duplicate-app') {
       rethrow;
+    }
   }
 
   EventBus.onReceivedPushNotificationData.add("${message.data}");
 
-  final data = message.data;
-
-  Log.i("Client Manager: $clientManager");
-
+  // The FCM callback must stay offline-capable and short-lived. Do not
+  // initialize Matrix, open a database, or fetch event details here.
   await preferences.init();
 
-  try {
-    var notificationManager = BackgroundNotificationsManager2(null);
+  final data = Map<String, dynamic>.from(message.data);
+  final roomId = data["room_id"] as String?;
+  final eventId = data["event_id"] as String?;
 
-    await notificationManager.init();
-
-    if (!data.containsKey("room_id") || !data.containsKey("event_id")) {
-      if (preferences.developerMode.value) {
-        // ignore {"prio": "high"} notifications
-        if (data.length == 2 && data.containsKey("prio")) {
-          return;
-        }
-
-        NotificationManager.notify(
-          ErrorNotificationContent(
-            title: "Unknown Notification Data",
-            content: jsonEncode(data),
-          ),
-        );
-      }
-
-      return;
-    }
-
-    await notificationManager.handleMessage(data);
-  } catch (e, s) {
-    Log.e("An error occured while processing unified push background message");
-    Log.onError(e, s);
-    NotificationManager.notify(
-      ErrorNotificationContent(
-        title: "An error occurred while processing notifications",
-        content: "${e} \n\n ${s}",
-      ),
-    );
+  if (roomId == null || eventId == null) {
+    Log.w("Ignoring FCM message without room_id/event_id: $data");
+    return;
   }
+
+  // Starting the foreground service immediately displays the single
+  // "Syncing messages" notification. Matrix/network work happens in its
+  // separate isolate.
+  await doBackgroundServiceTask(
+    BackgroundServiceTaskNotification(roomId, eventId),
+  );
 }
 
 class FirebasePushNotifier implements Notifier {
