@@ -213,7 +213,7 @@ WidgetsBinding ensureBindingInit() {
 }
 
 /// Initializes the bare necessities for the app to run in headless mode
-Future<void> initNecessary({bool isBackgroundNotificationWorker = false}) async {
+Future<void> initNecessary() async {
   sqfliteFfiInit();
   await preferences.init();
   await initDatabaseServer();
@@ -235,9 +235,7 @@ Future<void> initNecessary({bool isBackgroundNotificationWorker = false}) async 
   Diagnostics.setPostInit();
 
   shortcutsManager.init();
-  await NotificationManager.init(
-    isBackgroundService: isBackgroundNotificationWorker,
-  );
+  NotificationManager.init();
 
   NeedsPostLoginInit.doPostLoginInit();
 }
