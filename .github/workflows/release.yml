@@ -31,6 +31,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: 'true'
+
+      - name: Install unzip for the Flutter setup
+        run: choco install unzip --no-progress -y
         
       - name: Setup Flutter
         uses: subosito/flutter-action@v2.23.0

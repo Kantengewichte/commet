@@ -54,6 +54,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           allow-unsafe-pr-checkout: true
 
+      - name: Install unzip for the Flutter setup
+        run: choco install unzip --no-progress -y
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2.23.0
         with:
