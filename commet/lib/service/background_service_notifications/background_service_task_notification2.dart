@@ -89,11 +89,11 @@ class BackgroundNotificationsManager2 {
             entry["event_id"] as String,
           );
         } catch (e, s) {
-          Log.w("Notification sync failed; retaining event for WorkManager retry: $key");
+          Log.w(
+            "Notification sync failed; retaining event for WorkManager retry: $key",
+          );
           Log.onError(e, s);
           rethrow;
-
-
         }
       }
     } finally {
@@ -101,8 +101,7 @@ class BackgroundNotificationsManager2 {
 
       // Never discard pending work. WorkManager owns retries and starts a
       // fresh isolate when the network is available again.
-      if (queue.isEmpty &&
-          preferences.getPendingNotificationEvents().isEmpty) {
+      if (queue.isEmpty && preferences.getPendingNotificationEvents().isEmpty) {
         Log.i("Notification queue drained");
         await NotificationManager.cancelSyncingNotification();
       }
