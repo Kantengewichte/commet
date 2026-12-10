@@ -428,12 +428,34 @@ class _MatrixRoomPermissionsPageState extends State<MatrixRoomPermissionsPage> {
               continue;
 
             permissions.add(
+              final eventLabels = {
+                "m.room.encryption": Intl.message(
+                  "Room encryption",
+                  name: "permissionRoomEncryption",
+                ),
+                "m.room.server_acl": Intl.message(
+                  "Server access control list",
+                  name: "permissionServerAcl",
+                ),
+                "m.room.tombstone": Intl.message(
+                  "Room replacement",
+                  name: "permissionRoomTombstone",
+                ),
+                "m.room.canonical_alias": Intl.message(
+                  "Canonical room alias",
+                  name: "permissionCanonicalAlias",
+                ),
+              };
+              final eventLabel = eventLabels[entry.key] ?? entry.key;
               MatrixRoomPermissionEntry(
                 key: entry.key,
-                title: entry.key,
+                title: eventLabel,
                 keyParent: "events",
-                description:
-                    "Allow the user to send events of type '${entry.key}'",
+                description: Intl.message(
+                  "Allow the user to send events of type '{eventType}'",
+                  name: "permissionEventDescription",
+                  args: [eventLabel],
+                ),
                 icon: Icons.question_mark_rounded,
                 powerLevel: entry.value,
               ),
