@@ -3868,5 +3868,29 @@
         "description": "Description of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
+    },
+    "notificationSyncingMessages": "Nachrichten werden synchronisiert",
+    "@notificationSyncingMessages": {
+        "description": "Title of the persistent Android notification shown while pending messages are being fetched.",
+        "type": "text",
+        "placeholders": {}
+    },
+    "notificationFetchingNewMessages": "Neue Nachrichten werden abgerufen…",
+    "@notificationFetchingNewMessages": {
+        "description": "Text shown below the syncing notification while pending messages are being fetched.",
+        "type": "text",
+        "placeholders": {}
+    },
+    "notificationBackgroundUpdates": "Hintergrundaktualisierungen",
+    "@notificationBackgroundUpdates": {
+        "description": "Android notification channel name for background message synchronization.",
+        "type": "text",
+        "placeholders": {}
+    },
+    "notificationBackgroundUpdatesDescription": "Verwaltet Aufgaben im Hintergrund.",
+    "@notificationBackgroundUpdatesDescription": {
+        "description": "Description of the Android notification channel used for background message synchronization.",
+        "type": "text",
+        "placeholders": {}
     }
 }

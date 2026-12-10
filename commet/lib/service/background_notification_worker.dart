@@ -3,6 +3,8 @@ import 'package:commet/debug/log.dart';
 import 'package:commet/main.dart';
 import 'package:commet/service/background_service_notifications/background_service_task_notification2.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:commet/generated/intl/messages_all.dart';
 import 'package:workmanager/workmanager.dart';
 
 const String notificationSyncTaskName = 'commet.syncPendingNotifications';
@@ -16,6 +18,9 @@ void notificationSyncCallbackDispatcher() {
     if (task != notificationSyncTaskName) return true;
 
     WidgetsFlutterBinding.ensureInitialized();
+  final locale = WidgetsBinding.instance.platformDispatcher.locale;
+  Intl.defaultLocale = locale.languageCode;
+  await initializeMessages(locale.languageCode);
     isHeadless = true;
     Log.prefix = 'notification-worker';
 

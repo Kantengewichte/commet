@@ -13,6 +13,8 @@ import 'package:commet/main.dart';
 import 'package:commet/service/background_notification_worker.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:commet/generated/intl/messages_all.dart';
 
 // Manage these to enable / disable firebase
 // import 'package:firebase_core/firebase_core.dart';
@@ -32,6 +34,9 @@ Future<void> onForegroundMessage(dynamic message) async {
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
   WidgetsFlutterBinding.ensureInitialized();
+  final locale = WidgetsBinding.instance.platformDispatcher.locale;
+  Intl.defaultLocale = locale.languageCode;
+  await initializeMessages(locale.languageCode);
   Log.prefix = "fcm-background";
   Log.i("Got background message: ${message.data}");
   isHeadless = true;

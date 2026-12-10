@@ -20,6 +20,7 @@ import 'package:commet/config/platform_utils.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/main.dart';
 import 'package:media_kit/media_kit.dart';
+import 'package:intl/intl.dart';
 
 class NotificationManager {
   static Notifier? _notifier;
@@ -42,13 +43,16 @@ class NotificationManager {
     final plugin = FlutterLocalNotificationsPlugin();
     await plugin.show(
       _syncingNotificationId,
-      'Syncing messages',
-      'Fetching new messages…',
-      const NotificationDetails(
+      Intl.message('Syncing messages', name: 'notificationSyncingMessages'),
+      Intl.message('Fetching new messages…', name: 'notificationFetchingNewMessages'),
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _syncingChannelId,
-          'Background Updates',
-          channelDescription: 'Manages tasks in the background.',
+          Intl.message('Background updates', name: 'notificationBackgroundUpdates'),
+          channelDescription: Intl.message(
+            'Manages tasks in the background.',
+            name: 'notificationBackgroundUpdatesDescription',
+          ),
           category: AndroidNotificationCategory.service,
           ongoing: true,
           silent: true,
