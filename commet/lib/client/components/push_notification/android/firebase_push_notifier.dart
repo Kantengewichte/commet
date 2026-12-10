@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:commet/client/components/push_notification/android/android_notifier.dart';
 import 'package:commet/client/components/push_notification/notification_content.dart';
+import 'package:commet/client/components/push_notification/notification_manager.dart';
 import 'package:commet/client/components/push_notification/notifier.dart';
 import 'package:commet/client/room.dart';
 import 'package:commet/debug/log.dart';
@@ -67,14 +68,16 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
 
   // Show one stable progress notification immediately, then hand the
   // durable queue to WorkManager. This callback never starts an FGS.
+  await NotificationManager.init(isBackgroundService: true);
+  await NotificationManager.notifierLoading;
   await NotificationManager.showSyncingNotification();
 
   await Workmanager().initialize(notificationSyncCallbackDispatcher);
   await Workmanager().registerOneOffTask(
-    'commet-notification-$eventId',
+    notificationSyncUniqueName,
     notificationSyncTaskName,
     constraints: Constraints(networkType: NetworkType.connected),
-    existingWorkPolicy: ExistingWorkPolicy.append,
+    existingWorkPolicy: ExistingWorkPolicy.appendOrReplace,
     backoffPolicy: BackoffPolicy.exponential,
     backoffPolicyDelay: const Duration(seconds: 10),
     tag: notificationSyncUniqueName,
