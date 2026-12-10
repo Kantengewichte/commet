@@ -45,9 +45,6 @@ class BackgroundNotificationsManager2 {
   String _eventKey(Map<String, dynamic> data) =>
       "${data["room_id"]}|${data["event_id"]}";
 
-  Future<void> _persistQueue() =>
-      preferences.setPendingNotificationEvents(queue);
-
   Future<void> onReceived(Map<String, dynamic>? data) async {
     if (data == null) return;
 
@@ -58,10 +55,10 @@ class BackgroundNotificationsManager2 {
       return;
     }
 
+    await preferences.enqueuePendingNotificationEvent(data);
     if (!queue.any((item) => _eventKey(item) == _eventKey(data))) {
       queue.add(Map<String, dynamic>.from(data));
-      await _persistQueue();
-      Log.i("Persisted notification event; pending count: ${queue.length}");
+      Log.i("Queued notification event; pending count: ${queue.length}");
     }
 
     if (!_isFlushing) {
@@ -89,7 +86,10 @@ class BackgroundNotificationsManager2 {
           await handleMessage(entry);
           queue.removeAt(0);
           _retryAttempts.remove(key);
-          await _persistQueue();
+          await preferences.removePendingNotificationEvent(
+            entry["room_id"] as String,
+            entry["event_id"] as String,
+          );
         } catch (e, s) {
           Log.w("Notification sync failed; retaining event for retry: $key");
           Log.onError(e, s);

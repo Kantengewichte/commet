@@ -59,9 +59,12 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
     return;
   }
 
-  // Starting the foreground service immediately displays the single
-  // "Syncing messages" notification. Matrix/network work happens in its
-  // separate isolate.
+  // Persist before asking Android to start the service. If the process is
+  // stopped between these steps, the next worker startup can still recover it.
+  await preferences.enqueuePendingNotificationEvent(data);
+
+  // The callback performs no Matrix or HTTP work. Starting the existing
+  // foreground service shows one shared, silent "Syncing messages" notice.
   await doBackgroundServiceTask(
     BackgroundServiceTaskNotification(roomId, eventId),
   );

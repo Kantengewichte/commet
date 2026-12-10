@@ -35,32 +35,54 @@ class Preferences {
 
   static const String _systemHotkey = "system_wide_hotkey";
 
-  static const String _pendingNotificationEvents = "pending_notification_events";
+  static const String _pendingNotificationEventPrefix =
+      "pending_notification_event:";
 
-  /// Pending FCM event references owned by the background notification worker.
-  /// Only the worker writes this key, so its queue survives service/process restarts.
-  List<Map<String, dynamic>> getPendingNotificationEvents() {
-    final raw = _preferences?.getString(_pendingNotificationEvents);
-    if (raw == null || raw.isEmpty) return [];
+  String _pendingNotificationEventKey(
+    String roomId,
+    String eventId,
+  ) =>
+      "$_pendingNotificationEventPrefix${base64Url.encode(utf8.encode(roomId))}:${base64Url.encode(utf8.encode(eventId))}";
 
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! List) return [];
-      return decoded
-          .whereType<Map>()
-          .map((item) => Map<String, dynamic>.from(item))
-          .toList(growable: true);
-    } catch (_) {
-      return [];
-    }
+  /// Store each event under its own key. This avoids read/modify/write races
+  /// when Android invokes more than one FCM background callback concurrently.
+  Future<void> enqueuePendingNotificationEvent(
+    Map<String, dynamic> event,
+  ) async {
+    final roomId = event["room_id"] as String?;
+    final eventId = event["event_id"] as String?;
+    if (roomId == null || eventId == null) return;
+
+    await _preferences!.setString(
+      _pendingNotificationEventKey(roomId, eventId),
+      jsonEncode(event),
+    );
   }
 
-  Future<void> setPendingNotificationEvents(
-    List<Map<String, dynamic>> events,
+  List<Map<String, dynamic>> getPendingNotificationEvents() {
+    final result = <Map<String, dynamic>>[];
+    for (final key in _preferences!.getKeys()) {
+      if (!key.startsWith(_pendingNotificationEventPrefix)) continue;
+      final raw = _preferences!.getString(key);
+      if (raw == null) continue;
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) {
+          result.add(Map<String, dynamic>.from(decoded));
+        }
+      } catch (_) {
+        // Ignore a corrupt item without losing the rest of the queue.
+      }
+    }
+    return result;
+  }
+
+  Future<void> removePendingNotificationEvent(
+    String roomId,
+    String eventId,
   ) async {
-    await _preferences!.setString(
-      _pendingNotificationEvents,
-      jsonEncode(events),
+    await _preferences!.remove(
+      _pendingNotificationEventKey(roomId, eventId),
     );
   }
 
