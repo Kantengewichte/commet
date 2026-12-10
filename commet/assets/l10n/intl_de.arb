@@ -4026,5 +4026,27 @@
         "placeholders": {
             "type": {}
         }
+    },
+    "pollVoteCount": "{count, plural, =0{0 Stimmen} one{1 Stimme} other{{count} Stimmen}}",
+    "@pollVoteCount": {
+        "description": "Number of votes in a poll",
+        "type": "text",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "pollResultsVisibilityNotice": "Die Ergebnisse sind sichtbar, sobald die Umfrage beendet ist",
+    "@pollResultsVisibilityNotice": {
+        "description": "Notice shown while poll results are hidden",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollEndedNotice": "Diese Umfrage ist beendet",
+    "@pollEndedNotice": {
+        "description": "Notice shown when a poll has ended",
+        "type": "text",
+        "placeholders": {}
     }
 }
