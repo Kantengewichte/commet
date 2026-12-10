@@ -80,7 +80,7 @@ class ImageSelectDialog extends StatelessWidget {
       children: [
         Expanded(
           child: tiamat.Button.secondary(
-            text: CommonStrings.promptCancel,
+            text: Intl.message("Cancel", name: "imageDialogCancel"),
             onTap: onCancel,
           ),
         ),
@@ -117,7 +117,7 @@ class ImageSelectDialog extends StatelessWidget {
             },
           ),
           tiamat.Button.secondary(
-            text: CommonStrings.promptCancel,
+            text: Intl.message("Cancel", name: "imageDialogCancel"),
             onTap: onCancel,
           ),
         ],
@@ -171,7 +171,7 @@ class ImageSelectDialog extends StatelessWidget {
               children: [
                 Expanded(
                   child: tiamat.Button.secondary(
-                    text: CommonStrings.promptCancel,
+                    text: Intl.message("Cancel", name: "imageDialogCancel"),
                     onTap: () => Navigator.of(dialogContext).pop(false),
                   ),
                 ),
