@@ -73,7 +73,7 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
     notificationSyncUniqueName,
     notificationSyncTaskName,
     constraints: Constraints(networkType: NetworkType.connected),
-    existingWorkPolicy: ExistingWorkPolicy.appendOrReplace,
+    existingWorkPolicy: ExistingWorkPolicy.append,
     backoffPolicy: BackoffPolicy.exponential,
     backoffPolicyDelay: const Duration(seconds: 10),
     tag: notificationSyncUniqueName,
