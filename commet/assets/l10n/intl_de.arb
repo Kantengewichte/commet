@@ -3755,5 +3755,11 @@
         "placeholders": {
             "eventType": {}
         }
+    },
+    "userProfileEnterColorCode": "Farbcode eingeben",
+    "@userProfileEnterColorCode": {
+        "description": "Title of the dialog for entering a custom profile color",
+        "type": "text",
+        "placeholders": {}
     }
 }
