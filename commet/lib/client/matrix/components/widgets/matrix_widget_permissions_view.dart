@@ -250,7 +250,14 @@ class _MatrixWidgetPermissionsViewState
               });
             },
           ),
-          tiamat.Text.labelLow(capability.raw),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              tiamat.Text.labelLow(capability.eventType == null ? capability.raw : capability.localizedEventType),
+              if (capability.eventType != null)
+                tiamat.Text.tiny(capability.localizedDescription),
+            ],
+          ),
         ],
       ),
     );
