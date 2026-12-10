@@ -29,15 +29,13 @@ class GeneralSettingsPageState extends State<GeneralSettingsPage> {
     name: "labelGifSearchToggle",
   );
 
-  String labelGifSearchDescriptionGeneric(
-    proxyUrl,
-    serviceName,
-  ) => Intl.message(
-    "Enable use of {serviceName} GIF search. Requests will be proxied via {proxyUrl}",
-    desc: "Explains that gifs will be fetched via proxy",
-    args: [serviceName, proxyUrl],
-    name: "labelGifSearchDescriptionGeneric",
-  );
+  String labelGifSearchDescriptionGeneric(proxyUrl, serviceName) =>
+      Intl.message(
+        "Enable use of {serviceName} GIF search. Requests will be proxied via {proxyUrl}",
+        desc: "Explains that gifs will be fetched via proxy",
+        args: [serviceName, proxyUrl],
+        name: "labelGifSearchDescriptionGeneric",
+      );
 
   String get labelUrlPreviewInEncryptedChatTitle => Intl.message(
     "URL Preview in Encrypted Chats",
