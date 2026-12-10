@@ -157,40 +157,56 @@ class TimelineViewEntryState extends State<TimelineViewEntry>
 
     _widgetType = eventToDisplayType(event, polls: polls);
 
-    bool isCollapsible = false;
+    // Hidden protocol events are omitted from the widget tree. They must
+    // therefore never become the root or a child of a collapsed group.
+    // When looking for adjacent visible events, skip over them so they remain
+    // transparent to grouping.
+    final isCollapsible =
+        _widgetType != TimelineEventWidgetDisplayType.hidden &&
+        isEventTypeCollapsible(_widgetType);
+
     bool isPrevCollapsible = false;
     bool isNextCollapsible = false;
-
-    isCollapsible = isEventTypeCollapsible(_widgetType);
-
     bool showRedactions = false;
 
-    if (widget.timeline.events.length > eventIndex + 1) {
-      var prevEvent = widget.timeline.events[eventIndex + 1];
-      var prevEventType = eventToDisplayType(prevEvent, polls: polls);
+    var prevIndex = eventIndex + 1;
+    while (prevIndex < widget.timeline.events.length) {
+      var prevEvent = widget.timeline.events[prevIndex];
+      var prevType = eventToDisplayType(prevEvent, polls: polls);
+      if (prevType == TimelineEventWidgetDisplayType.hidden) {
+        prevIndex += 1;
+        continue;
+      }
 
-      isPrevCollapsible = isEventTypeCollapsible(prevEventType);
+      isPrevCollapsible = isEventTypeCollapsible(prevType);
       if (widget.timeline.isEventRedacted(prevEvent) == true) {
         isPrevCollapsible = !showRedactions;
       }
+      break;
     }
 
-    if (eventIndex > 0) {
-      var nextEvent = widget.timeline.events[eventIndex - 1];
-      var nextEventType = eventToDisplayType(nextEvent, polls: polls);
-      isNextCollapsible = isEventTypeCollapsible(nextEventType);
+    var nextIndex = eventIndex - 1;
+    while (nextIndex >= 0) {
+      var nextEvent = widget.timeline.events[nextIndex];
+      var nextType = eventToDisplayType(nextEvent, polls: polls);
+      if (nextType == TimelineEventWidgetDisplayType.hidden) {
+        nextIndex -= 1;
+        continue;
+      }
 
+      isNextCollapsible = isEventTypeCollapsible(nextType);
       if (widget.timeline.isEventRedacted(nextEvent) == true) {
         isNextCollapsible = !showRedactions;
       }
+      break;
     }
 
-    if (preferences.collapseStateEvents.value) {
-      if (isCollapsible && isNextCollapsible && !isPrevCollapsible) {
+    if (preferences.collapseStateEvents.value && isCollapsible) {
+      if (isNextCollapsible && !isPrevCollapsible) {
         collapse = TimelineEventWidgetCollapseType.root;
       }
 
-      if (isCollapsible && isPrevCollapsible) {
+      if (isPrevCollapsible) {
         collapse = TimelineEventWidgetCollapseType.child;
       }
     }
