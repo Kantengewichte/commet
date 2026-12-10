@@ -56,10 +56,8 @@ class _TimelineEventViewPollState extends State<TimelineEventViewPoll>
     name: 'pollResultsVisibilityNotice',
   );
 
-  String get _pollEndedNotice => Intl.message(
-    'This poll has ended',
-    name: 'pollEndedNotice',
-  );
+  String get _pollEndedNotice =>
+      Intl.message('This poll has ended', name: 'pollEndedNotice');
 
   @override
   void initState() {
