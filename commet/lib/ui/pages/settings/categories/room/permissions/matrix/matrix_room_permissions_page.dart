@@ -429,33 +429,51 @@ class _MatrixRoomPermissionsPageState extends State<MatrixRoomPermissionsPage> {
 
             final eventLabels = {
               "m.room.encryption": Intl.message(
-                "Room encryption",
+                "Enable room encryption",
                 name: "permissionRoomEncryption",
               ),
               "m.room.server_acl": Intl.message(
-                "Server access control list",
+                "Manage allowed servers",
                 name: "permissionServerAcl",
               ),
               "m.room.tombstone": Intl.message(
-                "Room replacement",
+                "Replace or retire the room",
                 name: "permissionRoomTombstone",
               ),
               "m.room.canonical_alias": Intl.message(
-                "Canonical room alias",
+                "Set the primary room address",
                 name: "permissionCanonicalAlias",
               ),
             };
-            final eventLabel = eventLabels[entry.key] ?? entry.key;
+            final eventDescriptions = {
+              "m.room.encryption": Intl.message(
+                "Enables end-to-end encryption for the room. Once enabled, clients do not allow it to be turned off.",
+                name: "permissionRoomEncryptionDescription",
+              ),
+              "m.room.server_acl": Intl.message(
+                "Controls which homeservers may participate in the room. Incorrect rules can block your own or other trusted servers.",
+                name: "permissionServerAclDescription",
+              ),
+              "m.room.tombstone": Intl.message(
+                "Retires this room during an upgrade and directs users to its replacement room.",
+                name: "permissionRoomTombstoneDescription",
+              ),
+              "m.room.canonical_alias": Intl.message(
+                "Sets the room's primary human-readable address. The alias must already exist and point to this room.",
+                name: "permissionCanonicalAliasDescription",
+              ),
+            };
             permissions.add(
               MatrixRoomPermissionEntry(
                 key: entry.key,
-                title: eventLabel,
+                title: eventLabels[entry.key] ?? entry.key,
                 keyParent: "events",
-                description: Intl.message(
-                  "Allow the user to send events of type '{eventType}'",
-                  name: "permissionEventDescription",
-                  args: [eventLabel],
-                ),
+                description: eventDescriptions[entry.key] ??
+                    Intl.message(
+                      "Allows the user to send events of type '{eventType}'.",
+                      name: "permissionEventDescription",
+                      args: [entry.key],
+                    ),
                 icon: Icons.question_mark_rounded,
                 powerLevel: entry.value,
               ),
