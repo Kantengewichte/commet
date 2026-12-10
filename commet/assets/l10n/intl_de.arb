@@ -3342,7 +3342,9 @@
     "@promptConfirmationUnblockUser": {
         "description": "Confirmation text shown before unblocking a user",
         "type": "text",
-        "placeholders": {"user":{}}
+        "placeholders": {
+            "user": {}
+        }
     },
     "labelNoUsersBlocked": "Du hast niemanden blockiert!",
     "@labelNoUsersBlocked": {
@@ -3438,7 +3440,9 @@
     "@pollOption": {
         "description": "Label for a poll answer option",
         "type": "text",
-        "placeholders": {"number":{}}
+        "placeholders": {
+            "number": {}
+        }
     },
     "pollAllowMultipleAnswers": "Mehrere Antworten erlauben",
     "@pollAllowMultipleAnswers": {
@@ -3492,7 +3496,9 @@
     "@emojiPackProxyNotice": {
         "description": "Notice showing which proxy is used to fetch a Signal sticker pack",
         "type": "text",
-        "placeholders": {"proxyUrl":{}}
+        "placeholders": {
+            "proxyUrl": {}
+        }
     },
     "emojiPackSelectFiles": "Dateien auswählen",
     "@emojiPackSelectFiles": {
@@ -3528,7 +3534,9 @@
     "@emojiPackImportCount": {
         "description": "Button to import the selected emoticons",
         "type": "text",
-        "placeholders": {"count":{}}
+        "placeholders": {
+            "count": {}
+        }
     },
     "widgetPermissionCustomEvents": "Benutzerdefinierte Ereignisse",
     "@widgetPermissionCustomEvents": {
@@ -3601,4 +3609,151 @@
         "description": "Description of the call permissions group",
         "type": "text",
         "placeholders": {}
-    }}
+    },
+    "memberActionSetRole": "Rolle festlegen",
+    "@memberActionSetRole": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionPickRole": "Rolle für {user} auswählen",
+    "@memberActionPickRole": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "memberActionBlock": "Blockieren",
+    "@memberActionBlock": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionUnblock": "Entsperren",
+    "@memberActionUnblock": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionKick": "Aus dem Raum werfen",
+    "@memberActionKick": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionBan": "Aus dem Raum verbannen",
+    "@memberActionBan": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberConfirmKick": "Möchtest du {user} wirklich aus dem Raum werfen?",
+    "@memberConfirmKick": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "memberConfirmBan": "Möchtest du {user} wirklich aus dem Raum verbannen?",
+    "@memberConfirmBan": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "pollCreateTitle": "Umfrage erstellen",
+    "@pollCreateTitle": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollCreateAction": "Erstellen",
+    "@pollCreateAction": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "loginWithProvider": "Mit {provider} anmelden",
+    "@loginWithProvider": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "provider": {}
+        }
+    },
+    "loginContinueWithProvider": "Weiter mit {provider}",
+    "@loginContinueWithProvider": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "provider": {}
+        }
+    },
+    "promptSearchGif": "GIF suchen",
+    "@promptSearchGif": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionRequestIntro": "'{name}' möchte in deinem Namen die folgenden Aktionen ausführen dürfen:",
+    "@widgetPermissionRequestIntro": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "widgetPermissionRememberChoices": "Auswahl merken:",
+    "@widgetPermissionRememberChoices": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionPartialWarning": "Einige Berechtigungen werden nicht erteilt. Das Widget funktioniert möglicherweise nicht wie vorgesehen.",
+    "@widgetPermissionPartialWarning": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionSubmit": "Bestätigen",
+    "@widgetPermissionSubmit": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventRoomEncryption": "Raumverschlüsselung",
+    "@widgetEventRoomEncryption": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventServerAcl": "Server-Zugriffskontrollliste",
+    "@widgetEventServerAcl": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventTombstone": "Raumersetzung",
+    "@widgetEventTombstone": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventCanonicalAlias": "Kanonischer Raumalias",
+    "@widgetEventCanonicalAlias": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionEventDescription": "Dem Benutzer erlauben, Ereignisse des Typs '{eventType}' zu senden",
+    "@widgetPermissionEventDescription": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "eventType": {}
+        }
+    }
+}
