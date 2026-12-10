@@ -3889,6 +3889,17 @@
     "@messagePowerLevelsChanged": {
         "description": "Timeline message shown when a user changes room power levels",
         "type": "text",
-        "placeholders": { "user": {} }
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "messageUserKicked": "$user was kicked from the room by $sender",
+    "@messageUserKicked": {
+        "description": "Timeline message shown when a user is kicked from a room",
+        "type": "text",
+        "placeholders": {
+            "user": {},
+            "sender": {}
+        }
     }
 }
