@@ -315,19 +315,24 @@ class MatrixBackgroundRoom implements Room {
       result = await tryDecryptEvent(result);
     }
 
-    if ([
-      matrix.EventTypes.Encrypted,
+    // Only event types with an intentional notification representation are
+    // allowed through. Poll responses, reactions, receipts, membership
+    // changes, and unknown extensible events must not become generic
+    // "Unknown event type" notifications.
+    const supportedNotificationTypes = {
       matrix.EventTypes.Message,
-      // Poll start/end events have a plain-text fallback, just like messages.
       "org.matrix.msc3381.poll.start",
       "org.matrix.msc3381.poll.end",
       "m.poll.start",
       "m.poll.end",
-    ].contains(result.type)) {
-      return MatrixBackgroundTimelineEventMessage(result);
+    };
+
+    if (!supportedNotificationTypes.contains(result.type)) {
+      Log.i("Ignoring unsupported notification event type: ${result.type}");
+      return null;
     }
 
-    return null;
+    return MatrixBackgroundTimelineEventMessage(result);
   }
 
   @override

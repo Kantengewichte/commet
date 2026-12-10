@@ -193,9 +193,11 @@ class BackgroundNotificationsManager2 {
     }
 
     if (event == null) {
-      throw Exception(
-        "Unable to fetch room event for notification\n$exception",
-      );
+      // A null event means the event type is intentionally not supported for
+      // notifications. Drop it from the durable queue instead of retrying it
+      // forever. Actual fetch/network errors are thrown above and retried.
+      Log.i("Skipping unsupported event for notification: $eventId");
+      return;
     }
 
     final member = await room.fetchMember(event.senderId);
