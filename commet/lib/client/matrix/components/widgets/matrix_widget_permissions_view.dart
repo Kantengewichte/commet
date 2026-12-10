@@ -2,6 +2,7 @@ import 'package:commet/client/components/widgets/widget_component.dart';
 import 'package:commet/client/matrix/components/widgets/matrix_widget_permission_groups.dart';
 import 'package:commet/ui/navigation/adaptive_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import 'package:tiamat/tiamat.dart' as tiamat;
 
@@ -55,7 +56,11 @@ class _MatrixWidgetPermissionsViewState
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: tiamat.Text.label(
-                  "'${widget.runner.info.name}' would like permission to do the following actions on your behalf:",
+                  Intl.message(
+                    "'{name}' would like permission to do the following actions on your behalf:",
+                    name: "widgetPermissionRequestIntro",
+                    args: [widget.runner.info.name],
+                  ),
                 ),
               ),
               buildGroups(),
@@ -74,7 +79,12 @@ class _MatrixWidgetPermissionsViewState
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    tiamat.Text.labelLow("Remember choices: "),
+                    tiamat.Text.labelLow(
+                      Intl.message(
+                        "Remember choices:",
+                        name: "widgetPermissionRememberChoices",
+                      ),
+                    ),
                     tiamat.Switch(
                       state: rememberChoice,
                       onChanged: (value) {
@@ -90,11 +100,14 @@ class _MatrixWidgetPermissionsViewState
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: tiamat.Text.labelLow(
-                    "Some permissions will not be granted, the widget may not function as intended",
+                    Intl.message(
+                      "Some permissions will not be granted, the widget may not function as intended",
+                      name: "widgetPermissionPartialWarning",
+                    ),
                   ),
                 ),
               tiamat.Button(
-                text: "Submit",
+                text: Intl.message("Submit", name: "widgetPermissionSubmit"),
                 onTap: () {
                   Navigator.of(context).pop(
                     DialogResult(
@@ -249,7 +262,18 @@ class _MatrixWidgetPermissionsViewState
               });
             },
           ),
-          tiamat.Text.labelLow(capability.raw),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              tiamat.Text.labelLow(
+                capability.eventType == null
+                    ? capability.raw
+                    : capability.localizedEventType,
+              ),
+              if (capability.eventType != null)
+                tiamat.Text.tiny(capability.localizedDescription),
+            ],
+          ),
         ],
       ),
     );

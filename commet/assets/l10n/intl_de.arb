@@ -1389,7 +1389,7 @@
         "type": "text",
         "placeholders": {}
     },
-    "labelMatrixPermissionsRoomDeleteMessagesDescription": "rmöglicht es dem Benutzer, von anderen gesendete Nachrichten zu löschen",
+    "labelMatrixPermissionsRoomDeleteMessagesDescription": "Ermöglicht es dem Benutzer, von anderen gesendete Nachrichten zu löschen",
     "@labelMatrixPermissionsRoomDeleteMessagesDescription": {
         "description": "Describes the permission to delete messages",
         "type": "text",
@@ -3335,6 +3335,537 @@
     "errorEnableWebNotifications": "Browser-Benachrichtigungen konnten nicht aktiviert werden. Du kannst es in den Benachrichtigungseinstellungen erneut versuchen.",
     "@errorEnableWebNotifications": {
         "description": "Error shown when browser push notifications could not be enabled",
+        "type": "text",
+        "placeholders": {}
+    },
+    "promptConfirmationUnblockUser": "Möchtest du den Benutzer `{user}` wirklich entblockieren?",
+    "@promptConfirmationUnblockUser": {
+        "description": "Confirmation text shown before unblocking a user",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "labelNoUsersBlocked": "Du hast niemanden blockiert!",
+    "@labelNoUsersBlocked": {
+        "description": "Empty state shown when no accounts are blocked",
+        "type": "text",
+        "placeholders": {}
+    },
+    "headerBlockedAccounts": "Blockierte Konten",
+    "@headerBlockedAccounts": {
+        "description": "Header for the list of blocked accounts",
+        "type": "text",
+        "placeholders": {}
+    },
+    "promptUnblockTitle": "Entblockieren?",
+    "@promptUnblockTitle": {
+        "description": "Title of the unblock confirmation dialog",
+        "type": "text",
+        "placeholders": {}
+    },
+    "changeImageDialogTitle": "Bild ändern",
+    "@changeImageDialogTitle": {
+        "description": "Title for the dialog used to change an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "removeImagePrompt": "Bild entfernen",
+    "@removeImagePrompt": {
+        "description": "Button text for removing an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pickImagePrompt": "Bild auswählen",
+    "@pickImagePrompt": {
+        "description": "Button text for picking an image",
+        "type": "text",
+        "placeholders": {}
+    },
+    "confirmRemovePrompt": "Möchtest du dieses Bild wirklich entfernen?",
+    "@confirmRemovePrompt": {
+        "description": "Prompt text for confirming image removal",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emptyImagePrompt": "Kein Bild festgelegt",
+    "@emptyImagePrompt": {
+        "description": "Text shown when there is no image to display",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelMatrixPermissionsMentionRoomTitle": "@room-Erwähnungen verwenden",
+    "@labelMatrixPermissionsMentionRoomTitle": {
+        "description": "Title for permission to use @room mentions",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelMatrixPermissionsMentionRoomDescription": "Die Verwendung von '@room' erlauben, um alle Mitglieder des Raums zu benachrichtigen",
+    "@labelMatrixPermissionsMentionRoomDescription": {
+        "description": "Description for permission to use @room mentions",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollQuestion": "Frage",
+    "@pollQuestion": {
+        "description": "Label for the poll question field",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOpen": "Offene Umfrage",
+    "@pollOpen": {
+        "description": "Poll type where voters can see results as they arrive",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollClosed": "Geschlossene Umfrage",
+    "@pollClosed": {
+        "description": "Poll type where results are hidden until the poll ends",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOpenDescription": "Teilnehmende können die Ergebnisse live sehen",
+    "@pollOpenDescription": {
+        "description": "Description of an open poll",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollClosedDescription": "Die Stimmen bleiben bis zum Ende der Umfrage verborgen",
+    "@pollClosedDescription": {
+        "description": "Description of a closed poll",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollOption": "Option {number}",
+    "@pollOption": {
+        "description": "Label for a poll answer option",
+        "type": "text",
+        "placeholders": {
+            "number": {}
+        }
+    },
+    "pollAllowMultipleAnswers": "Mehrere Antworten erlauben",
+    "@pollAllowMultipleAnswers": {
+        "description": "Setting that allows voters to select multiple poll answers",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollAddOption": "Option hinzufügen",
+    "@pollAddOption": {
+        "description": "Button to add another poll option",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollMissingQuestion": "Die Umfrage benötigt eine Frage",
+    "@pollMissingQuestion": {
+        "description": "Validation error shown when the poll question is empty",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollBlankOption": "Umfrageoptionen dürfen nicht leer sein",
+    "@pollBlankOption": {
+        "description": "Validation error shown when a poll option is empty",
+        "type": "text",
+        "placeholders": {}
+    },
+    "loginForgotPassword": "Passwort vergessen?",
+    "@loginForgotPassword": {
+        "description": "Link to the password reset flow",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackSourceTitle": "Quelle des Pakets auswählen",
+    "@emojiPackSourceTitle": {
+        "description": "Header for selecting an emoji pack import source",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackEnterUrl": "URL eingeben",
+    "@emojiPackEnterUrl": {
+        "description": "Placeholder for the emoji pack URL field",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackSupportedSources": "Unterstützt: sgnl:// und signal.art",
+    "@emojiPackSupportedSources": {
+        "description": "Hint listing supported Signal sticker pack URL formats",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackProxyNotice": "Die Anfrage wird über {proxyUrl} weitergeleitet",
+    "@emojiPackProxyNotice": {
+        "description": "Notice showing which proxy is used to fetch a Signal sticker pack",
+        "type": "text",
+        "placeholders": {
+            "proxyUrl": {}
+        }
+    },
+    "emojiPackSelectFiles": "Dateien auswählen",
+    "@emojiPackSelectFiles": {
+        "description": "Button to select local emoji pack files",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackName": "Paketname",
+    "@emojiPackName": {
+        "description": "Label for the imported emoji pack name",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackOptional": "Optional:",
+    "@emojiPackOptional": {
+        "description": "Label introducing optional emoji pack settings",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackPrefix": "Präfix",
+    "@emojiPackPrefix": {
+        "description": "Label for an optional emoji name prefix",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackOverrideName": "Name überschreiben",
+    "@emojiPackOverrideName": {
+        "description": "Label for overriding imported emoji names",
+        "type": "text",
+        "placeholders": {}
+    },
+    "emojiPackImportCount": "{count} Emoticons importieren!",
+    "@emojiPackImportCount": {
+        "description": "Button to import the selected emoticons",
+        "type": "text",
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "widgetPermissionCustomEvents": "Benutzerdefinierte Ereignisse",
+    "@widgetPermissionCustomEvents": {
+        "description": "Name of the custom events widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCustomEventsDescription": "Benutzerdefinierte Ereignisdaten senden und empfangen",
+    "@widgetPermissionCustomEventsDescription": {
+        "description": "Description of the custom events permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionMedia": "Medien",
+    "@widgetPermissionMedia": {
+        "description": "Name of the media widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionMediaDescription": "Dateien auf deinen Homeserver hochladen und von dort herunterladen",
+    "@widgetPermissionMediaDescription": {
+        "description": "Description of the media permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionReadRoom": "Rauminformationen lesen",
+    "@widgetPermissionReadRoom": {
+        "description": "Name of the read room information widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionReadRoomDescription": "Informationen über den aktuellen Raumstatus lesen, z. B. Name und Mitglieder",
+    "@widgetPermissionReadRoomDescription": {
+        "description": "Description of the read room information permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionManageChat": "Chat verwalten",
+    "@widgetPermissionManageChat": {
+        "description": "Name of the manage chat widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionManageChatDescription": "Nachrichten in diesem Raum lesen, senden und löschen",
+    "@widgetPermissionManageChatDescription": {
+        "description": "Description of the manage chat permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionAdminPowers": "Administratorrechte",
+    "@widgetPermissionAdminPowers": {
+        "description": "Name of the admin powers widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionAdminPowersDescription": "Berechtigungen und Benutzerrollen / Power-Level ändern.\\nWenn das Widget Änderungen vornehmen möchte, wird später eine zusätzliche Bestätigung angefordert",
+    "@widgetPermissionAdminPowersDescription": {
+        "description": "Description of the admin powers permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCalls": "Anrufberechtigungen",
+    "@widgetPermissionCalls": {
+        "description": "Name of the call permissions widget permission group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionCallsDescription": "Anrufe tätigen, verwalten und ihnen beitreten",
+    "@widgetPermissionCallsDescription": {
+        "description": "Description of the call permissions group",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionSetRole": "Rolle festlegen",
+    "@memberActionSetRole": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionPickRole": "Rolle für {user} auswählen",
+    "@memberActionPickRole": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "memberActionBlock": "Blockieren",
+    "@memberActionBlock": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionUnblock": "Entsperren",
+    "@memberActionUnblock": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionKick": "Aus dem Raum werfen",
+    "@memberActionKick": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberActionBan": "Aus dem Raum verbannen",
+    "@memberActionBan": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "memberConfirmKick": "Möchtest du {user} wirklich aus dem Raum werfen?",
+    "@memberConfirmKick": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "memberConfirmBan": "Möchtest du {user} wirklich aus dem Raum verbannen?",
+    "@memberConfirmBan": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "user": {}
+        }
+    },
+    "pollCreateTitle": "Umfrage erstellen",
+    "@pollCreateTitle": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "pollCreateAction": "Erstellen",
+    "@pollCreateAction": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "loginWithProvider": "Mit {provider} anmelden",
+    "@loginWithProvider": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "provider": {}
+        }
+    },
+    "loginContinueWithProvider": "Weiter mit {provider}",
+    "@loginContinueWithProvider": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "provider": {}
+        }
+    },
+    "promptSearchGif": "GIF suchen",
+    "@promptSearchGif": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionRequestIntro": "'{name}' möchte in deinem Namen die folgenden Aktionen ausführen dürfen:",
+    "@widgetPermissionRequestIntro": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "widgetPermissionRememberChoices": "Auswahl merken:",
+    "@widgetPermissionRememberChoices": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionPartialWarning": "Einige Berechtigungen werden nicht erteilt. Das Widget funktioniert möglicherweise nicht wie vorgesehen.",
+    "@widgetPermissionPartialWarning": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionSubmit": "Bestätigen",
+    "@widgetPermissionSubmit": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventRoomEncryption": "Raumverschlüsselung aktivieren",
+    "@widgetEventRoomEncryption": {
+        "description": "Name of the Matrix room encryption permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventServerAcl": "Zugelassene Server verwalten",
+    "@widgetEventServerAcl": {
+        "description": "Name of the Matrix server ACL permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventTombstone": "Raum ersetzen oder stilllegen",
+    "@widgetEventTombstone": {
+        "description": "Name of the Matrix room tombstone permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventCanonicalAlias": "Primäre Raumadresse festlegen",
+    "@widgetEventCanonicalAlias": {
+        "description": "Name of the Matrix canonical alias permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetPermissionEventDescription": "Dem Benutzer erlauben, Ereignisse des Typs '{eventType}' zu senden",
+    "@widgetPermissionEventDescription": {
+        "description": "Localized UI text",
+        "type": "text",
+        "placeholders": {
+            "eventType": {}
+        }
+    },
+    "userProfileEnterColorCode": "Farbcode eingeben",
+    "@userProfileEnterColorCode": {
+        "description": "Title of the dialog for entering a custom profile color",
+        "type": "text",
+        "placeholders": {}
+    },
+    "imageDialogCancel": "Abbrechen",
+    "@imageDialogCancel": {
+        "description": "Localized label for the imageDialogCancel UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "inviteRecommended": "Empfohlen",
+    "@inviteRecommended": {
+        "description": "Localized label for the inviteRecommended UI text",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionRoomEncryption": "Raumverschlüsselung aktivieren",
+    "@permissionRoomEncryption": {
+        "description": "Name of the Matrix room encryption permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionServerAcl": "Zugelassene Server verwalten",
+    "@permissionServerAcl": {
+        "description": "Name of the Matrix server ACL permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionRoomTombstone": "Raum ersetzen oder stilllegen",
+    "@permissionRoomTombstone": {
+        "description": "Name of the Matrix room tombstone permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionCanonicalAlias": "Primäre Raumadresse festlegen",
+    "@permissionCanonicalAlias": {
+        "description": "Name of the Matrix canonical alias permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionEventDescription": "Dem Benutzer erlauben, Ereignisse des Typs '{eventType}' zu senden",
+    "@permissionEventDescription": {
+        "description": "Localized label for the permissionEventDescription UI text",
+        "type": "text",
+        "placeholders": {
+            "eventType": {}
+        }
+    },
+    "labelSettingsTabFiltering": "Inhaltsfilterung",
+    "@labelSettingsTabFiltering": {
+        "description": "Label for the Content Filtering settings page",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelGifSearchDescriptionGeneric": "Die GIF-Suche von {serviceName} verwenden. Anfragen werden über {proxyUrl} weitergeleitet",
+    "@labelGifSearchDescriptionGeneric": {
+        "description": "Description explaining that GIF searches use a proxy",
+        "type": "text",
+        "placeholders": {
+            "serviceName": {},
+            "proxyUrl": {}
+        }
+    },
+    "permissionRoomEncryptionDescription": "Aktiviert Ende-zu-Ende-Verschlüsselung für den Raum. Sie kann nach der Aktivierung nicht mehr ausgeschaltet werden und ist daher üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100).",
+    "@permissionRoomEncryptionDescription": {
+        "description": "Description of the Matrix room encryption permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionServerAclDescription": "Legt fest, welche Homeserver am Raum teilnehmen dürfen. Sperrregeln haben Vorrang; die Platzhalter * und ? werden unterstützt. Üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100); falsche Regeln können vertrauenswürdige Server aussperren.",
+    "@permissionServerAclDescription": {
+        "description": "Description of the Matrix server ACL permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionRoomTombstoneDescription": "Legt diesen Raum bei einer Migration still und verweist Benutzer auf den Ersatzraum. Der alte Raum wird dadurch praktisch geschlossen; diese Berechtigung sollte Administratoren vorbehalten sein (Berechtigungsstufe 100).",
+    "@permissionRoomTombstoneDescription": {
+        "description": "Description of the Matrix room tombstone permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "permissionCanonicalAliasDescription": "Legt die primäre lesbare Adresse des Raums fest. Der Alias muss bereits existieren und auf diesen Raum verweisen. Diese Berechtigung liegt üblicherweise auf Moderatorenstufe (Berechtigungsstufe 50).",
+    "@permissionCanonicalAliasDescription": {
+        "description": "Description of the Matrix canonical alias permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventRoomEncryptionDescription": "Aktiviert Ende-zu-Ende-Verschlüsselung für den Raum. Sie kann nach der Aktivierung nicht mehr ausgeschaltet werden und ist daher üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100).",
+    "@widgetEventRoomEncryptionDescription": {
+        "description": "Description of the Matrix room encryption permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventServerAclDescription": "Legt fest, welche Homeserver am Raum teilnehmen dürfen. Sperrregeln haben Vorrang; die Platzhalter * und ? werden unterstützt. Üblicherweise auf Administratoren beschränkt (Berechtigungsstufe 100); falsche Regeln können vertrauenswürdige Server aussperren.",
+    "@widgetEventServerAclDescription": {
+        "description": "Description of the Matrix server ACL permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventTombstoneDescription": "Legt diesen Raum bei einer Migration still und verweist Benutzer auf den Ersatzraum. Der alte Raum wird dadurch praktisch geschlossen; diese Berechtigung sollte Administratoren vorbehalten sein (Berechtigungsstufe 100).",
+    "@widgetEventTombstoneDescription": {
+        "description": "Description of the Matrix room tombstone permission",
+        "type": "text",
+        "placeholders": {}
+    },
+    "widgetEventCanonicalAliasDescription": "Legt die primäre lesbare Adresse des Raums fest. Der Alias muss bereits existieren und auf diesen Raum verweisen. Diese Berechtigung liegt üblicherweise auf Moderatorenstufe (Berechtigungsstufe 50).",
+    "@widgetEventCanonicalAliasDescription": {
+        "description": "Description of the Matrix canonical alias permission",
         "type": "text",
         "placeholders": {}
     }

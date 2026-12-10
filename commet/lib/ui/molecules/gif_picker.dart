@@ -22,7 +22,7 @@ class GifPicker extends StatefulWidget {
     this.favorites = const [],
     this.favoritePicked,
     this.onUnfavoriteGif,
-    this.placeholderText = "Search Gif",
+    this.placeholderText,
   });
   final List<FavoriteGif> favorites;
   final Future<void> Function(GifSearchResult gif)? gifPicked;
@@ -31,10 +31,13 @@ class GifPicker extends StatefulWidget {
   final Future<List<GifSearchResult>> Function(String query)? search;
   final FocusNode? focus;
 
-  final String placeholderText;
+  final String? placeholderText;
 
   @override
   State<GifPicker> createState() => _GifPickerState();
+
+  static String get promptSearchGif =>
+      Intl.message("Search GIF", name: "promptSearchGif");
 
   static String get promptUnfavoriteGif => Intl.message(
     "Unfavorite GIF",
@@ -152,7 +155,7 @@ class _GifPickerState extends State<GifPicker> {
               icon: const Icon(Icons.search),
               isDense: true,
               border: InputBorder.none,
-              hintText: widget.placeholderText,
+              hintText: widget.placeholderText ?? GifPicker.promptSearchGif,
             ),
           ),
         ),

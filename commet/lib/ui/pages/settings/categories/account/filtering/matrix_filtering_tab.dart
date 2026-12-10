@@ -23,7 +23,7 @@ class _MatrixFilteringSettingsTabState
   StreamSubscription? sub;
 
   String promptConfirmationUnblockUser(String user) => Intl.message(
-    "Are you sure you want to unblock the user `$user`?",
+    "Are you sure you want to unblock the user `{user}`?",
     desc: "Confirmation text for the popup asking the user if they want to unblock another user",
     args: [user],
     name: "promptConfirmationUnblockUser",
@@ -93,7 +93,7 @@ class _MatrixFilteringSettingsTabState
             await AdaptiveDialog.confirmation(
               context,
               prompt: promptConfirmationUnblockUser(userId),
-              title: "Unblock?",
+              title: Intl.message("Unblock?", name: "promptUnblockTitle"),
             )) {
           await widget.client.unblockUser(userId);
         }

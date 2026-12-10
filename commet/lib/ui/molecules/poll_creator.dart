@@ -1,5 +1,6 @@
 import 'package:commet/client/components/polls/poll_component.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:tiamat/tiamat.dart' as tiamat;
 
 class PollCreator extends StatefulWidget {
@@ -33,7 +34,7 @@ class _PollCreatorState extends State<PollCreator> {
             TextField(
               controller: questionController,
               decoration: InputDecoration(
-                labelText: "Question",
+                labelText: Intl.message("Question", name: "pollQuestion"),
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -49,10 +50,18 @@ class _PollCreatorState extends State<PollCreator> {
                 }
               },
               itemBuilder: (item) {
-                var msg = item ? "Open Poll" : "Closed Poll";
+                var msg = item
+                    ? Intl.message("Open Poll", name: "pollOpen")
+                    : Intl.message("Closed Poll", name: "pollClosed");
                 var descriptor = item
-                    ? "Voters can see results as they come in"
-                    : "Votes are hidden until the poll ends";
+                    ? Intl.message(
+                        "Voters can see results as they come in",
+                        name: "pollOpenDescription",
+                      )
+                    : Intl.message(
+                        "Votes are hidden until the poll ends",
+                        name: "pollClosedDescription",
+                      );
                 return Padding(
                   padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
                   child: Column(
@@ -101,7 +110,11 @@ class _PollCreatorState extends State<PollCreator> {
                                           : null,
                                     ),
                                     border: const OutlineInputBorder(),
-                                    labelText: "Option ${i + 1}",
+                                    labelText: Intl.message(
+                                      "Option {number}",
+                                      name: "pollOption",
+                                      args: [i + 1],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -121,7 +134,12 @@ class _PollCreatorState extends State<PollCreator> {
                 Flexible(
                   child: CheckboxListTile(
                     dense: true,
-                    title: tiamat.Text("Allow multiple answers"),
+                    title: tiamat.Text(
+                      Intl.message(
+                        "Allow multiple answers",
+                        name: "pollAllowMultipleAnswers",
+                      ),
+                    ),
                     value: multiAnswer,
                     controlAffinity: ListTileControlAffinity.leading,
                     onChanged: (value) {
@@ -134,7 +152,9 @@ class _PollCreatorState extends State<PollCreator> {
                   ),
                 ),
                 TextButton.icon(
-                  label: Text("Add Option"),
+                  label: Text(
+                    Intl.message("Add Option", name: "pollAddOption"),
+                  ),
                   onPressed: () {
                     setState(() {
                       options.add(TextEditingController());
@@ -146,7 +166,7 @@ class _PollCreatorState extends State<PollCreator> {
             if (errorMessage != null) tiamat.Text.error(errorMessage!),
             SizedBox(height: 12),
             tiamat.Button(
-              text: "Create",
+              text: Intl.message("Create", name: "pollCreateAction"),
               onTap: () async {
                 setState(() {
                   errorMessage = null;
@@ -155,7 +175,10 @@ class _PollCreatorState extends State<PollCreator> {
                 String question = questionController.text;
                 if (question.isEmpty) {
                   setState(() {
-                    errorMessage = "Poll must have a question";
+                    errorMessage = Intl.message(
+                      "Poll must have a question",
+                      name: "pollMissingQuestion",
+                    );
                   });
                   return;
                 }
@@ -165,7 +188,10 @@ class _PollCreatorState extends State<PollCreator> {
                 for (var controller in options) {
                   if (controller.text.trim().isEmpty) {
                     setState(() {
-                      errorMessage = "Poll cannot have a blank option";
+                      errorMessage = Intl.message(
+                        "Poll cannot have a blank option",
+                        name: "pollBlankOption",
+                      );
                     });
                     return;
                   }
