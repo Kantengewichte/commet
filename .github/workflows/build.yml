@@ -302,8 +302,6 @@ jobs:
         timeout-minutes: 5
         run: |
           sudo apt-get update -y
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
           sudo apt-get install -y ninja-build libgtk-3-dev libmpv-dev mpv ffmpeg
         
       - name: Code Generation
@@ -390,8 +388,6 @@ jobs:
         timeout-minutes: 5
         run: |
           sudo apt-get update -y
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
           sudo apt-get install -y ninja-build libgtk-3-dev libmpv-dev mpv ffmpeg
         
       - name: Code Generation
@@ -469,8 +465,6 @@ jobs:
         timeout-minutes: 5
         run: |
           sudo apt-get update -y
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
           sudo apt-get install -y ninja-build libgtk-3-dev libmpv-dev mpv ffmpeg libmimalloc-dev flatpak-builder flatpak webkit2gtk-4.1 keybinder-3.0 libayatana-appindicator3-dev libayatana-ido3-dev 
       
       # https://github.com/subosito/flutter-action/issues/345#issuecomment-2638225681
@@ -549,8 +543,6 @@ jobs:
         timeout-minutes: 5
         run: |
           sudo apt-get update -y
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
           sudo apt-get install -y ninja-build libgtk-3-dev libmpv-dev mpv ffmpeg webkit2gtk-4.1 
         
       - name: Code Generation
