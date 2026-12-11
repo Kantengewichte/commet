@@ -445,5 +445,17 @@
         "description": "Message to show while waiting for another device to accept a matrix session verification request",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "فعال‌کردن صدا",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "بی‌صدا کردن",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }
