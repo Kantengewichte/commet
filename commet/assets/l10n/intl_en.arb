@@ -3905,5 +3905,17 @@
     "notificationSyncingMessages": "Syncing messages",
     "notificationFetchingNewMessages": "Fetching new messages…",
     "notificationBackgroundUpdates": "Background updates",
-    "notificationBackgroundUpdatesDescription": "Manages tasks in the background."
+    "notificationBackgroundUpdatesDescription": "Manages tasks in the background.",
+    "labelCallUndeafen": "Undeafen",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Deafen",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
+    }
 }

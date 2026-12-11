@@ -4,6 +4,7 @@ import 'package:commet/client/components/voip/voip_session.dart';
 import 'package:commet/client/components/voip/voip_stream.dart';
 import 'package:commet/client/room.dart';
 import 'package:commet/config/layout_config.dart';
+import 'package:commet/generated/l10n/l10n.dart';
 import 'package:commet/ui/layout/bento.dart';
 import 'package:commet/ui/navigation/navigation_utils.dart';
 import 'package:commet/ui/organisms/call_view/voip_fullscreen_stream_view.dart';
@@ -155,12 +156,32 @@ class _CallViewState extends State<CallView> {
                       icon: widget.currentSession.isMicrophoneMuted
                           ? Icons.mic_off
                           : Icons.mic,
-                      onPressed: () async {
-                        await widget.setMicrophoneMute?.call(
-                          !widget.currentSession.isMicrophoneMuted,
-                        );
-                        setState(() {});
-                      },
+                      onPressed: widget.currentSession.isDeafened
+                          ? null
+                          : () async {
+                              await widget.setMicrophoneMute?.call(
+                                !widget.currentSession.isMicrophoneMuted,
+                              );
+                              setState(() {});
+                            },
+                    ),
+                  if (canMute)
+                    Tooltip(
+                      message: widget.currentSession.isDeafened
+                          ? (T.of(context)?.labelCallUndeafen ?? 'Undeafen')
+                          : (T.of(context)?.labelCallDeafen ?? 'Deafen'),
+                      child: tiamat.CircleButton(
+                        radius: buttonRadius,
+                        icon: widget.currentSession.isDeafened
+                            ? Icons.volume_off
+                            : Icons.headphones,
+                        onPressed: () async {
+                          await widget.currentSession.setDeafened(
+                            !widget.currentSession.isDeafened,
+                          );
+                          setState(() {});
+                        },
+                      ),
                     ),
                   if (canToggleCamera)
                     tiamat.CircleButton(

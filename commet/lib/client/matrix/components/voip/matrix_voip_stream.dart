@@ -13,6 +13,7 @@ class MatrixVoipStream implements VoipStream {
   MatrixVoipSession session;
 
   RTCVideoRenderer? renderer;
+  bool _isDeafened = false;
 
   StreamController _onChanged = StreamController.broadcast();
 
@@ -164,7 +165,18 @@ class MatrixVoipStream implements VoipStream {
 
     if (tracks != null) {
       for (var track in tracks) {
-        await Helper.setVolume(volume, track);
+        await Helper.setVolume(_isDeafened ? 0 : volume, track);
+      }
+    }
+  }
+
+  /// Temporarily suppresses playback without changing the saved volume.
+  void setDeafened(bool deafened) {
+    _isDeafened = deafened;
+    final tracks = stream.stream?.getAudioTracks();
+    if (tracks != null) {
+      for (final track in tracks) {
+        Helper.setVolume(_isDeafened ? 0 : volume, track);
       }
     }
   }

@@ -431,5 +431,17 @@
         "description": "A generic error message to convey that an error occured when attempting to login",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Hang visszakapcsolása",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Hang némítása",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

@@ -4079,5 +4079,17 @@
     "notificationSyncingMessages": "Nachrichten werden synchronisiert",
     "notificationFetchingNewMessages": "Neue Nachrichten werden abgerufen…",
     "notificationBackgroundUpdates": "Hintergrundaktualisierungen",
-    "notificationBackgroundUpdatesDescription": "Verwaltet Aufgaben im Hintergrund."
+    "notificationBackgroundUpdatesDescription": "Verwaltet Aufgaben im Hintergrund.",
+    "labelCallUndeafen": "Ton einschalten",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Ton ausschalten",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
+    }
 }

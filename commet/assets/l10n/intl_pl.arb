@@ -1174,5 +1174,17 @@
         "description": "Label for the room administrator role",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Włącz dźwięk",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Wycisz dźwięk",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

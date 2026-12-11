@@ -2333,5 +2333,17 @@
         "placeholders": {
             "roomName": {}
         }
+    },
+    "labelCallUndeafen": "Zrušit ztlumení",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Ztlumit zvuk",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

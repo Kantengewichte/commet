@@ -1704,5 +1704,17 @@
     "@labelTextChatDescription": {
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "音声を有効化",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "音声をミュート",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

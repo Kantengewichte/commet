@@ -2344,5 +2344,17 @@
         "placeholders": {
             "roomName": {}
         }
+    },
+    "labelCallUndeafen": "Réactiver le son",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Couper le son",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

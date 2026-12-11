@@ -1760,5 +1760,17 @@
         "description": "Label describing what message effects are",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "ஒலியை இயக்கு",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "ஒலியை முடக்கு",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

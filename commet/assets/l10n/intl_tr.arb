@@ -1091,5 +1091,17 @@
     "@labelJoinRoom": {
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Sesi aç",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Sesi kapat",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

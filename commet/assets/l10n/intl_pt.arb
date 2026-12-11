@@ -1625,5 +1625,17 @@
         "description": "Placeholder text to put in a notification when the user has privacy enhanced notifications enabled.",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Ativar som",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Silenciar som",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

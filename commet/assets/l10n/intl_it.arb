@@ -597,5 +597,17 @@
         "description": "Label for the App Appearance settings page",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Riattiva audio",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Disattiva audio",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

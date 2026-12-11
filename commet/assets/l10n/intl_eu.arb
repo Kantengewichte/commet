@@ -2405,5 +2405,17 @@
         "description": "Label for the toggle for enabling and disabling sending typing indicator",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Desaktibatu isiltzea",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Isilarazi",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

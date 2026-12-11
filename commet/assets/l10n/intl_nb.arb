@@ -546,5 +546,17 @@
         "description": "Description for the permission to change permissions of the room",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Slå på lyd",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Demp lyd",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }

@@ -1540,5 +1540,17 @@
         "description": "Label for the toggle for enabling and disabling use of url previews in encrypted chats",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "소리 켜기",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "소리 끄기",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }
