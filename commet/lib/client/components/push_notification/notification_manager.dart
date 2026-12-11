@@ -3,7 +3,8 @@ import 'package:commet/client/components/push_notification/android/android_notif
 import 'package:commet/client/components/push_notification/android/firebase_push_notifier.dart';
 import 'package:commet/client/components/push_notification/android/unified_push_notifier.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:commet/client/components/push_notification/linux/linux_notifier.dart';
+import 'package:commet/client/components/push_notification/linux/linux_notifier.dart'
+    if (dart.library.html) 'package:commet/client/components/push_notification/linux/linux_notifier_stub.dart';
 import 'package:commet/client/components/push_notification/modifiers/censor_content_from_blocked_users.dart';
 import 'package:commet/client/components/push_notification/modifiers/linux_notification_formatting.dart';
 import 'package:commet/client/components/push_notification/modifiers/notification_modifiers.dart';
@@ -12,7 +13,8 @@ import 'package:commet/client/components/push_notification/modifiers/suppress_dn
 import 'package:commet/client/components/push_notification/modifiers/suppress_other_device_active.dart';
 import 'package:commet/client/components/push_notification/notification_content.dart';
 import 'package:commet/client/components/push_notification/notifier.dart';
-import 'package:commet/client/components/push_notification/windows/windows_notifier.dart';
+import 'package:commet/client/components/push_notification/windows/windows_notifier.dart'
+    if (dart.library.html) 'package:commet/client/components/push_notification/windows/windows_notifier_stub.dart';
 import 'package:commet/client/components/push_notification/web_push_notifier.dart'
     if (dart.library.html) 'package:commet/client/components/push_notification/web/web_push_notifier.dart';
 import 'package:commet/config/build_config.dart';
