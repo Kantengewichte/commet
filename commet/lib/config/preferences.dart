@@ -694,8 +694,7 @@ class Preferences {
     defaultValue: "noise_echo",
   );
 
-  bool get voipNoiseSuppressionEnabled =>
-      voipAudioProcessing.value != "off";
+  bool get voipNoiseSuppressionEnabled => voipAudioProcessing.value != "off";
 
   bool get voipEchoCancellationEnabled =>
       voipAudioProcessing.value == "noise_echo";
