@@ -12,6 +12,17 @@ subprojects {
 
 subprojects {
     afterEvaluate { project ->
+        if (project.name == "unifiedpush_android") {
+            // unifiedpush_android pins Kotlin languageVersion 2.0 in its
+            // Android module. Kotlin 2.5 no longer accepts language version 2.0.
+            // Override that module's compile tasks to the minimum supported level.
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                kotlinOptions {
+                    languageVersion = "2.2"
+                }
+            }
+        }
+
         if (project.plugins.hasPlugin("com.android.application") ||
                 project.plugins.hasPlugin("com.android.library")) {
             project.android {
