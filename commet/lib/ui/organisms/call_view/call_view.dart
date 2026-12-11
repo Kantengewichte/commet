@@ -156,12 +156,14 @@ class _CallViewState extends State<CallView> {
                       icon: widget.currentSession.isMicrophoneMuted
                           ? Icons.mic_off
                           : Icons.mic,
-                      onPressed: widget.currentSession.isDeafened ? null : () async {
-                        await widget.setMicrophoneMute?.call(
-                          !widget.currentSession.isMicrophoneMuted,
-                        );
-                        setState(() {});
-                      },
+                      onPressed: widget.currentSession.isDeafened
+                          ? null
+                          : () async {
+                              await widget.setMicrophoneMute?.call(
+                                !widget.currentSession.isMicrophoneMuted,
+                              );
+                              setState(() {});
+                            },
                     ),
                   if (canMute)
                     Tooltip(
