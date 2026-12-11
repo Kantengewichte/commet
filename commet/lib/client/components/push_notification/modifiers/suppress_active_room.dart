@@ -5,7 +5,7 @@ import 'package:commet/main.dart';
 import 'package:commet/utils/event_bus.dart';
 
 import 'package:flutter/material.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 class NotificationModifierSuppressActiveRoom implements NotificationModifier {
   String? roomId = "";

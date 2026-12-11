@@ -28,7 +28,7 @@ import 'package:flutter/rendering.dart';
 import 'package:path/path.dart' as p;
 import 'package:tiamat/atoms/tile.dart';
 import 'package:tiamat/tiamat.dart' as tiamat;
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 class DeveloperSettingsPage extends StatefulWidget {
   const DeveloperSettingsPage({super.key});
@@ -527,7 +527,7 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
             tiamat.Button(
               text: "Dump Databases",
               onTap: () async {
-                var folder = await FilePicker.platform.getDirectoryPath();
+                var folder = await FilePicker.getDirectoryPath();
                 var dbDir = Directory(await AppConfig.getDatabasePath());
 
                 var files = await dbDir

@@ -5,7 +5,6 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   app_links
   connectivity_plus
-  dart_ipc
   desktop_drop
   desktop_webview_window
   dynamic_color
@@ -13,17 +12,14 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_inappwebview_windows
   flutter_timezone
   flutter_webrtc
-  hotkey_manager_windows
   livekit_client
   media_kit_libs_windows_video
   media_kit_video
   pasteboard
   permission_handler_windows
-  screen_retriever_windows
   tray_manager
   url_launcher_windows
   win_toast
-  window_manager
   window_to_front
 )
 

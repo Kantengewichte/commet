@@ -22,7 +22,7 @@ import 'package:flutter/material.dart';
 
 import 'package:tiamat/tiamat.dart' as tiamat;
 import 'package:unifiedpush/unifiedpush.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 import 'package:http/http.dart' as http;
 
