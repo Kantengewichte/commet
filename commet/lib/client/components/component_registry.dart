@@ -49,7 +49,6 @@ class ComponentRegistry {
       ),
       MatrixPushNotificationComponent(client),
       MatrixCommandComponent(client),
-
       MatrixVoipComponent(client),
       // MatrixRTCDataChannelComponent(client),
       // MatrixRtcScreenShareAnnotationComponent(client),
@@ -82,7 +81,7 @@ class ComponentRegistry {
       MatrixReadReceiptComponent(client, room),
       MatrixTypingIndicatorsComponent(client, room),
       MatrixPinnedMessagesComponent(client, room),
-      if (MatrixVoipRoomComponent.isVoipRoom(room))
+      if (MatrixVoipRoomComponent.isVoipRoom(room) || room.matrixRoom.isDirectChat)
         MatrixVoipRoomComponent(client, room),
       if (MatrixPhotoAlbumRoomComponent.isPhotoAlbumRoom(room))
         MatrixPhotoAlbumRoomComponent(client, room),
