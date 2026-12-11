@@ -14,7 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:win_toast/win_toast.dart';
-import 'package:window_manager/legacy.dart';
+import 'package:commet/utils/window_manager_compat.dart';
 import 'package:path/path.dart' as p;
 
 class WindowsNotifier implements Notifier {
