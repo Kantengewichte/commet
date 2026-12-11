@@ -252,5 +252,17 @@
         "description": "The header for the direct messages list on desktop",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Palauta ääni",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Mykistä ääni",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }
