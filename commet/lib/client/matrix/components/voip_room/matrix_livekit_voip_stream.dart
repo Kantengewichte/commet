@@ -12,6 +12,7 @@ class MatrixLivekitVoipStream implements VoipStream {
   String userId;
 
   AudioVisualizer? visualizer;
+  bool _isDeafened = false;
 
   StreamController _onChanged = StreamController.broadcast();
 
@@ -21,7 +22,7 @@ class MatrixLivekitVoipStream implements VoipStream {
   MatrixLivekitVoipStream(this.publication, this.userId) {
     if (publication.track case AudioTrack t) {
       var volume = preferences.getVoipUserVolume(userId);
-      Helper.setVolume(volume, t.mediaStreamTrack);
+      Helper.setVolume(_isDeafened ? 0 : volume, t.mediaStreamTrack);
     }
   }
 
@@ -103,8 +104,19 @@ class MatrixLivekitVoipStream implements VoipStream {
   @override
   Future<void> setVolume(double volume) async {
     preferences.setVoipUserVolume(volumeKey, volume);
+    _applyPlaybackVolume();
+  }
+
+  /// Temporarily suppresses incoming playback without changing the saved
+  /// per-user volume preference.
+  void setDeafened(bool deafened) {
+    _isDeafened = deafened;
+    _applyPlaybackVolume();
+  }
+
+  void _applyPlaybackVolume() {
     if (publication.track case AudioTrack track) {
-      Helper.setVolume(volume, track.mediaStreamTrack);
+      Helper.setVolume(_isDeafened ? 0 : volume, track.mediaStreamTrack);
     }
   }
 
