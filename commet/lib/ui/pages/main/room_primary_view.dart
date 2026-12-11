@@ -63,8 +63,7 @@ class _RoomPrimaryViewState extends State<RoomPrimaryView> {
     final room = widget.room;
     final key = ValueKey("room-primary-view-${room.localId}");
     final directMessages = room.client.getComponent<DirectMessagesComponent>();
-    final isDirectMessage =
-        directMessages?.isRoomDirectMessage(room) == true;
+    final isDirectMessage = directMessages?.isRoomDirectMessage(room) == true;
     final voip = room.getComponent<VoipRoomComponent>();
 
     if (!widget.bypassSpecialRoomTypes) {

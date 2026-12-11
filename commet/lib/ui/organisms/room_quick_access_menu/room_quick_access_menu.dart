@@ -38,8 +38,7 @@ class RoomQuickAccessMenu {
     // Dont show widgets in Voip room. If the widget uses MatrixRTC,
     // it seems to interfere with the ongoing call...
     final bool hasWidgets =
-        voipRoom == null &&
-        room.client.getComponent<WidgetComponent>() != null;
+        voipRoom == null && room.client.getComponent<WidgetComponent>() != null;
 
     actions = [
       if (invitation != null)
@@ -66,9 +65,8 @@ class RoomQuickAccessMenu {
             if (!voipRoom!.canJoinCall) {
               AdaptiveDialog.show(
                 context,
-                builder: (context) => const Text(
-                  "You do not have permission to join this call",
-                ),
+                builder: (context) =>
+                    const Text("You do not have permission to join this call"),
                 title: "Element Call",
               );
               return;
