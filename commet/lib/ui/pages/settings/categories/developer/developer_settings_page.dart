@@ -28,7 +28,7 @@ import 'package:flutter/rendering.dart';
 import 'package:path/path.dart' as p;
 import 'package:tiamat/atoms/tile.dart';
 import 'package:tiamat/tiamat.dart' as tiamat;
-import 'package:window_manager/legacy.dart';
+import 'package:commet/utils/window_manager_compat.dart';
 
 class DeveloperSettingsPage extends StatefulWidget {
   const DeveloperSettingsPage({super.key});
