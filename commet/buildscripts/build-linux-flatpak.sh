@@ -21,7 +21,7 @@ cp -r $PROJECT_PATH/build/linux/x64/release/bundle $PROJECT_PATH/linux/flatpak/c
 version=0.0.0
 echo $version
 
-rm -rd $PROJECT_PATH/linux/flatpak/repo
+rm -rf $PROJECT_PATH/linux/flatpak/repo
 git checkout $PROJECT_PATH/linux/flatpak/chat.commet.commetapp.desktop $PROJECT_PATH/linux/flatpak/chat.commet.commetapp.metainfo.xml
 
 cd $PROJECT_PATH/linux/flatpak
