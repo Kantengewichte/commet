@@ -144,10 +144,6 @@ void main(List<String> args) async {
     return;
   }
 
-  if (runWebViewTitleBarWidget(args)) {
-    return;
-  }
-
   final format = DateFormat('HH:mm:ss');
 
   Logger.root.onRecord.listen((record) {
