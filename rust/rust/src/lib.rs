@@ -1,4 +1,5 @@
 pub mod api;
+pub mod audio_denoiser;
 mod frb_generated;
 
 #[cfg(any(target_os = "windows", target_os = "linux"))]

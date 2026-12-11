@@ -139,6 +139,12 @@ dependencies:
 
 
 dependency_overrides:
+  # Temporary fork pin: exposes native post-capture DSP insertion points.
+  # The fork does not yet bundle RNNoise/DeepFilterNet; this is plumbing only.
+  flutter_webrtc:
+    git:
+      url: https://github.com/Kantengewichte/flutter-webrtc.git
+      ref: be8cec90e754a2ef98e143d6d7cc01b3d1dcb0cb
   pointycastle: ^4.0.0
   package_config: ^3.0.0
   ## For inline-reply 
