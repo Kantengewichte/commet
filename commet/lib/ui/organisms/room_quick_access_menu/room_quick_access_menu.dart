@@ -25,22 +25,20 @@ class RoomQuickAccessMenu {
         room.client.getComponent<EventSearchComponent>() != null;
 
     final invitation = room.client.getComponent<InvitationComponent>();
-
     final bool supportsPinnedMessages =
         room.getComponent<PinnedMessagesComponent>() != null;
-
     final calls = room.client.getComponent<VoipComponent>();
     final direct = room.client.getComponent<DirectMessagesComponent>();
+    final voipRoom = room.getComponent<VoipRoomComponent>();
     final calendar = room.getComponent<CalendarRoom>();
-    final bool canCall =
-        calls != null && direct?.isRoomDirectMessage(room) == true;
-
-    final bool isVoipRoom = room.getComponent<VoipRoomComponent>() != null;
+    final bool isDirectMessage = direct?.isRoomDirectMessage(room) == true;
+    final bool canCall = calls != null && isDirectMessage;
+    final bool canElementCall = voipRoom != null && isDirectMessage;
 
     // Dont show widgets in Voip room. If the widget uses MatrixRTC,
     // it seems to interfere with the ongoing call...
     final bool hasWidgets =
-        isVoipRoom == false &&
+        voipRoom == null &&
         room.client.getComponent<WidgetComponent>() != null;
 
     actions = [
@@ -60,10 +58,38 @@ class RoomQuickAccessMenu {
           ),
           icon: Icons.person_add,
         ),
+      // Element Call is the primary/default call action in direct messages.
+      if (canElementCall)
+        RoomQuickAccessMenuEntry(
+          name: "Element Call",
+          action: (context) async {
+            if (!voipRoom.canJoinCall) {
+              AdaptiveDialog.show(
+                context,
+                builder: (context) => const Text(
+                  "You do not have permission to join this call",
+                ),
+                title: "Element Call",
+              );
+              return;
+            }
+
+            try {
+              await voipRoom.joinCall();
+            } catch (error, trace) {
+              AdaptiveDialog.showError(context, error, trace);
+            }
+          },
+          icon: Icons.video_call,
+        ),
       if (canCall)
         RoomQuickAccessMenuEntry(
-          name: "Call",
-          action: (context) => calls.startCall(room.identifier, CallType.voice),
+          name: "Legacy Call",
+          action: (context) => calls.startCall(
+            room.identifier,
+            CallType.voice,
+            userId: direct!.getDirectMessagePartnerId(room),
+          ),
           icon: Icons.call,
         ),
       if (preferences.hideRoomSidePanel.value == false ||
