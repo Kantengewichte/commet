@@ -8,7 +8,7 @@ import 'package:commet_calendar_widget/calendar_view_month.dart';
 import 'package:commet_calendar_widget/calendar_view_week.dart';
 import 'package:commet_calendar_widget/event_editor.dart';
 import 'package:commet_calendar_widget/rfc8984.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:matrix_widget_api/matrix_widget_api.dart';
 import 'package:tiamat/config/config.dart';
@@ -37,6 +37,9 @@ class CalendarWidgetApp extends StatelessWidget {
       theme: themeBrightness == Brightness.dark
           ? ThemeDark.theme
           : ThemeLight.theme,
+      builder: (context, child) => MaterialUiCompatibilityBridge(
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: IframeCalendarWidgetView(parameters: parameters),
     );
   }
@@ -224,98 +227,61 @@ class _CalendarWidgetViewState extends State<CalendarWidgetView> {
 
   @override
   Widget build(BuildContext context) {
-    var theme = Theme.of(context);
-    var extensions = theme.extensions.values.toList();
-
-    extensions.addAll(
-      [
-        WeekViewThemeData(
-          weekDayTileColor: theme.colorScheme.surfaceContainerLow,
-          weekDayTextColor: Colors.red,
-          hourLineColor: Colors.red,
-          halfHourLineColor: Colors.red,
-          quarterHourLineColor: Colors.red,
-          liveIndicatorColor: Colors.red,
-          pageBackgroundColor: Colors.red,
-          headerIconColor: Colors.red,
-          headerTextColor: Colors.red,
-          headerBackgroundColor: Colors.red,
-          timelineTextColor: theme.colorScheme.onSurface,
-          borderColor: Colors.transparent,
-          verticalLinesColor: theme.colorScheme.surfaceContainerLow,
-        ),
-        DayViewThemeData(
-            hourLineColor: Colors.red,
-            halfHourLineColor: Colors.red,
-            quarterHourLineColor: Colors.red,
-            pageBackgroundColor: Colors.red,
-            liveIndicatorColor: Colors.red,
-            headerIconColor: Colors.red,
-            headerTextColor: Colors.red,
-            headerBackgroundColor: Colors.red,
-            timelineTextColor: theme.colorScheme.onSurface),
-      ],
-    );
-
-    return Theme(
-      data: theme.copyWith(extensions: extensions),
-      child: Material(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (mode == CalendarViewMode.month)
-              CalendarViewMonth(
-                calendar: widget.calendar,
-                useMobileLayout: widget.useMobileLayout,
-                createEvent: createEvent,
-                setViewMode: setViewMode,
-                onEventTapped: onEventTapped,
-                onPageChanged: onPageChanged,
-                initialDate: currentDate,
-              ),
-            if (mode == CalendarViewMode.week)
-              CalendarViewWeek(
-                calendar: widget.calendar,
-                useMobileLayout: widget.useMobileLayout,
-                createEvent: createEvent,
-                setViewMode: setViewMode,
-                onEventTapped: onEventTapped,
-                onPageChanged: onPageChanged,
-                initialDate: currentDate,
-              ),
-            if (mode == CalendarViewMode.day)
-              CalendarViewDay(
-                calendar: widget.calendar,
-                useMobileLayout: widget.useMobileLayout,
-                createEvent: createEvent,
-                setViewMode: setViewMode,
-                onEventTapped: onEventTapped,
-                onPageChanged: onPageChanged,
-                initialDate: currentDate,
-              ),
-            if (widget.watermark)
-              Align(
-                alignment: AlignmentGeometry.bottomRight,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(8),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () =>
-                            launchUrl(Uri.parse("https://commet.chat")),
-                        child: Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: appIcon(context),
-                        ),
+    return Material(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (mode == CalendarViewMode.month)
+            CalendarViewMonth(
+              calendar: widget.calendar,
+              useMobileLayout: widget.useMobileLayout,
+              createEvent: createEvent,
+              setViewMode: setViewMode,
+              onEventTapped: onEventTapped,
+              onPageChanged: onPageChanged,
+              initialDate: currentDate,
+            ),
+          if (mode == CalendarViewMode.week)
+            CalendarViewWeek(
+              calendar: widget.calendar,
+              useMobileLayout: widget.useMobileLayout,
+              createEvent: createEvent,
+              setViewMode: setViewMode,
+              onEventTapped: onEventTapped,
+              onPageChanged: onPageChanged,
+              initialDate: currentDate,
+            ),
+          if (mode == CalendarViewMode.day)
+            CalendarViewDay(
+              calendar: widget.calendar,
+              useMobileLayout: widget.useMobileLayout,
+              createEvent: createEvent,
+              setViewMode: setViewMode,
+              onEventTapped: onEventTapped,
+              onPageChanged: onPageChanged,
+              initialDate: currentDate,
+            ),
+          if (widget.watermark)
+            Align(
+              alignment: AlignmentGeometry.bottomRight,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+                child: ClipRRect(
+                  borderRadius: BorderRadiusGeometry.circular(8),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: () => launchUrl(Uri.parse("https://commet.chat")),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: appIcon(context),
                       ),
                     ),
                   ),
                 ),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     ); // CalendarViewMonth(calendar: calendar);
   }

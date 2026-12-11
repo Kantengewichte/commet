@@ -1338,7 +1338,7 @@ class MessageInputState extends State<MessageInput> {
           if (result.isEmpty) return;
 
           for (PlatformFile file in result) {
-            var attachment = PendingFileAttachment(
+            PendingFileAttachment attachment = PendingFileAttachment(
               name: file.name,
               path: PlatformUtils.isWeb ? null : file.path,
               data: await file.readAsBytes(),

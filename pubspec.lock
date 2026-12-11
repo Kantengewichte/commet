@@ -403,13 +403,12 @@ packages:
     source: hosted
     version: "0.8.1"
   desktop_drop:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "packages/desktop_drop"
-      ref: drag-drop-linux-fix
-      resolved-ref: aa4542cf34353d74e075bfd7a232abc19436d8af
-      url: "https://github.com/commetchat/mixin-flutter-plugins.git"
-    source: git
+      name: desktop_drop
+      sha256: "47ded09c85909edfed644fd4cbb5051b040d0aed5c79e7e062ea4b3b7156dbe4"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.8.4"
   desktop_webview_window:
     dependency: transitive
@@ -464,10 +463,10 @@ packages:
     description:
       path: "packages/dynamic_color"
       ref: HEAD
-      resolved-ref: f8a2817197fb68bac47bd1067152c46a4ab56cab
-      url: "https://github.com/Airyzz/material-flutter-packages.git"
+      resolved-ref: "2151fbd6fa38c9d30e07ecd1b1c377407036d5f6"
+      url: "https://github.com/Kantengewichte/material-flutter-packages-commet.git"
     source: git
-    version: "1.7.0"
+    version: "2.1.0"
   equatable:
     dependency: transitive
     description:
@@ -604,11 +603,12 @@ packages:
   flutter_background:
     dependency: transitive
     description:
-      name: flutter_background
-      sha256: ee47be26beddc59875158a93eeaaad0c0b5f3b21afbdad3de73a2903be824f0e
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.3.1"
+      path: "."
+      ref: HEAD
+      resolved-ref: "1adda60b8755a1110e724dbf3b4417fc5a61d784"
+      url: "https://github.com/MickaelHrndz/flutter_background.git"
+    source: git
+    version: "1.3.2"
   flutter_background_service:
     dependency: transitive
     description:
@@ -668,8 +668,8 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "1a2539aa10047b557f590abe21e8a5be0a93be70"
-      url: "https://github.com/commetchat/flutter_html.git"
+      resolved-ref: "28189a226955fa882bdc6a1584c2f0c4cf5c6287"
+      url: "https://github.com/Kantengewichte/flutter_html-commet.git"
     source: git
     version: "3.0.0-beta.2"
   flutter_inappwebview:
@@ -744,6 +744,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.14.4"
+  flutter_lints:
+    dependency: transitive
+    description:
+      name: flutter_lints
+      sha256: "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.0.0"
   flutter_local_notifications:
     dependency: transitive
     description:
@@ -1201,8 +1209,8 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "0a8a1d13677b531fe271d0457bb79f9e4f55ba9b"
-      url: "https://github.com/commetchat/launcher_entry.git"
+      resolved-ref: "98ad59df27dc0c21e624f1cf0cda5acb1d2410f0"
+      url: "https://github.com/canonical/launcher_entry.git"
     source: git
     version: "0.1.1"
   leak_tracker:
@@ -1514,7 +1522,7 @@ packages:
     source: hosted
     version: "9.6.4"
   package_config:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
       name: package_config
       sha256: ffcf4cf3d6c0b74ac43708d9f56625506e8a68aa935abe9d267a7330f320eb5d
@@ -1682,7 +1690,7 @@ packages:
     source: hosted
     version: "2.1.8"
   pointycastle:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
       name: pointycastle
       sha256: "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5"
