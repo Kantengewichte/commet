@@ -29,6 +29,8 @@ class MatrixVoipSession implements VoipSession {
   RTCDataChannel? channel;
 
   bool _active = true;
+  bool _isDeafened = false;
+  bool? _microphoneMutedBeforeDeafen;
 
   ScreenCaptureSource? currentScreenshare;
 
@@ -74,6 +76,9 @@ class MatrixVoipSession implements VoipSession {
 
   @override
   bool get isMicrophoneMuted => session.isMicrophoneMuted;
+
+  @override
+  bool get isDeafened => _isDeafened;
 
   @override
   String? get remoteUserName => session.remoteUser?.displayName;
@@ -163,7 +168,44 @@ class MatrixVoipSession implements VoipSession {
 
   @override
   Future<void> setMicrophoneMute(bool state) {
+    if (_isDeafened && !state) return Future.value();
     return session.setMicrophoneMuted(state);
+  }
+
+  @override
+  Future<void> setDeafened(bool state) async {
+    if (_isDeafened == state) return;
+
+    if (state) {
+      _microphoneMutedBeforeDeafen = isMicrophoneMuted;
+      _isDeafened = true;
+      for (final stream in streams.where(
+        (stream) => stream.direction == VoipStreamDirection.incoming,
+      )) {
+        if (stream is MatrixVoipStream) stream.setDeafened(true);
+      }
+      if (!isMicrophoneMuted) {
+        await setMicrophoneMute(true);
+      } else {
+        _onStateChanged.add(null);
+      }
+      return;
+    }
+
+    _isDeafened = false;
+    for (final stream in streams.where(
+      (stream) => stream.direction == VoipStreamDirection.incoming,
+    )) {
+      if (stream is MatrixVoipStream) stream.setDeafened(false);
+    }
+
+    final restoreMuted = _microphoneMutedBeforeDeafen ?? true;
+    _microphoneMutedBeforeDeafen = null;
+    if (!restoreMuted && isMicrophoneMuted) {
+      await setMicrophoneMute(false);
+    } else {
+      _onStateChanged.add(null);
+    }
   }
 
   Future<void> setCameraEnabled(bool state) {
@@ -289,7 +331,11 @@ class MatrixVoipSession implements VoipSession {
 
   void onStreamAdded(matrix.WrappedMediaStream event) {
     if (shouldAddStream(event)) {
-      streams.add(MatrixVoipStream(event, this));
+      final stream = MatrixVoipStream(event, this);
+      if (_isDeafened && stream.direction == VoipStreamDirection.incoming) {
+        stream.setDeafened(true);
+      }
+      streams.add(stream);
       _onStateChanged.add(null);
     }
   }
