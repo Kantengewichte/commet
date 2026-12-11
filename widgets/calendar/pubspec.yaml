@@ -20,12 +20,12 @@ dependencies:
   tiamat:
     path: ../../tiamat
   iso_duration: ^0.1.1
-  intl: ^0.20.2
+  intl: ^0.20.3
   flutter_svg: ^2.5.1
-  uuid: any
+  uuid: ^4.7.0
   timezone: ^0.10.1
-  flutter_timezone: ^5.0.1
-  url_launcher: ^6.3.2
+  flutter_timezone: ^5.1.1
+  url_launcher: ^6.3.3
 
 dependency_overrides:
   # https://github.com/SimformSolutionsPvtLtd/flutter_calendar_view/pull/496
