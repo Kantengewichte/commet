@@ -2405,5 +2405,17 @@
         "description": "Label to display that the space is restricted",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Включить звук",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Выключить звук",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }
