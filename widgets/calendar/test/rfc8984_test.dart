@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:commet_calendar_widget/rfc8984.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   // This example illustrates a simple one-time event.

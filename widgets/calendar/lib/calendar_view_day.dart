@@ -4,7 +4,7 @@ import 'package:commet_calendar_widget/calendar_view_header.dart';
 import 'package:commet_calendar_widget/event_view.dart';
 import 'package:commet_calendar_widget/main.dart';
 import 'package:commet_calendar_widget/unavailability_painter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CalendarViewDay extends StatefulWidget {
   const CalendarViewDay({

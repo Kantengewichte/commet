@@ -4,7 +4,7 @@ import 'package:commet_calendar_widget/calendar.dart';
 import 'package:commet_calendar_widget/recurrence_editor.dart';
 import 'package:commet_calendar_widget/rfc8984.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:intl/intl.dart';
 import 'package:tiamat/tiamat.dart' as tiamat;

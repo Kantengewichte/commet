@@ -5,7 +5,7 @@ import 'package:commet/client/matrix/components/widgets/matrix_widget_capabiliti
 import 'package:commet/client/matrix/components/widgets/matrix_widget_component.dart';
 import 'package:commet/client/matrix/components/widgets/matrix_widget_message_handler.dart';
 import 'package:commet/utils/color_utils.dart';
-import 'package:flutter/src/material/theme_data.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tiamat/config/style/theme_changer.dart';
 
 class MatrixCapabilityTheme implements MatrixWidgetCapability {
