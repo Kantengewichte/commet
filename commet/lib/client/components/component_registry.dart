@@ -81,7 +81,8 @@ class ComponentRegistry {
       MatrixReadReceiptComponent(client, room),
       MatrixTypingIndicatorsComponent(client, room),
       MatrixPinnedMessagesComponent(client, room),
-      if (MatrixVoipRoomComponent.isVoipRoom(room) || room.matrixRoom.isDirectChat)
+      if (MatrixVoipRoomComponent.isVoipRoom(room) ||
+          room.matrixRoom.isDirectChat)
         MatrixVoipRoomComponent(client, room),
       if (MatrixPhotoAlbumRoomComponent.isPhotoAlbumRoom(room))
         MatrixPhotoAlbumRoomComponent(client, room),
