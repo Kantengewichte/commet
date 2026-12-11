@@ -35,6 +35,52 @@ class Preferences {
 
   static const String _systemHotkey = "system_wide_hotkey";
 
+  static const String _pendingNotificationEventPrefix =
+      "pending_notification_event:";
+
+  String _pendingNotificationEventKey(String roomId, String eventId) =>
+      "$_pendingNotificationEventPrefix${base64Url.encode(utf8.encode(roomId))}:${base64Url.encode(utf8.encode(eventId))}";
+
+  /// Store each event under its own key. This avoids read/modify/write races
+  /// when Android invokes more than one FCM background callback concurrently.
+  Future<void> enqueuePendingNotificationEvent(
+    Map<String, dynamic> event,
+  ) async {
+    final roomId = event["room_id"] as String?;
+    final eventId = event["event_id"] as String?;
+    if (roomId == null || eventId == null) return;
+
+    await _preferences!.setString(
+      _pendingNotificationEventKey(roomId, eventId),
+      jsonEncode(event),
+    );
+  }
+
+  List<Map<String, dynamic>> getPendingNotificationEvents() {
+    final result = <Map<String, dynamic>>[];
+    for (final key in _preferences!.getKeys()) {
+      if (!key.startsWith(_pendingNotificationEventPrefix)) continue;
+      final raw = _preferences!.getString(key);
+      if (raw == null) continue;
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) {
+          result.add(Map<String, dynamic>.from(decoded));
+        }
+      } catch (_) {
+        // Ignore a corrupt item without losing the rest of the queue.
+      }
+    }
+    return result;
+  }
+
+  Future<void> removePendingNotificationEvent(
+    String roomId,
+    String eventId,
+  ) async {
+    await _preferences!.remove(_pendingNotificationEventKey(roomId, eventId));
+  }
+
   static final StreamController onSettingChangedController =
       StreamController.broadcast();
   Stream get onSettingChanged => onSettingChangedController.stream;

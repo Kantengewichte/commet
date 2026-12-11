@@ -4075,5 +4075,9 @@
             "user": {},
             "sender": {}
         }
-    }
+    },
+    "notificationSyncingMessages": "Nachrichten werden synchronisiert",
+    "notificationFetchingNewMessages": "Neue Nachrichten werden abgerufen…",
+    "notificationBackgroundUpdates": "Hintergrundaktualisierungen",
+    "notificationBackgroundUpdatesDescription": "Verwaltet Aufgaben im Hintergrund."
 }
