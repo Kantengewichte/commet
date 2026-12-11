@@ -2237,5 +2237,17 @@
         "description": "Label for the toggle for enabling and disabling gif search",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Slå på ljud",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Stäng av ljud",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }
