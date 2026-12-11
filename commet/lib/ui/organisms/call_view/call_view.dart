@@ -155,9 +155,22 @@ class _CallViewState extends State<CallView> {
                       icon: widget.currentSession.isMicrophoneMuted
                           ? Icons.mic_off
                           : Icons.mic,
-                      onPressed: () async {
+                      onPressed: widget.currentSession.isDeafened ? null : () async {
                         await widget.setMicrophoneMute?.call(
                           !widget.currentSession.isMicrophoneMuted,
+                        );
+                        setState(() {});
+                      },
+                    ),
+                  if (canMute)
+                    tiamat.CircleButton(
+                      radius: buttonRadius,
+                      icon: widget.currentSession.isDeafened
+                          ? Icons.volume_off
+                          : Icons.headphones,
+                      onPressed: () async {
+                        await widget.currentSession.setDeafened(
+                          !widget.currentSession.isDeafened,
                         );
                         setState(() {});
                       },
