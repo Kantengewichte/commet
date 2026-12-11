@@ -205,7 +205,13 @@ class MatrixLivekitBackend {
 
     lkRoom.localParticipant?.setMicrophoneEnabled(
       true,
-      audioCaptureOptions: lk.AudioCaptureOptions(deviceId: device),
+      audioCaptureOptions: lk.AudioCaptureOptions(
+        deviceId: device,
+        noiseSuppression: preferences.voipNoiseSuppressionEnabled,
+        echoCancellation: preferences.voipEchoCancellationEnabled,
+        // Keep gain control consistent with the legacy WebRTC capture path.
+        autoGainControl: false,
+      ),
     );
 
     livekitRoom = lkRoom;

@@ -686,6 +686,19 @@ class Preferences {
     defaultValue: 96,
   );
 
+  /// Voice processing used for the local microphone in both call backends.
+  /// "off" disables both filters, "noise" enables noise suppression only,
+  /// and "noise_echo" enables noise suppression and echo cancellation.
+  StringPreference voipAudioProcessing = StringPreference(
+    "voip_audio_processing",
+    defaultValue: "noise_echo",
+  );
+
+  bool get voipNoiseSuppressionEnabled => voipAudioProcessing.value != "off";
+
+  bool get voipEchoCancellationEnabled =>
+      voipAudioProcessing.value == "noise_echo";
+
   DoublePreference streamFramerate = DoublePreference(
     "screenshare_fps",
     defaultValue: 60,
