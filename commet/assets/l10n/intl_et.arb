@@ -2411,5 +2411,17 @@
         "description": "Description for enabling using the preview list in the space sidebar",
         "type": "text",
         "placeholders": {}
+    },
+    "labelCallUndeafen": "Lülita heli sisse",
+    "@labelCallUndeafen": {
+        "description": "Tooltip for the call button that restores incoming audio",
+        "type": "text",
+        "placeholders": {}
+    },
+    "labelCallDeafen": "Vaigista heli",
+    "@labelCallDeafen": {
+        "description": "Tooltip for the call button that silences incoming audio and mutes the microphone",
+        "type": "text",
+        "placeholders": {}
     }
 }
