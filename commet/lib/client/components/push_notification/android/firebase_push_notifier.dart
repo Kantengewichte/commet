@@ -1,9 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
 import 'dart:async';
-import 'dart:convert';
 
-import 'package:commet/client/client.dart';
 import 'package:commet/client/components/push_notification/android/android_notifier.dart';
 import 'package:commet/client/components/push_notification/notification_content.dart';
 import 'package:commet/client/components/push_notification/notification_manager.dart';
@@ -12,8 +10,11 @@ import 'package:commet/client/room.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/utils/event_bus.dart';
 import 'package:commet/main.dart';
-import 'package:commet/service/background_service_notifications/background_service_task_notification2.dart';
+import 'package:commet/service/background_notification_worker.dart';
+import 'package:workmanager/workmanager.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:commet/generated/intl/messages_all.dart';
 
 // Manage these to enable / disable firebase
 // import 'package:firebase_core/firebase_core.dart';
@@ -33,6 +34,9 @@ Future<void> onForegroundMessage(dynamic message) async {
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
   WidgetsFlutterBinding.ensureInitialized();
+  final locale = WidgetsBinding.instance.platformDispatcher.locale;
+  Intl.defaultLocale = locale.languageCode;
+  await initializeMessages(locale.languageCode);
   Log.prefix = "fcm-background";
   Log.i("Got background message: ${message.data}");
   isHeadless = true;
@@ -43,52 +47,51 @@ Future<void> _firebaseMessagingBackgroundHandler(dynamic message) async {
     );
   } catch (e) {
     if (e.runtimeType.toString() == 'FirebaseException' &&
-        (e as dynamic).code != 'duplicate-app')
+        (e as dynamic).code != 'duplicate-app') {
       rethrow;
+    }
   }
 
   EventBus.onReceivedPushNotificationData.add("${message.data}");
 
-  final data = message.data;
-
-  Log.i("Client Manager: $clientManager");
-
+  // The FCM callback must stay offline-capable and short-lived. Do not
+  // initialize Matrix, open a database, or fetch event details here.
   await preferences.init();
 
-  try {
-    var notificationManager = BackgroundNotificationsManager2(null);
+  final data = Map<String, dynamic>.from(message.data);
+  final roomId = data["room_id"] as String?;
+  final eventId = data["event_id"] as String?;
 
-    await notificationManager.init();
-
-    if (!data.containsKey("room_id") || !data.containsKey("event_id")) {
-      if (preferences.developerMode.value) {
-        // ignore {"prio": "high"} notifications
-        if (data.length == 2 && data.containsKey("prio")) {
-          return;
-        }
-
-        NotificationManager.notify(
-          ErrorNotificationContent(
-            title: "Unknown Notification Data",
-            content: jsonEncode(data),
-          ),
-        );
-      }
-
-      return;
-    }
-
-    await notificationManager.handleMessage(data);
-  } catch (e, s) {
-    Log.e("An error occured while processing unified push background message");
-    Log.onError(e, s);
-    NotificationManager.notify(
-      ErrorNotificationContent(
-        title: "An error occurred while processing notifications",
-        content: "${e} \n\n ${s}",
-      ),
-    );
+  if (roomId == null || eventId == null) {
+    Log.w("Ignoring FCM message without room_id/event_id: $data");
+    return;
   }
+
+  // Persist before asking Android to start the service. If the process is
+  // stopped between these steps, the next worker startup can still recover it.
+  await preferences.enqueuePendingNotificationEvent(data);
+
+  // Queue work before showing progress so a scheduling failure cannot
+  // leave a permanent syncing notification behind.
+  await Workmanager().initialize(notificationSyncCallbackDispatcher);
+  await Workmanager().registerOneOffTask(
+    notificationSyncUniqueName,
+    notificationSyncTaskName,
+    constraints: Constraints(networkType: NetworkType.connected),
+    // The queue is durable in SharedPreferences. Replace any previous unique
+    // work chain so a failed predecessor cannot cancel this sync request.
+    // The new worker drains every event in the persistent queue.
+    existingWorkPolicy: ExistingWorkPolicy.replace,
+    backoffPolicy: BackoffPolicy.exponential,
+    backoffPolicyDelay: const Duration(seconds: 10),
+    tag: notificationSyncUniqueName,
+  );
+
+  // This is a local notification, not a foreground-service start. It uses
+  // the same fixed ID for every FCM event, so bursts update one notice.
+  await NotificationManager.init(isBackgroundService: true);
+  await NotificationManager.notifierLoading;
+  await NotificationManager.showSyncingNotification();
 }
 
 class FirebasePushNotifier implements Notifier {

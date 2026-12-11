@@ -45,7 +45,7 @@ void handleTask(BackgroundServiceTask task, FlutterBackgroundService service) {
   if (task is BackgroundServiceTaskNotification) {
     Log.i("Handling task: ${task.eventId} ${task.hashCode}");
 
-    FlutterBackgroundService().invoke("on_message_received", {
+    service.invoke("on_message_received", {
       "event_id": task.eventId,
       "room_id": task.roomId,
     });
@@ -75,8 +75,8 @@ Future<bool> initBackgroundService() async {
         isForegroundMode: true,
         autoStart: false,
         autoStartOnBoot: false,
-        initialNotificationTitle: "Updating Notifications",
-        initialNotificationContent: "Updating Notifications",
+        initialNotificationTitle: "Syncing messages",
+        initialNotificationContent: "Fetching new messages…",
         notificationChannelId: channel.id,
         foregroundServiceNotificationId: id,
       ),
@@ -126,8 +126,8 @@ void onServiceInit(Map<String, dynamic>? data) async {
     if (await (instance as AndroidServiceInstance).isForegroundService()) {
       flutterLocalNotificationsPlugin.show(
         888,
-        "Updating Notifications",
-        null,
+        "Syncing messages",
+        "Fetching new messages…",
         NotificationDetails(
           android: AndroidNotificationDetails(
             channel.id,
