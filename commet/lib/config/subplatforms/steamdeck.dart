@@ -2,7 +2,7 @@ import 'package:commet/config/platform_utils.dart';
 import 'package:commet/config/subplatforms/subplatforms.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/utils/system_processes_utils.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:commet/utils/window_manager_compat.dart';
 
 class SteamdeckSubplatform implements Subplatform {
   @override

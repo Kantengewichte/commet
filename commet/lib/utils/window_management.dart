@@ -8,7 +8,7 @@ import 'package:commet/main.dart';
 import 'package:commet/utils/event_bus.dart';
 import 'package:flutter/services.dart';
 import 'package:tray_manager/tray_manager.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:commet/utils/window_manager_compat.dart';
 
 class WindowManagement {
   static final TrayManager _trayManager = TrayManager.instance;

@@ -10,15 +10,12 @@ list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_linux
   flutter_timezone
   flutter_webrtc
-  hotkey_manager_linux
   livekit_client
   media_kit_libs_linux
   media_kit_video
   pasteboard
-  screen_retriever_linux
   tray_manager
   url_launcher_linux
-  window_manager
   window_to_front
 )
 

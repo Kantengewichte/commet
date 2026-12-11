@@ -9,7 +9,7 @@ import 'package:dart_ipc/dart_ipc.dart';
 
 import 'dart:convert';
 
-import 'package:window_manager/window_manager.dart';
+import 'package:commet/utils/window_manager_compat.dart';
 
 class SingleInstance {
   static Future<bool> tryConnectToMainInstance(List<String> args) async {
