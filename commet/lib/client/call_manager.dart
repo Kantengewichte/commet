@@ -65,11 +65,12 @@ class CallManager {
 
   void _onClientRemoved(StalePeerInfo event) {}
 
-  final Map<String, Map<String, VoipStream>> _knownStreams = {};
+  final Map<String, Map<String, ({VoipStreamType type, VoipStreamDirection direction, bool isMuted})>> _knownStreams = {};
 
   void onClientSessionStarted(VoipSession event) {
     _knownStreams[event.sessionId] = {
-      for (final stream in event.streams) stream.streamId: stream,
+      for (final stream in event.streams)
+        stream.streamId: (type: stream.type, direction: stream.direction, isMuted: stream.isMuted),
     };
     var room = event.client.getRoom(event.roomId);
     currentSessions.add(event);
@@ -276,7 +277,8 @@ class CallManager {
   void onSessionMediaChanged(VoipSession session) {
     final previous = _knownStreams[session.sessionId] ?? {};
     final current = {
-      for (final stream in session.streams) stream.streamId: stream,
+      for (final stream in session.streams)
+        stream.streamId: (type: stream.type, direction: stream.direction, isMuted: stream.isMuted),
     };
 
     for (final entry in current.entries) {
