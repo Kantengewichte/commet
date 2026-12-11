@@ -63,7 +63,7 @@ class RoomQuickAccessMenu {
         RoomQuickAccessMenuEntry(
           name: "Element Call",
           action: (context) async {
-            if (!voipRoom.canJoinCall) {
+            if (!voipRoom!.canJoinCall) {
               AdaptiveDialog.show(
                 context,
                 builder: (context) => const Text(
@@ -75,7 +75,7 @@ class RoomQuickAccessMenu {
             }
 
             try {
-              await voipRoom.joinCall();
+              await voipRoom!.joinCall();
             } catch (error, trace) {
               AdaptiveDialog.showError(context, error, trace);
             }
