@@ -28,6 +28,12 @@ class MatrixLivekitVoipSession implements VoipSession {
 
   MatrixLivekitEncryptionKeyProvider? keyProvider;
 
+  bool _isDeafened = false;
+  bool? _microphoneMutedBeforeDeafen;
+
+  @override
+  bool get isDeafened => _isDeafened;
+
   final StreamController<void> _onVolumeChanged = StreamController.broadcast();
 
   MatrixLivekitVoipSession(this.room, this.livekitRoom, {this.keyProvider}) {
@@ -88,6 +94,9 @@ class MatrixLivekitVoipSession implements VoipSession {
 
   void _addStream(lk.TrackPublication track, String userId) {
     var stream = MatrixLivekitVoipStream(track, userId);
+    if (_isDeafened && stream.direction == VoipStreamDirection.incoming) {
+      stream.setDeafened(true);
+    }
 
     stream.onStreamChanged.listen((_) {
       print("Stream changed!!!");
@@ -286,8 +295,47 @@ class MatrixLivekitVoipSession implements VoipSession {
 
   @override
   Future<void> setMicrophoneMute(bool state) async {
+    // Deafen must remain a hard mute even if another UI or hotkey requests
+    // unmute while the user is deafened.
+    if (_isDeafened && !state) return;
     await livekitRoom.localParticipant?.setMicrophoneEnabled(!state);
     _stateChanged.add(());
+  }
+
+  @override
+  Future<void> setDeafened(bool state) async {
+    if (_isDeafened == state) return;
+
+    if (state) {
+      _microphoneMutedBeforeDeafen = isMicrophoneMuted;
+      _isDeafened = true;
+      for (final stream in streams.where(
+        (stream) => stream.direction == VoipStreamDirection.incoming,
+      )) {
+        if (stream is MatrixLivekitVoipStream) stream.setDeafened(true);
+      }
+      if (!isMicrophoneMuted) {
+        await setMicrophoneMute(true);
+      } else {
+        _stateChanged.add(());
+      }
+      return;
+    }
+
+    _isDeafened = false;
+    for (final stream in streams.where(
+      (stream) => stream.direction == VoipStreamDirection.incoming,
+    )) {
+      if (stream is MatrixLivekitVoipStream) stream.setDeafened(false);
+    }
+
+    final restoreMuted = _microphoneMutedBeforeDeafen ?? true;
+    _microphoneMutedBeforeDeafen = null;
+    if (!restoreMuted && isMicrophoneMuted) {
+      await setMicrophoneMute(false);
+    } else {
+      _stateChanged.add(());
+    }
   }
 
   @override
