@@ -19,7 +19,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_linux/src/model/hint.dart' as notif;
 import 'package:launcher_entry/launcher_entry.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:window_manager/legacy.dart';
+import 'package:commet/utils/window_manager_compat.dart';
 
 import 'dart:ui' as ui;
 
