@@ -7,6 +7,7 @@ import 'package:commet/client/components/push_notification/notification_content.
 import 'package:commet/client/components/push_notification/notification_manager.dart';
 import 'package:commet/client/components/voip/voip_component.dart';
 import 'package:commet/client/components/voip/voip_session.dart';
+import 'package:commet/client/components/voip/voip_stream.dart';
 import 'package:commet/client/components/widgets/widget_component.dart';
 import 'package:commet/client/stale_info.dart';
 import 'package:commet/config/platform_utils.dart';
@@ -64,7 +65,12 @@ class CallManager {
 
   void _onClientRemoved(StalePeerInfo event) {}
 
+  final Map<String, Map<String, VoipStream>> _knownStreams = {};
+
   void onClientSessionStarted(VoipSession event) {
+    _knownStreams[event.sessionId] = {
+      for (final stream in event.streams) stream.streamId: stream,
+    };
     var room = event.client.getRoom(event.roomId);
     currentSessions.add(event);
 
@@ -107,6 +113,7 @@ class CallManager {
     }
 
     event.onConnectionStateChanged.listen((_) => onCallStateChanged(event));
+    event.onStateChanged.listen((_) => onSessionMediaChanged(event));
 
     if (preferences.useVoipOverlay.value) {
       showOverlay(event, room);
@@ -136,6 +143,7 @@ class CallManager {
   }
 
   void onSessionEnded(VoipSession event) {
+    _knownStreams.remove(event.sessionId);
     currentSessions.removeWhere(
       (element) => element.sessionId == event.sessionId,
     );
@@ -265,6 +273,49 @@ class CallManager {
     player = null;
   }
 
+  void onSessionMediaChanged(VoipSession session) {
+    final previous = _knownStreams[session.sessionId] ?? {};
+    final current = {
+      for (final stream in session.streams) stream.streamId: stream,
+    };
+
+    for (final entry in current.entries) {
+      final stream = entry.value;
+      if (stream.direction != VoipStreamDirection.incoming) continue;
+      final oldStream = previous[entry.key];
+      if (oldStream == null) {
+        if (stream.type == VoipStreamType.audio) {
+          joinCallSound();
+        } else if (stream.type == VoipStreamType.video ||
+            stream.type == VoipStreamType.screenshare) {
+          streamStartedSound();
+        }
+      } else if (stream.type == VoipStreamType.audio &&
+          oldStream.isMuted != stream.isMuted) {
+        if (stream.isMuted) {
+          playMuteSound();
+        } else {
+          playUnmuteSound();
+        }
+      }
+    }
+
+    for (final entry in previous.entries) {
+      final stream = entry.value;
+      if (stream.direction != VoipStreamDirection.incoming ||
+          current.containsKey(entry.key)) continue;
+      if (stream.type == VoipStreamType.audio) {
+        endCallSound();
+      } else if (stream.type == VoipStreamType.video ||
+          stream.type == VoipStreamType.screenshare) {
+        streamEndedSound();
+      }
+    }
+    _knownStreams[session.sessionId] = current;
+  }
+
+  void streamStartedSound() => joinCallSound();
+  void streamEndedSound() => endCallSound();
   void onCallStateChanged(VoipSession event) {
     if (event.state == VoipState.connected ||
         event.state == VoipState.connecting) {
