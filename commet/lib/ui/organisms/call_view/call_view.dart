@@ -166,8 +166,8 @@ class _CallViewState extends State<CallView> {
                   if (canMute)
                     Tooltip(
                       message: widget.currentSession.isDeafened
-                          ? T.of(context).labelCallUndeafen
-                          : T.of(context).labelCallDeafen,
+                          ? (T.of(context)?.labelCallUndeafen ?? 'Undeafen')
+                          : (T.of(context)?.labelCallDeafen ?? 'Deafen'),
                       child: tiamat.CircleButton(
                         radius: buttonRadius,
                         icon: widget.currentSession.isDeafened
