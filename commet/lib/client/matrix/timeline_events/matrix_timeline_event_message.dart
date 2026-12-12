@@ -42,11 +42,15 @@ class MatrixTimelineEventMessage extends MatrixTimelineEvent
   bool get editable => true;
 
   @override
-  String? get body => stripFallback(event.plaintextBody);
+  String? get body => stripFallback(
+    event.content.tryGet<String>("body") ?? event.plaintextBody,
+  );
 
   String get formattedBody => event.formattedText != ""
       ? stripFallbackHtml(event.formattedText)
-      : stripFallback(event.plaintextBody);
+      : stripFallback(
+          event.content.tryGet<String>("body") ?? event.plaintextBody,
+        );
 
   @override
   String? get bodyFormat =>
