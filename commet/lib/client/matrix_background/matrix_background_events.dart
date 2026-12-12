@@ -23,14 +23,14 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
     // Only Matrix reply events contain a fallback quote. Do not alter ordinary
     // messages that happen to start with a greater-than sign.
     final relatesTo = event.content["m.relates_to"];
-    if (relatesTo is! Map<String, dynamic> ||
-        relatesTo["m.in_reply_to"] is! Map<String, dynamic>) {
+    if (relatesTo is! Map ||
+        relatesTo["m.in_reply_to"] is! Map) {
       return body;
     }
 
     // The Matrix plain-text reply fallback is a block of quoted lines followed
     // by a blank line and the sender's actual reply.
-    final match = RegExp(r'^(?:>[^\\r\\n]*(?:\\r?\\n|$))+\\r?\\n+')
+    final match = RegExp(r'^(?:>[^\r\n]*(?:\r?\n|$))+\r?\n+')
         .firstMatch(body);
     if (match == null) return body;
 
@@ -75,7 +75,7 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
 
     if (event.type == matrix.EventTypes.Message) {
       if (event.content["body"] is String) {
-        return event.content["body"] as String;
+        return _stripReplyFallback(event.content["body"] as String);
       }
     }
 
