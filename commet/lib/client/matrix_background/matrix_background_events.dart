@@ -55,7 +55,7 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
     // the body still contains Matrix's distinctive quoted-reply fallback.
     // Only accept the standard Matrix user-ID quote prefix in that case.
     final fallback = RegExp(
-      r'^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n',
+      r'^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n(?!\r?\n)[^\r\n]*)*\r?\n\r?\n',
     );
     final match = fallback.firstMatch(body);
     if (match == null || (!hasReplyRelation && !body.startsWith("> <@"))) {
