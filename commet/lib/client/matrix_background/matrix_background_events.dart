@@ -14,7 +14,7 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
   List<Attachment>? get attachments => null;
 
   @override
-  String? get body => plainTextBody;
+  String? get body => event.content.tryGet<String>("body") ?? event.content.toString();
 
   @override
   String? get bodyFormat => null;
