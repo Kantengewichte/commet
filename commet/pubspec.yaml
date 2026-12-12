@@ -57,7 +57,7 @@ dependencies:
       url: https://github.com/commetchat/highlight.git
       path: ./flutter_highlighter
   flutter_html: 
-    git: https://github.com/commetchat/flutter_html.git
+    git: https://github.com/Kantengewichte/flutter_html-commet.git
   flutter_local_notifications: 
     git: 
       url: https://github.com/commetchat/flutter_local_notifications.git
