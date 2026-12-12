@@ -7,21 +7,6 @@ function debugPushEvent(...args) {
   }
 }
 
-// Matrix reply events carry a plain-text quote fallback in body. Only strip
-// that leading block when the event explicitly has an in-reply-to relation.
-function stripMatrixReplyFallback(body, matrixEvent) {
-  if (typeof body !== "string") return body;
-
-  const relatesTo = matrixEvent?.content?.["m.relates_to"] ||
-    matrixEvent?.unsigned?.["m.relations"]?.["m.in_reply_to"];
-  const inReplyTo = relatesTo?.["m.in_reply_to"] ||
-    (relatesTo?.rel_type === "m.thread" ? relatesTo : null);
-  if (!inReplyTo || typeof inReplyTo.event_id !== "string") return body;
-
-  const fallback = /^> <[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n/;
-  return body.replace(fallback, "");
-}
-
 function getNotificationTranslations() {
   const language = (self.navigator?.language || "en").toLowerCase();
 
@@ -437,7 +422,7 @@ self.addEventListener("push", (event) => {
       if (matrixEvent.type === "m.room.message") {
         isMessage = true;
         body = typeof matrixEvent.content?.body === "string"
-          ? stripMatrixReplyFallback(matrixEvent.content.body, matrixEvent)
+          ? matrixEvent.content.body
           : null;
         senderId = typeof matrixEvent.sender === "string"
           ? matrixEvent.sender
@@ -487,9 +472,7 @@ self.addEventListener("push", (event) => {
           ) {
             isMessage = true;
             isPoll = result.eventType === "org.matrix.msc3381.poll.start";
-            body = typeof result.body === "string"
-              ? stripMatrixReplyFallback(result.body, result.event || result)
-              : null;
+            body = typeof result.body === "string" ? result.body : null;
             senderId = typeof result.senderId === "string"
               ? result.senderId
               : matrixEvent.sender || null;
@@ -526,7 +509,7 @@ self.addEventListener("push", (event) => {
           storedEvent.content.body.trim()
         ) {
           isMessage = true;
-          body = stripMatrixReplyFallback(storedEvent.content.body, storedEvent);
+          body = storedEvent.content.body;
           senderId = typeof storedEvent.sender === "string"
             ? storedEvent.sender
             : senderId;
