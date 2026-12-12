@@ -64,6 +64,7 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
 
     return body.substring(match.end);
   }
+
   @override
   String get plainTextBody {
     if (event.type == matrix.EventTypes.Encrypted) {
