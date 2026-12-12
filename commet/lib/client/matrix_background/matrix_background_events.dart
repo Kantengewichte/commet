@@ -14,28 +14,7 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
   List<Attachment>? get attachments => null;
 
   @override
-  String? get body {
-    final body = event.content.tryGet<String>("body") ?? event.content.toString();
-    return _stripReplyFallback(body);
-  }
-
-  String _stripReplyFallback(String body) {
-    // Only Matrix reply events contain a fallback quote. Do not alter ordinary
-    // messages that happen to start with a greater-than sign.
-    final relatesTo = event.content["m.relates_to"];
-    if (relatesTo is! Map ||
-        relatesTo["m.in_reply_to"] is! Map) {
-      return body;
-    }
-
-    // The Matrix plain-text reply fallback is a block of quoted lines followed
-    // by a blank line and the sender's actual reply.
-    final match = RegExp(r'^(?:>[^\r\n]*(?:\r?\n|$))+\r?\n+')
-        .firstMatch(body);
-    if (match == null) return body;
-
-    return body.substring(match.end);
-  }
+  String? get body => event.content.toString();
 
   @override
   String? get bodyFormat => null;
@@ -66,6 +45,17 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
 
   @override
   DateTime get originServerTs => event.originServerTs;
+
+  String _stripReplyFallback(String body) {
+    final relatesTo = event.content["m.relates_to"];
+    if (relatesTo is! Map || relatesTo["m.in_reply_to"] is! Map) {
+      return body;
+    }
+
+    final match = RegExp(r'^(?:>[^\\r\\n]*(?:\\r?\\n|$))+\\r?\\n+')
+        .firstMatch(body);
+    return match == null ? body : body.substring(match.end);
+  }
 
   @override
   String get plainTextBody {
