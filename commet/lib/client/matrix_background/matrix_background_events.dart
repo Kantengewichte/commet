@@ -52,8 +52,7 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
       return body;
     }
 
-    final match = RegExp(r'^(?:>[^\r\n]*(?:\r?\n|$))+\r?\n+')
-        .firstMatch(body);
+    final match = RegExp(r'^(?:>[^\r\n]*(?:\r?\n|$))+\r?\n+').firstMatch(body);
     return match == null ? body : body.substring(match.end);
   }
 
