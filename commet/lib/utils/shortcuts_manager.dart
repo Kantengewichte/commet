@@ -45,7 +45,7 @@ class ShortcutsManager {
       placeholderText: room.displayName,
       format: ShortcutIconFormat.jpeg,
       doCircleMask: false,
-      imageProvider: await room.getShortcutImage(),
+      imageProvider: await room.getShortcutImage() ?? room.avatar,
     );
 
     String? icon;
@@ -125,22 +125,27 @@ class ShortcutsManager {
       return cachedAvatar;
     }
 
-    if (isHeadless) {
-      Log.i(
-        "Failed to find cached image, we are headless so continuing with no image",
-      );
-      return null;
-    }
-
     Log.i("Cache miss, generating image");
 
-    var image = await createAvatarImage(
-      placeholderColor: placeholderColor,
-      placeholderText: placeholderText,
-      imageProvider: imageProvider,
-      doCircleMask: doCircleMask,
-      shouldZoomOut: shouldZoomOut,
-    );
+    ui.Image image;
+    try {
+      image = await createAvatarImage(
+        placeholderColor: placeholderColor,
+        placeholderText: placeholderText,
+        imageProvider: imageProvider,
+        doCircleMask: doCircleMask,
+        shouldZoomOut: shouldZoomOut,
+      );
+    } catch (e, s) {
+      Log.w("Failed to render cached avatar; using placeholder instead");
+      Log.onError(e, s);
+      image = await createAvatarImage(
+        placeholderColor: placeholderColor,
+        placeholderText: placeholderText,
+        doCircleMask: doCircleMask,
+        shouldZoomOut: shouldZoomOut,
+      );
+    }
 
     late Uint8List data;
 
@@ -166,9 +171,7 @@ class ShortcutsManager {
         data = bytes!.buffer.asUint8List();
     }
 
-    await fileCache?.putFile(avatarId, data);
-
-    return cachedAvatar;
+    return await fileCache?.putFile(avatarId, data);
   }
 
   static Future<ui.Image> createAvatarImage({

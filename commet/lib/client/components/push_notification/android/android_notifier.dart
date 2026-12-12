@@ -257,7 +257,7 @@ class AndroidNotifier implements Notifier {
       imageId: content.roomImageId,
       format: ShortcutIconFormat.png,
       identifier: room.identifier,
-      imageProvider: await room.getShortcutImage(),
+      imageProvider: await room.getShortcutImage() ?? room.avatar,
     );
 
     await Future.wait([shortcutsManager.createShortcutForRoom(room)]);
