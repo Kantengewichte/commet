@@ -61,7 +61,7 @@ class MatrixBackgroundMember implements Member {
 
     try {
       Log.i("Downloading missing avatar thumbnail: $uri");
-      final response = await api.getContentThumbnailFromUri(uri, 90, 90);
+      final response = await api.getContentThumbnail(uri.authority, uri.pathSegments.first, 90, 90);
       final bytes = response.data;
       if (bytes.isNotEmpty) {
         await fileCache?.putFile(identifier, bytes);
@@ -75,7 +75,7 @@ class MatrixBackgroundMember implements Member {
     try {
       final fullIdentifier = MatrixMxcImage.getIdentifier(uri);
       Log.i("Downloading full avatar image: $uri");
-      final response = await api.getContentFromUri(uri);
+      final response = await api.getContent(uri.authority, uri.pathSegments.first);
       final bytes = response.data;
       if (bytes.isNotEmpty) {
         await fileCache?.putFile(fullIdentifier, bytes);
