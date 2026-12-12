@@ -168,7 +168,9 @@ class AndroidNotifier implements Notifier {
           senderName: user.displayName,
           senderId: user.identifier,
           roomName: room.displayName,
-          content: event.plainTextBody,
+          content: event is TimelineEventMessage
+              ? event.body ?? "Sent a message"
+              : event.plainTextBody,
           eventId: eventId,
           senderImageId: user.avatarId,
           roomImageId: room.avatarId,
