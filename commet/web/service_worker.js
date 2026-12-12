@@ -18,7 +18,7 @@ function stripMatrixReplyFallback(body, matrixEvent) {
     (relatesTo?.rel_type === "m.thread" ? relatesTo : null);
   if (!inReplyTo || typeof inReplyTo.event_id !== "string") return body;
 
-  const fallback = /^> <[^>\\r\\n]+>[^\\r\\n]*(?:\\r?\\n> [^\\r\\n]*)*\\r?\\n\\r?\\n/;
+  const fallback = /^> <[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n/;
   return body.replace(fallback, "");
 }
 
