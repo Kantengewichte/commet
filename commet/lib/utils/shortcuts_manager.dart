@@ -125,13 +125,6 @@ class ShortcutsManager {
       return cachedAvatar;
     }
 
-    if (isHeadless) {
-      Log.i(
-        "Failed to find cached image, we are headless so continuing with no image",
-      );
-      return null;
-    }
-
     Log.i("Cache miss, generating image");
 
     var image = await createAvatarImage(
@@ -166,9 +159,7 @@ class ShortcutsManager {
         data = bytes!.buffer.asUint8List();
     }
 
-    await fileCache?.putFile(avatarId, data);
-
-    return cachedAvatar;
+    return await fileCache?.putFile(avatarId, data);
   }
 
   static Future<ui.Image> createAvatarImage({
