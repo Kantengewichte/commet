@@ -7,6 +7,25 @@ function debugPushEvent(...args) {
   }
 }
 
+function stripMatrixReplyFallback(body, matrixEvent) {
+  if (typeof body !== "string") return body;
+
+  const relatesTo = matrixEvent?.content?.["m.relates_to"] ||
+    matrixEvent?.unsigned?.["m.relations"]?.["m.in_reply_to"];
+  const inReplyTo = relatesTo?.["m.in_reply_to"] ||
+    (relatesTo?.rel_type === "m.thread" ? relatesTo : null);
+  const hasReplyRelation =
+    !!inReplyTo && typeof inReplyTo.event_id === "string";
+
+  // Background/decrypted event data can omit the relation even though the
+  // body retains Matrix’s standard quoted-reply fallback prefix.
+  const fallback = /^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n/;
+  const match = fallback.exec(body);
+  if (!match || (!hasReplyRelation && !body.startsWith("> <@"))) return body;
+
+  return body.slice(match[0].length);
+}
+
 function getNotificationTranslations() {
   const language = (self.navigator?.language || "en").toLowerCase();
 
@@ -422,7 +441,7 @@ self.addEventListener("push", (event) => {
       if (matrixEvent.type === "m.room.message") {
         isMessage = true;
         body = typeof matrixEvent.content?.body === "string"
-          ? matrixEvent.content.body
+          ? stripMatrixReplyFallback(matrixEvent.content.body, matrixEvent)
           : null;
         senderId = typeof matrixEvent.sender === "string"
           ? matrixEvent.sender
@@ -472,7 +491,9 @@ self.addEventListener("push", (event) => {
           ) {
             isMessage = true;
             isPoll = result.eventType === "org.matrix.msc3381.poll.start";
-            body = typeof result.body === "string" ? result.body : null;
+            body = typeof result.body === "string"
+              ? stripMatrixReplyFallback(result.body, result.event || result)
+              : null;
             senderId = typeof result.senderId === "string"
               ? result.senderId
               : matrixEvent.sender || null;
@@ -509,7 +530,7 @@ self.addEventListener("push", (event) => {
           storedEvent.content.body.trim()
         ) {
           isMessage = true;
-          body = storedEvent.content.body;
+          body = stripMatrixReplyFallback(storedEvent.content.body, storedEvent);
           senderId = typeof storedEvent.sender === "string"
             ? storedEvent.sender
             : senderId;
