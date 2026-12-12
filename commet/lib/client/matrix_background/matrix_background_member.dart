@@ -37,7 +37,10 @@ class MatrixBackgroundMember implements Member {
     }
   }
 
-  static Future<m.ImageProvider?> uriToCachedMxcImageProvider(Uri uri, matrix.MatrixApi api) async {
+  static Future<m.ImageProvider?> uriToCachedMxcImageProvider(
+    Uri uri,
+    matrix.MatrixApi api,
+  ) async {
     var identifier = MatrixMxcImage.getThumbnailIdentifier(uri);
 
     Log.i("Looking for ${identifier} in file cache");
@@ -61,7 +64,12 @@ class MatrixBackgroundMember implements Member {
 
     try {
       Log.i("Downloading missing avatar thumbnail: $uri");
-      final response = await api.getContentThumbnail(uri.authority, uri.pathSegments.first, 90, 90);
+      final response = await api.getContentThumbnail(
+        uri.authority,
+        uri.pathSegments.first,
+        90,
+        90,
+      );
       final bytes = response.data;
       if (bytes.isNotEmpty) {
         await fileCache?.putFile(identifier, bytes);
@@ -75,7 +83,10 @@ class MatrixBackgroundMember implements Member {
     try {
       final fullIdentifier = MatrixMxcImage.getIdentifier(uri);
       Log.i("Downloading full avatar image: $uri");
-      final response = await api.getContent(uri.authority, uri.pathSegments.first);
+      final response = await api.getContent(
+        uri.authority,
+        uri.pathSegments.first,
+      );
       final bytes = response.data;
       if (bytes.isNotEmpty) {
         await fileCache?.putFile(fullIdentifier, bytes);
