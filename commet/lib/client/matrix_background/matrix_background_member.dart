@@ -25,19 +25,19 @@ class MatrixBackgroundMember implements Member {
     }
   }
 
-  Future<void> init() async {
+  Future<void> init(matrix.MatrixApi api) async {
     var url = event?.content["avatar_url"];
 
     if (url is String) {
       var uri = Uri.parse(url);
 
-      avatar = await uriToCachedMxcImageProvider(uri);
+      avatar = await uriToCachedMxcImageProvider(uri, api);
 
       Log.i("Got avatar: ${uri}");
     }
   }
 
-  static Future<m.ImageProvider?> uriToCachedMxcImageProvider(Uri uri) async {
+  static Future<m.ImageProvider?> uriToCachedMxcImageProvider(Uri uri, matrix.MatrixApi api) async {
     var identifier = MatrixMxcImage.getThumbnailIdentifier(uri);
 
     Log.i("Looking for ${identifier} in file cache");
@@ -57,6 +57,33 @@ class MatrixBackgroundMember implements Member {
       } else {
         Log.i("Missed again");
       }
+    }
+
+    try {
+      Log.i("Downloading missing avatar thumbnail: $uri");
+      final response = await api.getContentThumbnailFromUri(uri, 90, 90);
+      final bytes = response.data;
+      if (bytes.isNotEmpty) {
+        await fileCache?.putFile(identifier, bytes);
+        return m.Image.memory(bytes).image;
+      }
+    } catch (e, s) {
+      Log.w("Failed to download avatar thumbnail; trying full image: $uri");
+      Log.onError(e, s);
+    }
+
+    try {
+      final fullIdentifier = MatrixMxcImage.getIdentifier(uri);
+      Log.i("Downloading full avatar image: $uri");
+      final response = await api.getContentFromUri(uri);
+      final bytes = response.data;
+      if (bytes.isNotEmpty) {
+        await fileCache?.putFile(fullIdentifier, bytes);
+        return m.Image.memory(bytes).image;
+      }
+    } catch (e, s) {
+      Log.w("Failed to download avatar image: $uri");
+      Log.onError(e, s);
     }
 
     return null;
