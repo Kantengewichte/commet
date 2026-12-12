@@ -45,7 +45,7 @@ class ShortcutsManager {
       placeholderText: room.displayName,
       format: ShortcutIconFormat.jpeg,
       doCircleMask: false,
-      imageProvider: await room.getShortcutImage(),
+      imageProvider: await room.getShortcutImage() ?? room.avatar,
     );
 
     String? icon;
