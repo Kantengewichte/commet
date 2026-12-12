@@ -14,10 +14,16 @@ function stripMatrixReplyFallback(body, matrixEvent) {
     matrixEvent?.unsigned?.["m.relations"]?.["m.in_reply_to"];
   const inReplyTo = relatesTo?.["m.in_reply_to"] ||
     (relatesTo?.rel_type === "m.thread" ? relatesTo : null);
-  if (!inReplyTo || typeof inReplyTo.event_id !== "string") return body;
+  const hasReplyRelation =
+    !!inReplyTo && typeof inReplyTo.event_id === "string";
 
-  const fallback = /^> <[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n/;
-  return body.replace(fallback, "");
+  // Background/decrypted event data can omit the relation even though the
+  // body retains Matrix’s standard quoted-reply fallback prefix.
+  const fallback = /^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n/;
+  const match = fallback.exec(body);
+  if (!match || (!hasReplyRelation && !body.startsWith("> <@"))) return body;
+
+  return body.slice(match[0].length);
 }
 
 function getNotificationTranslations() {
