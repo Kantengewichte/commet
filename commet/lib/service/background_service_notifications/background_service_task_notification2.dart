@@ -8,7 +8,6 @@ import 'package:commet/client/components/push_notification/notification_manager.
 import 'package:commet/client/matrix_background/matrix_background_client.dart';
 import 'package:commet/client/matrix_background/matrix_background_room.dart';
 import 'package:commet/client/timeline_events/timeline_event.dart';
-import 'package:commet/client/timeline_events/timeline_event_message.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/main.dart';
 import 'package:commet/utils/database/database_server.dart';
@@ -211,9 +210,7 @@ class BackgroundNotificationsManager2 {
       senderName: member.displayName,
       senderId: event.senderId,
       roomName: room.displayName,
-      content: event is TimelineEventMessage
-          ? event.body ?? "Sent a message"
-          : event.plainTextBody,
+      content: event.plainTextBody,
       eventId: eventId,
       roomId: roomId,
       clientId: client.identifier,
