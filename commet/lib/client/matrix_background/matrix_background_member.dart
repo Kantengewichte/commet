@@ -48,7 +48,7 @@ class MatrixBackgroundMember implements Member {
 
     if (thumbnail != null) {
       Log.i("Got file!");
-      return m.Image.file(File(thumbnail.toString())).image;
+      return m.Image.file(File.fromUri(thumbnail)).image;
     } else {
       Log.i("Missed thumbnail");
       var identifier = MatrixMxcImage.getIdentifier(uri);
@@ -56,7 +56,7 @@ class MatrixBackgroundMember implements Member {
       var file = await fileCache?.getFile(identifier);
       if (file != null) {
         Log.i("Got file!");
-        return m.Image.file(File(file.toString())).image;
+        return m.Image.file(File.fromUri(file)).image;
       } else {
         Log.i("Missed again");
       }
