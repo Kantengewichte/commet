@@ -84,6 +84,7 @@ class MatrixBackgroundRoom implements Room {
     if (avatarId != null) {
       avatar = await MatrixBackgroundMember.uriToCachedMxcImageProvider(
         Uri.parse(avatarId!),
+        backgroundClient.api,
       );
     }
   }
@@ -152,7 +153,7 @@ class MatrixBackgroundRoom implements Room {
       result = MatrixBackgroundMember(id, data: data);
     }
 
-    await result.init();
+    await result.init(backgroundClient.api);
     return result;
   }
 
