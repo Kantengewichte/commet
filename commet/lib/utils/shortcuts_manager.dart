@@ -127,13 +127,25 @@ class ShortcutsManager {
 
     Log.i("Cache miss, generating image");
 
-    var image = await createAvatarImage(
-      placeholderColor: placeholderColor,
-      placeholderText: placeholderText,
-      imageProvider: imageProvider,
-      doCircleMask: doCircleMask,
-      shouldZoomOut: shouldZoomOut,
-    );
+    ui.Image image;
+    try {
+      image = await createAvatarImage(
+        placeholderColor: placeholderColor,
+        placeholderText: placeholderText,
+        imageProvider: imageProvider,
+        doCircleMask: doCircleMask,
+        shouldZoomOut: shouldZoomOut,
+      );
+    } catch (e, s) {
+      Log.w("Failed to render cached avatar; using placeholder instead");
+      Log.onError(e, s);
+      image = await createAvatarImage(
+        placeholderColor: placeholderColor,
+        placeholderText: placeholderText,
+        doCircleMask: doCircleMask,
+        shouldZoomOut: shouldZoomOut,
+      );
+    }
 
     late Uint8List data;
 
