@@ -48,14 +48,22 @@ class MatrixBackgroundTimelineEventMessage implements TimelineEventMessage {
 
   String _stripReplyFallback(String body) {
     final relatesTo = event.content["m.relates_to"];
-    if (relatesTo is! Map || relatesTo["m.in_reply_to"] is! Map) {
+    final hasReplyRelation =
+        relatesTo is Map && relatesTo["m.in_reply_to"] is Map;
+
+    // Some background event representations omit m.relates_to even though
+    // the body still contains Matrix's distinctive quoted-reply fallback.
+    // Only accept the standard Matrix user-ID quote prefix in that case.
+    final fallback = RegExp(
+      r'^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n',
+    );
+    final match = fallback.firstMatch(body);
+    if (match == null || (!hasReplyRelation && !body.startsWith("> <@"))) {
       return body;
     }
 
-    final match = RegExp(r'^(?:>[^\r\n]*(?:\r?\n|$))+\r?\n+').firstMatch(body);
-    return match == null ? body : body.substring(match.end);
+    return body.substring(match.end);
   }
-
   @override
   String get plainTextBody {
     if (event.type == matrix.EventTypes.Encrypted) {
