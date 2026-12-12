@@ -19,7 +19,7 @@ function stripMatrixReplyFallback(body, matrixEvent) {
 
   // Background/decrypted event data can omit the relation even though the
   // body retains Matrix’s standard quoted-reply fallback prefix.
-  const fallback = /^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n(?!\r?\n)[^\r\n]*)*\r?\n\r?\n/;
+  const fallback = /^> <@[^>\r\n]+>[^\r\n]*(?:\r?\n> [^\r\n]*)*\r?\n\r?\n/;
   const match = fallback.exec(body);
   if (!match || (!hasReplyRelation && !body.startsWith("> <@"))) return body;
 
