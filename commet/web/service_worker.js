@@ -402,7 +402,6 @@ self.addEventListener("push", (event) => {
     let senderId = null;
     let isMessage = false;
     let isPoll = false;
-    let isCall = false;
     let decryptionUnavailable = false;
     let matrixEvent = null;
 
