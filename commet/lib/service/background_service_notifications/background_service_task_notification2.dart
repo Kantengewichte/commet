@@ -179,6 +179,47 @@ class BackgroundNotificationsManager2 {
     final directMessages = client.getComponent<DirectMessagesComponent>();
     final isDirectMessage = directMessages?.isRoomDirectMessage(room) == true;
 
+    // Call invites are not timeline messages and MatrixBackgroundRoom filters
+    // them out. Read the raw event so background push delivery can handle them.
+    final rawEvent = await client.api.getOneRoomEvent(roomId, eventId);
+    if (rawEvent.type == "m.call.invite") {
+      final senderId = rawEvent.sender;
+      final callId = rawEvent.content["call_id"] as String?;
+
+      // Matrix delivers the caller's invite to every session of that account.
+      // Do not alert the caller's other devices.
+      if (senderId == client.userId) {
+        Log.i("Suppressing self-call push notification for $eventId");
+        return;
+      }
+
+      if (callId == null || callId.isEmpty) {
+        Log.w("Ignoring call invite without call_id: $eventId");
+        return;
+      }
+
+      final member = await room.fetchMember(senderId);
+      await NotificationManager.notify(
+        CallNotificationContent(
+          title: "Incoming call",
+          content: "${member.displayName} is calling",
+          roomId: roomId,
+          roomName: room.displayName,
+          senderName: member.displayName,
+          senderId: senderId,
+          senderImage: member.avatar,
+          senderImageId: member.avatarId,
+          roomImage: room.avatar,
+          roomImageId: room.avatarId,
+          callId: callId,
+          clientId: client.identifier,
+          isDirectMessage: isDirectMessage,
+          room: room,
+        ),
+      );
+      return;
+    }
+
     TimelineEvent? event;
     Object? exception;
     for (int i = 0; i < 5; i++) {
