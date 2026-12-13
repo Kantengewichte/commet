@@ -6,6 +6,7 @@ import 'package:commet/client/matrix/components/matrix_sync_listener.dart';
 import 'package:commet/client/matrix/components/voip_room/matrix_livekit_backend.dart';
 import 'package:commet/client/matrix/matrix_client.dart';
 import 'package:commet/client/matrix/matrix_room.dart';
+import 'package:commet/main.dart';
 import 'package:matrix/matrix.dart';
 
 class MatrixVoipRoomComponent
@@ -77,9 +78,22 @@ class MatrixVoipRoomComponent
 
   @override
   Future<VoipSession?> joinCall() async {
-    currentSession = await backend.join();
-    currentSession?.onStateChanged.listen(onStateChanged);
-    return currentSession;
+    if (currentSession != null && currentSession!.state != VoipState.ended) {
+      throw StateError("This device is already in this voice call.");
+    }
+
+    final callManager = clientManager?.callManager;
+    if (callManager != null && !callManager.reserveCallJoin(this)) {
+      throw StateError("This device is already participating in a voice call.");
+    }
+
+    try {
+      currentSession = await backend.join();
+      currentSession?.onStateChanged.listen(onStateChanged);
+      return currentSession;
+    } finally {
+      callManager?.releaseCallJoin(this);
+    }
   }
 
   @override
