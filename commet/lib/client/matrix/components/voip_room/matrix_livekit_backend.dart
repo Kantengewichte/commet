@@ -100,25 +100,10 @@ class MatrixLivekitBackend {
   }
 
   Future<VoipSession?> join() async {
-    // MSC3401 memberships are device-scoped, but Commet deliberately allows
-    // only one membership for this Matrix account in a given call. This keeps
-    // one account from appearing as multiple participants when joining from
-    // multiple devices.
-    final ownUserId = room.matrixRoom.client.userID;
-    final memberships = room.matrixRoom.states[
-      MatrixVoipRoomComponent.callMemberStateEvent
-    ];
-    final alreadyJoinedFromAnotherDevice = memberships?.entries.any((entry) {
-      return entry.value.senderId == ownUserId &&
-          entry.value.content.isNotEmpty;
-    }) ?? false;
-
-    if (alreadyJoinedFromAnotherDevice) {
-      throw StateError(
-        "This account is already participating in this voice call on another device.",
-      );
-    }
-
+    // A deliberate join on this account replaces its previous device
+    // membership in this room. The old device observes the empty state event
+    // and tears down its LiveKit session. Simultaneous new joins are still
+    // arbitrated by oldest_membership on the clients.
     WebrtcDefaultDevices.selectOutputDevice();
 
     final fociUrl = await getFociUrl();
@@ -189,6 +174,25 @@ class MatrixLivekitBackend {
     await lkRoom.prepareConnection(sfuUrl, jwt);
     final stateKey =
         "_${room.client.self!.identifier}_${room.matrixRoom.client.deviceID!}_m.call";
+
+    final ownUserId = room.matrixRoom.client.userID;
+    final existingMemberships = room.matrixRoom.states[
+      MatrixVoipRoomComponent.callMemberStateEvent
+    ];
+    if (ownUserId != null && existingMemberships != null) {
+      for (final entry in existingMemberships.entries) {
+        if (entry.value.senderId == ownUserId &&
+            entry.key != stateKey &&
+            entry.value.content.isNotEmpty) {
+          await room.matrixRoom.client.setRoomStateWithKey(
+            room.matrixRoom.id,
+            MatrixVoipRoomComponent.callMemberStateEvent,
+            entry.key,
+            {},
+          );
+        }
+      }
+    }
 
     await room.matrixRoom.client.setRoomStateWithKey(
       room.matrixRoom.id,
