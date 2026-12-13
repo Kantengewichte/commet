@@ -195,15 +195,6 @@ class MatrixVoipComponent
 
   @override
   Future<void> handleNewCall(mx.CallSession session) async {
-    // A call invite is a room event, so the caller's other logged-in
-    // devices can receive it too. Do not treat our own invite as an
-    // incoming call on those devices.
-    if (session.direction == mx.CallDirection.kIncoming &&
-        session.remoteUserId == client.getMatrixClient().userID) {
-      Log.i("Ignoring incoming call invite sent by another device of this account");
-      return;
-    }
-
     _onSessionStarted.add(MatrixVoipSession(session, client));
   }
 
