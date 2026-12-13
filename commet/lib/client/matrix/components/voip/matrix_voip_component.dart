@@ -198,14 +198,12 @@ class MatrixVoipComponent
   @override
   Future<void> handleNewCall(mx.CallSession session) async {
     final callManager = clientManager?.callManager;
-    final isOutgoing =
-        session.state == mx.CallState.kInviteSent ||
-        session.state == mx.CallState.kCreateOffer;
-    final reservation = isOutgoing ? _outgoingCallReservation : Object();
+    final isIncoming = session.state == mx.CallState.kRinging;
+    final reservation = isIncoming ? Object() : _outgoingCallReservation;
 
-    if (callManager != null &&
-        (reservation == null || !isOutgoing) &&
-        !callManager.reserveCallJoin(reservation ?? Object())) {
+    if (isIncoming &&
+        callManager != null &&
+        !callManager.reserveCallJoin(reservation!)) {
       Log.i("Rejecting incoming call because this device is already in a call");
       await session.hangup(reason: mx.CallErrorCode.userHangup);
       return;
