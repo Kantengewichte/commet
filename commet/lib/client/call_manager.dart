@@ -59,6 +59,35 @@ class CallManager {
     return true;
   }
 
+  // Explicitly switching calls is different from a simultaneous join race:
+  // terminate every local session first, then hold the reservation while the
+  // requested call is being established.
+  Future<bool> reserveCallJoinReplacing(
+    Object owner, {
+    VoipSession? keep,
+  }) async {
+    if (_pendingCallJoin != null) return false;
+    _pendingCallJoin = owner;
+    try {
+      final previousSessions = currentSessions
+          .where((session) =>
+              !identical(session, keep) && session.state != VoipState.ended)
+          .toList();
+      await Future.wait(previousSessions.map((session) async {
+        try {
+          await session.hangUpCall();
+        } catch (error, stackTrace) {
+          Log.onError(error, stackTrace, content: "Failed to leave previous call");
+          rethrow;
+        }
+      }));
+      return true;
+    } catch (_) {
+      releaseCallJoin(owner);
+      rethrow;
+    }
+  }
+
   void releaseCallJoin(Object owner) {
     if (identical(_pendingCallJoin, owner)) {
       _pendingCallJoin = null;
