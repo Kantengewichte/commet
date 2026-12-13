@@ -38,14 +38,45 @@ class MatrixVoipRoomComponent
 
   @override
   onSync(JoinedRoomUpdate update) {
-    if (update.timeline?.events == null) {
-      return;
-    }
-
-    for (var event in update.timeline!.events!) {
+    for (var event in update.timeline?.events ?? <Event>[]) {
       if (event.type == callMemberStateEvent) {
         _onParticipantsChanged.add(());
       }
+    }
+
+    _enforceSingleAccountMembership();
+  }
+
+  void _enforceSingleAccountMembership() {
+    final session = currentSession;
+    if (session == null || session.state == VoipState.ended) return;
+
+    final userId = client.self?.identifier;
+    final deviceId = room.matrixRoom.client.deviceID;
+    if (userId == null || deviceId == null) return;
+
+    final state = room.matrixRoom.states[callMemberStateEvent];
+    if (state == null) return;
+
+    final ownStateKey = "_${userId}_${deviceId}_m.call";
+    final memberships = state.entries
+        .where(
+          (entry) =>
+              entry.value.senderId == userId &&
+              entry.value.content.isNotEmpty,
+        )
+        .toList()
+      ..sort((a, b) {
+        final timestamp = a.value.originServerTs.compareTo(
+          b.value.originServerTs,
+        );
+        return timestamp != 0 ? timestamp : a.key.compareTo(b.key);
+      });
+
+    // Concurrent joins from two devices can both pass the preflight check.
+    // Keep the oldest membership deterministically and leave the later one.
+    if (memberships.length > 1 && memberships.first.key != ownStateKey) {
+      unawaited(session.hangUpCall());
     }
   }
 
@@ -90,6 +121,7 @@ class MatrixVoipRoomComponent
     try {
       currentSession = await backend.join();
       currentSession?.onStateChanged.listen(onStateChanged);
+      _enforceSingleAccountMembership();
       return currentSession;
     } finally {
       callManager?.releaseCallJoin(this);
