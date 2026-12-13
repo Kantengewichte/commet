@@ -51,7 +51,6 @@ class CallManager {
       currentSessions.any((session) => session.state != VoipState.ended);
 
   bool reserveCallJoin(Object owner) {
-    if (identical(_pendingCallJoin, owner)) return true;
     if (_pendingCallJoin != null ||
         currentSessions.any((session) => session.state != VoipState.ended)) {
       return false;
