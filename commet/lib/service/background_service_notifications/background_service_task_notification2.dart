@@ -183,7 +183,7 @@ class BackgroundNotificationsManager2 {
     // them out. Read the raw event so background push delivery can handle them.
     final rawEvent = await client.api.getOneRoomEvent(roomId, eventId);
     if (rawEvent.type == "m.call.invite") {
-      final senderId = rawEvent.sender;
+      final senderId = rawEvent.senderId;
       final callId = rawEvent.content["call_id"] as String?;
 
       // Matrix delivers the caller's invite to every session of that account.
