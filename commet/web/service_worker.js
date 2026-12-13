@@ -438,7 +438,43 @@ self.addEventListener("push", (event) => {
     try {
       debugPushEvent("Matrix event received:", matrixEvent.type);
 
-      if (matrixEvent.type === "m.room.message") {
+      if (matrixEvent.type === "m.call.invite") {
+        const credentials = await getMatrixCredentials(databaseId);
+        const senderId = typeof matrixEvent.sender === "string"
+          ? matrixEvent.sender
+          : null;
+
+        // The sender receives the same room event on their other sessions.
+        // Suppress only their own alert; the remote callee still gets notified.
+        if (!senderId || senderId === credentials.userId) {
+          debugPushEvent("Suppressing self-call push notification");
+          return;
+        }
+
+        const callId = matrixEvent.content?.call_id;
+        if (typeof callId !== "string" || !callId) {
+          debugPushEvent("Ignoring call invite without call_id");
+          return;
+        }
+
+        const displayName = await getSenderDisplayName(databaseId, senderId);
+        await self.registration.showNotification("Incoming call · Commet", {
+          body: (displayName || senderId) + " is calling",
+          icon: "/icons/Icon-192.png",
+          badge: "/favicon-32x32.png",
+          tag: eventId,
+          renotify: true,
+          data: {
+            room_id: roomId,
+            event_id: eventId,
+            local_client_id: databaseId,
+            call_id: callId,
+            call: true
+          }
+        });
+        debugPushEvent("Displayed incoming call notification");
+        return;
+      } else if (matrixEvent.type === "m.room.message") {
         isMessage = true;
         body = typeof matrixEvent.content?.body === "string"
           ? stripMatrixReplyFallback(matrixEvent.content.body, matrixEvent)

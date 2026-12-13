@@ -179,6 +179,56 @@ class BackgroundNotificationsManager2 {
     final directMessages = client.getComponent<DirectMessagesComponent>();
     final isDirectMessage = directMessages?.isRoomDirectMessage(room) == true;
 
+    // Call invites are not timeline messages and MatrixBackgroundRoom filters
+    // them out. Read the raw event so background push delivery can handle them.
+    dynamic rawEvent;
+    try {
+      rawEvent = await client.api.getOneRoomEvent(roomId, eventId);
+    } catch (error, stackTrace) {
+      // Continue through the normal message-event retry path if this lookup
+      // fails; a transient raw-event failure must not break chat notifications.
+      Log.w("Could not inspect pushed event for a call invite: $error");
+      Log.onError(error, stackTrace);
+    }
+
+    if (rawEvent?.type == "m.call.invite") {
+      final senderId = rawEvent.senderId;
+      final callId = rawEvent.content["call_id"] as String?;
+
+      // Matrix delivers the caller's invite to every session of that account.
+      // Do not alert the caller's other devices.
+      if (senderId == client.userId) {
+        Log.i("Suppressing self-call push notification for $eventId");
+        return;
+      }
+
+      if (callId == null || callId.isEmpty) {
+        Log.w("Ignoring call invite without call_id: $eventId");
+        return;
+      }
+
+      final member = await room.fetchMember(senderId);
+      await NotificationManager.notify(
+        CallNotificationContent(
+          title: "Incoming call",
+          content: "${member.displayName} is calling",
+          roomId: roomId,
+          roomName: room.displayName,
+          senderName: member.displayName,
+          senderId: senderId,
+          senderImage: member.avatar,
+          senderImageId: member.avatarId,
+          roomImage: room.avatar,
+          roomImageId: room.avatarId,
+          callId: callId,
+          clientId: client.identifier,
+          isDirectMessage: isDirectMessage,
+          room: room,
+        ),
+      );
+      return;
+    }
+
     TimelineEvent? event;
     Object? exception;
     for (int i = 0; i < 5; i++) {

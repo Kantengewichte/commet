@@ -326,7 +326,9 @@ class AndroidNotifier implements Notifier {
 
   Future<void> displayCallNotification(CallNotificationContent content) async {
     var client = clientManager?.getClient(content.clientId);
-    var room = client?.getRoom(content.roomId);
+    // Background notifications carry a MatrixBackgroundRoom directly because
+    // the background client is not registered in the foreground ClientManager.
+    var room = content.room ?? client?.getRoom(content.roomId);
 
     if (room == null) {
       return;
