@@ -114,7 +114,8 @@ class MatrixVoipRoomComponent
     }
 
     final callManager = clientManager?.callManager;
-    if (callManager != null && !callManager.reserveCallJoin(this)) {
+    final reservation = Object();
+    if (callManager != null && !callManager.reserveCallJoin(reservation)) {
       throw StateError("This device is already participating in a voice call.");
     }
 
@@ -124,7 +125,7 @@ class MatrixVoipRoomComponent
       _enforceSingleAccountMembership();
       return currentSession;
     } finally {
-      callManager?.releaseCallJoin(this);
+      callManager?.releaseCallJoin(reservation);
     }
   }
 
