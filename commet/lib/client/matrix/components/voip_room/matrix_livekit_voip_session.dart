@@ -25,6 +25,8 @@ class MatrixLivekitVoipSession implements VoipSession {
   lk.Room livekitRoom;
   Timer? heartbeatTimer;
   String? heartbeatDelayId;
+  bool _isEnding = false;
+  Future<void>? _hangUpFuture;
 
   MatrixLivekitEncryptionKeyProvider? keyProvider;
 
@@ -56,7 +58,7 @@ class MatrixLivekitVoipSession implements VoipSession {
     listener.emitter.listen((e) => Log.i("Stream event: $e"));
     keyProvider?.init(livekitRoom.localParticipant!.identity, livekitRoom);
 
-    startHeartbeat();
+    unawaited(startHeartbeat());
   }
 
   StreamController _stateChanged = StreamController.broadcast();
@@ -93,6 +95,12 @@ class MatrixLivekitVoipSession implements VoipSession {
   }
 
   void _addStream(lk.TrackPublication track, String userId) {
+    // LiveKit can report the same publication through initial state and
+    // subsequent track events. A publication SID identifies one stream.
+    if (streams.any((stream) => stream.streamId == track.sid)) {
+      return;
+    }
+
     var stream = MatrixLivekitVoipStream(track, userId);
     if (_isDeafened && stream.direction == VoipStreamDirection.incoming) {
       stream.setDeafened(true);
@@ -243,22 +251,41 @@ class MatrixLivekitVoipSession implements VoipSession {
   }
 
   @override
-  Future<void> hangUpCall() async {
+  Future<void> hangUpCall() {
+    // Several UI and connection callbacks can request hang-up at once. Share
+    // one cleanup operation so Matrix/LiveKit teardown only runs once.
+    return _hangUpFuture ??= _hangUpCall();
+  }
+
+  Future<void> _hangUpCall() async {
     Log.i("Hanging up call");
+    _isEnding = true;
 
     keyProvider?.dispose();
 
+    // A failed remote cleanup must never leave the local session stuck in an
+    // active state. Run each operation independently and always finish locally.
     await Future.wait([
-      clearRoomCallState(),
-      disconnectCall(),
-      stopHeartbeat(),
+      _runCleanup("clear call membership", clearRoomCallState),
+      _runCleanup("disconnect LiveKit", disconnectCall),
+      _runCleanup("stop call heartbeat", stopHeartbeat),
     ]);
 
     state = VoipState.ended;
     _stateChanged.add(());
     _onConnectionChanged.add(state);
-
     clientManager?.callManager.onSessionEnded(this);
+  }
+
+  Future<void> _runCleanup(
+    String operation,
+    Future<void> Function() cleanup,
+  ) async {
+    try {
+      await cleanup();
+    } catch (error, stackTrace) {
+      Log.onError(error, stackTrace, content: "Failed to $operation");
+    }
   }
 
   @override
@@ -532,23 +559,32 @@ class MatrixLivekitVoipSession implements VoipSession {
     heartbeatTimer?.cancel();
     heartbeatTimer = null;
 
-    if (heartbeatDelayId == null) {
+    final delayId = heartbeatDelayId;
+    heartbeatDelayId = null;
+    if (delayId == null) {
       return;
     }
 
-    await room.matrixRoom.client.request(
-      RequestType.POST,
-      "/client/unstable/org.matrix.msc4140/delayed_events/${Uri.encodeComponent(heartbeatDelayId!)}",
-      contentType: "application/json",
-      data: jsonEncode({"action": "cancel"}),
-    );
-
-    heartbeatDelayId = null;
-    Log.i("Stopped heartbeat");
+    try {
+      await room.matrixRoom.client.request(
+        RequestType.POST,
+        "/client/unstable/org.matrix.msc4140/delayed_events/${Uri.encodeComponent(delayId)}",
+        contentType: "application/json",
+        data: jsonEncode({"action": "cancel"}),
+      );
+      Log.i("Stopped heartbeat");
+    } catch (error, stackTrace) {
+      // A homeserver may already have expired/removed the delayed event. That
+      // is an expected teardown race, not a reason to abort leaving the call.
+      Log.onError(error, stackTrace, content: "Failed to cancel call heartbeat");
+    }
   }
 
   Future<void> startHeartbeat() async {
+    if (_isEnding) return;
+
     final capabilities = await room.matrixRoom.client.getVersions();
+    if (_isEnding) return;
     Log.d("${capabilities}");
     if (capabilities.unstableFeatures?["org.matrix.msc4140"] != true) {
       Log.e("Homeserver does not support delayed events");
@@ -571,19 +607,42 @@ class MatrixLivekitVoipSession implements VoipSession {
     );
 
     final delayId = result["delay_id"] as String;
+
+    // Hang-up may have started while the initial delayed event request was in
+    // flight. Do not resurrect a heartbeat after the session is ending.
+    if (_isEnding) {
+      try {
+        await room.matrixRoom.client.request(
+          RequestType.POST,
+          "/client/unstable/org.matrix.msc4140/delayed_events/${Uri.encodeComponent(delayId)}",
+          contentType: "application/json",
+          data: jsonEncode({"action": "cancel"}),
+        );
+      } catch (error, stackTrace) {
+        Log.onError(error, stackTrace, content: "Failed to cancel late call heartbeat");
+      }
+      return;
+    }
+
     heartbeatDelayId = delayId;
 
     heartbeatTimer = Timer.periodic(timerLength - Duration(seconds: 5), (
       timer,
     ) async {
-      print("Sending heartbeat");
-      final result = await room.matrixRoom.client.request(
-        RequestType.POST,
-        "/client/unstable/org.matrix.msc4140/delayed_events/${Uri.encodeComponent(delayId)}",
-        contentType: "application/json",
-        data: jsonEncode({"action": "restart"}),
-      );
-      print(result);
+      if (_isEnding || heartbeatDelayId != delayId) {
+        timer.cancel();
+        return;
+      }
+      try {
+        await room.matrixRoom.client.request(
+          RequestType.POST,
+          "/client/unstable/org.matrix.msc4140/delayed_events/${Uri.encodeComponent(delayId)}",
+          contentType: "application/json",
+          data: jsonEncode({"action": "restart"}),
+        );
+      } catch (error, stackTrace) {
+        Log.onError(error, stackTrace, content: "Failed to refresh call heartbeat");
+      }
     });
   }
 
