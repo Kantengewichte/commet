@@ -11,6 +11,7 @@ import 'package:commet/client/components/voip/voip_stream.dart';
 import 'package:commet/client/components/widgets/widget_component.dart';
 import 'package:commet/client/stale_info.dart';
 import 'package:commet/config/platform_utils.dart';
+import 'package:commet/debug/log.dart';
 import 'package:commet/main.dart';
 import 'package:commet/utils/notifying_list.dart';
 import 'package:commet/utils/overlay.dart';
