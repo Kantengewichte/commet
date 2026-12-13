@@ -197,24 +197,13 @@ class MatrixVoipComponent
 
   @override
   Future<void> handleNewCall(mx.CallSession session) async {
-    final callManager = clientManager?.callManager;
-    final isIncoming = session.state == mx.CallState.kRinging;
-    final reservation = isIncoming ? Object() : _outgoingCallReservation;
-
-    if (isIncoming &&
-        callManager != null &&
-        !callManager.reserveCallJoin(reservation!)) {
-      Log.i("Rejecting incoming call because this device is already in a call");
-      await session.hangup(reason: mx.CallErrorCode.userHangup);
-      return;
-    }
-
+    // Incoming calls must remain visible while another call is active.
+    // The existing session is replaced only if the user accepts this invite.
+    final reservation = _outgoingCallReservation;
     _onSessionStarted.add(MatrixVoipSession(session, client));
-    // Stream delivery adds the session to CallManager.currentSessions before
-    // this microtask releases the pending reservation.
     if (reservation != null) {
       scheduleMicrotask(() {
-        callManager?.releaseCallJoin(reservation);
+        clientManager?.callManager.releaseCallJoin(reservation);
         if (identical(_outgoingCallReservation, reservation)) {
           _outgoingCallReservation = null;
         }
@@ -232,8 +221,9 @@ class MatrixVoipComponent
   Future<void> startCall(String roomId, CallType type, {String? userId}) async {
     final callManager = clientManager?.callManager;
     final reservation = Object();
-    if (callManager != null && !callManager.reserveCallJoin(reservation)) {
-      throw StateError("This device is already participating in a voice call.");
+    if (callManager != null &&
+        !await callManager.reserveCallJoinReplacing(reservation)) {
+      throw StateError("Another call switch is already in progress.");
     }
     _outgoingCallReservation = reservation;
 
