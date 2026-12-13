@@ -142,12 +142,12 @@ class CallForegroundService : Service() {
             (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
         }
 
-        val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val notificationBuilder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(this, channelId)
         } else {
-            @Suppress("DEPRECATION")
             Notification.Builder(this)
         }
+        val notification = notificationBuilder
             .setSmallIcon(applicationInfo.icon)
             .setContentTitle("Commet call active")
             .setContentText("Keeping your voice call connected")
