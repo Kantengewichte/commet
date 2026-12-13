@@ -27,6 +27,10 @@ class MatrixLivekitVoipSession implements VoipSession {
   String? heartbeatDelayId;
   bool _isEnding = false;
   Future<void>? _hangUpFuture;
+  bool _holdsAndroidBackgroundExecution = false;
+
+  static int _activeAndroidBackgroundSessions = 0;
+  static Future<bool>? _androidBackgroundInitialization;
 
   MatrixLivekitEncryptionKeyProvider? keyProvider;
 
@@ -59,6 +63,9 @@ class MatrixLivekitVoipSession implements VoipSession {
     keyProvider?.init(livekitRoom.localParticipant!.identity, livekitRoom);
 
     unawaited(startHeartbeat());
+    if (PlatformUtils.isAndroid) {
+      unawaited(_enableAndroidBackgroundExecution());
+    }
   }
 
   StreamController _stateChanged = StreamController.broadcast();
@@ -275,6 +282,53 @@ class MatrixLivekitVoipSession implements VoipSession {
     _stateChanged.add(());
     _onConnectionChanged.add(state);
     clientManager?.callManager.onSessionEnded(this);
+    await _releaseAndroidBackgroundExecution();
+  }
+
+  Future<void> _enableAndroidBackgroundExecution() async {
+    if (_isEnding || _holdsAndroidBackgroundExecution) return;
+
+    try {
+      _androidBackgroundInitialization ??= FlutterBackground.initialize(
+        androidConfig: const FlutterBackgroundAndroidConfig(
+          notificationTitle: "Commet call active",
+          notificationText: "Keeping your voice call connected",
+          notificationImportance: AndroidNotificationImportance.normal,
+          shouldRequestBatteryOptimizationsOff: false,
+        ),
+      );
+
+      final initialized = await _androidBackgroundInitialization!;
+      if (!initialized || _isEnding) return;
+
+      _activeAndroidBackgroundSessions++;
+      _holdsAndroidBackgroundExecution = true;
+      if (!FlutterBackground.isBackgroundExecutionEnabled) {
+        final enabled = await FlutterBackground.enableBackgroundExecution();
+        if (!enabled) {
+          Log.e("Could not enable Android background execution for call");
+        }
+      }
+    } catch (error, stackTrace) {
+      Log.onError(error, stackTrace, content: "Failed to enable Android call background execution");
+    }
+  }
+
+  Future<void> _releaseAndroidBackgroundExecution() async {
+    if (!_holdsAndroidBackgroundExecution) return;
+
+    _holdsAndroidBackgroundExecution = false;
+    _activeAndroidBackgroundSessions = max(0, _activeAndroidBackgroundSessions - 1);
+    if (_activeAndroidBackgroundSessions != 0 ||
+        !FlutterBackground.isBackgroundExecutionEnabled) {
+      return;
+    }
+
+    try {
+      await FlutterBackground.disableBackgroundExecution();
+    } catch (error, stackTrace) {
+      Log.onError(error, stackTrace, content: "Failed to disable Android call background execution");
+    }
   }
 
   Future<void> _runCleanup(
