@@ -181,8 +181,17 @@ class BackgroundNotificationsManager2 {
 
     // Call invites are not timeline messages and MatrixBackgroundRoom filters
     // them out. Read the raw event so background push delivery can handle them.
-    final rawEvent = await client.api.getOneRoomEvent(roomId, eventId);
-    if (rawEvent.type == "m.call.invite") {
+    dynamic rawEvent;
+    try {
+      rawEvent = await client.api.getOneRoomEvent(roomId, eventId);
+    } catch (error, stackTrace) {
+      // Continue through the normal message-event retry path if this lookup
+      // fails; a transient raw-event failure must not break chat notifications.
+      Log.w("Could not inspect pushed event for a call invite: $error");
+      Log.onError(error, stackTrace);
+    }
+
+    if (rawEvent?.type == "m.call.invite") {
       final senderId = rawEvent.senderId;
       final callId = rawEvent.content["call_id"] as String?;
 
