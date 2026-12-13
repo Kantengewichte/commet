@@ -39,6 +39,8 @@ class MatrixVoipComponent
   @override
   Stream<VoipSession> get onSessionEnded => _onSessionEnded.stream;
 
+  Object? _outgoingCallReservation;
+
   @override
   bool get canHandleNewCall => true;
 
@@ -196,7 +198,14 @@ class MatrixVoipComponent
   @override
   Future<void> handleNewCall(mx.CallSession session) async {
     final callManager = clientManager?.callManager;
-    if (callManager != null && !callManager.reserveCallJoin(this)) {
+    final isOutgoing =
+        session.state == mx.CallState.kInviteSent ||
+        session.state == mx.CallState.kCreateOffer;
+    final reservation = isOutgoing ? _outgoingCallReservation : Object();
+
+    if (callManager != null &&
+        (reservation == null || !isOutgoing) &&
+        !callManager.reserveCallJoin(reservation ?? Object())) {
       Log.i("Rejecting incoming call because this device is already in a call");
       await session.hangup(reason: mx.CallErrorCode.userHangup);
       return;
@@ -205,7 +214,14 @@ class MatrixVoipComponent
     _onSessionStarted.add(MatrixVoipSession(session, client));
     // Stream delivery adds the session to CallManager.currentSessions before
     // this microtask releases the pending reservation.
-    scheduleMicrotask(() => callManager?.releaseCallJoin(this));
+    if (reservation != null) {
+      scheduleMicrotask(() {
+        callManager?.releaseCallJoin(reservation);
+        if (identical(_outgoingCallReservation, reservation)) {
+          _outgoingCallReservation = null;
+        }
+      });
+    }
   }
 
   @override
@@ -217,9 +233,11 @@ class MatrixVoipComponent
   @override
   Future<void> startCall(String roomId, CallType type, {String? userId}) async {
     final callManager = clientManager?.callManager;
-    if (callManager != null && !callManager.reserveCallJoin(this)) {
+    final reservation = Object();
+    if (callManager != null && !callManager.reserveCallJoin(reservation)) {
       throw StateError("This device is already participating in a voice call.");
     }
+    _outgoingCallReservation = reservation;
 
     try {
       WebrtcDefaultDevices.selectOutputDevice();
@@ -232,7 +250,10 @@ class MatrixVoipComponent
       var room = client.getMatrixClient().getRoomById(roomId);
       await voip.inviteToCall(room!, callType, userId: userId);
     } catch (_) {
-      callManager?.releaseCallJoin(this);
+      callManager?.releaseCallJoin(reservation);
+      if (identical(_outgoingCallReservation, reservation)) {
+        _outgoingCallReservation = null;
+      }
       rethrow;
     }
   }
