@@ -39,6 +39,8 @@ class MatrixVoipComponent
   @override
   Stream<VoipSession> get onSessionEnded => _onSessionEnded.stream;
 
+  Object? _outgoingCallReservation;
+
   @override
   bool get canHandleNewCall => true;
 
@@ -195,7 +197,18 @@ class MatrixVoipComponent
 
   @override
   Future<void> handleNewCall(mx.CallSession session) async {
+    // Incoming calls must remain visible while another call is active.
+    // The existing session is replaced only if the user accepts this invite.
+    final reservation = _outgoingCallReservation;
     _onSessionStarted.add(MatrixVoipSession(session, client));
+    if (reservation != null) {
+      scheduleMicrotask(() {
+        clientManager?.callManager.releaseCallJoin(reservation);
+        if (identical(_outgoingCallReservation, reservation)) {
+          _outgoingCallReservation = null;
+        }
+      });
+    }
   }
 
   @override
@@ -205,16 +218,32 @@ class MatrixVoipComponent
   Future<void> stopRingtone() async {}
 
   @override
-  Future<void> startCall(String roomId, CallType type, {String? userId}) {
-    WebrtcDefaultDevices.selectOutputDevice();
+  Future<void> startCall(String roomId, CallType type, {String? userId}) async {
+    final callManager = clientManager?.callManager;
+    final reservation = Object();
+    if (callManager != null &&
+        !await callManager.reserveCallJoinReplacing(reservation)) {
+      throw StateError("Another call switch is already in progress.");
+    }
+    _outgoingCallReservation = reservation;
 
-    var callType = switch (type) {
-      CallType.voice => mx.CallType.kVoice,
-      CallType.video => mx.CallType.kVideo,
-    };
+    try {
+      WebrtcDefaultDevices.selectOutputDevice();
 
-    var room = client.getMatrixClient().getRoomById(roomId);
-    return voip.inviteToCall(room!, callType, userId: userId);
+      var callType = switch (type) {
+        CallType.voice => mx.CallType.kVoice,
+        CallType.video => mx.CallType.kVideo,
+      };
+
+      var room = client.getMatrixClient().getRoomById(roomId);
+      await voip.inviteToCall(room!, callType, userId: userId);
+    } catch (_) {
+      callManager?.releaseCallJoin(reservation);
+      if (identical(_outgoingCallReservation, reservation)) {
+        _outgoingCallReservation = null;
+      }
+      rethrow;
+    }
   }
 
   @override

@@ -132,26 +132,36 @@ class MatrixVoipSession implements VoipSession {
     bool withMicrophone = false,
     bool withCamera = false,
   }) async {
-    WebrtcDefaultDevices.selectOutputDevice();
+    final callManager = clientManager?.callManager;
+    final reservation = Object();
+    if (callManager != null &&
+        !await callManager.reserveCallJoinReplacing(reservation, keep: this)) {
+      throw StateError("Another call switch is already in progress.");
+    }
 
-    var defaultStream = await WebrtcDefaultDevices.getDefaultMicrophone();
+    try {
+      WebrtcDefaultDevices.selectOutputDevice();
+      var defaultStream = await WebrtcDefaultDevices.getDefaultMicrophone();
 
-    if (defaultStream != null) {
-      return session.answerWithStreams([
-        matrix.WrappedMediaStream(
-          stream: defaultStream,
-          room: session.room,
-          participant: session.localParticipant!,
-          purpose: matrix.SDPStreamMetadataPurpose.Usermedia,
-          client: session.room.client,
-          audioMuted: false,
-          videoMuted: true,
-          isGroupCall: false,
-          voip: session.voip,
-        ),
-      ]);
-    } else {
-      return session.answer();
+      if (defaultStream != null) {
+        await session.answerWithStreams([
+          matrix.WrappedMediaStream(
+            stream: defaultStream,
+            room: session.room,
+            participant: session.localParticipant!,
+            purpose: matrix.SDPStreamMetadataPurpose.Usermedia,
+            client: session.room.client,
+            audioMuted: false,
+            videoMuted: true,
+            isGroupCall: false,
+            voip: session.voip,
+          ),
+        ]);
+      } else {
+        await session.answer();
+      }
+    } finally {
+      callManager?.releaseCallJoin(reservation);
     }
   }
 
