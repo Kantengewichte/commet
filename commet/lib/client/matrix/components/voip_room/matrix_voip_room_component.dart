@@ -44,10 +44,10 @@ class MatrixVoipRoomComponent
       }
     }
 
-    _enforceSingleAccountMembership();
+    _enforceSingleAccountMembership(requireOwnMembership: true);
   }
 
-  void _enforceSingleAccountMembership() {
+  void _enforceSingleAccountMembership({bool requireOwnMembership = false}) {
     final session = currentSession;
     if (session == null || session.state == VoipState.ended) return;
 
@@ -65,7 +65,9 @@ class MatrixVoipRoomComponent
     if (ownMembership == null ||
         ownMembership.senderId != userId ||
         ownMembership.content.isEmpty) {
-      unawaited(session.hangUpCall());
+      if (requireOwnMembership) {
+        unawaited(session.hangUpCall());
+      }
       return;
     }
 
