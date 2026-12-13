@@ -195,7 +195,17 @@ class MatrixVoipComponent
 
   @override
   Future<void> handleNewCall(mx.CallSession session) async {
+    final callManager = clientManager?.callManager;
+    if (callManager != null && !callManager.reserveCallJoin(this)) {
+      Log.i("Rejecting incoming call because this device is already in a call");
+      await session.hangup(reason: mx.CallErrorCode.userHangup);
+      return;
+    }
+
     _onSessionStarted.add(MatrixVoipSession(session, client));
+    // Stream delivery adds the session to CallManager.currentSessions before
+    // this microtask releases the pending reservation.
+    scheduleMicrotask(() => callManager?.releaseCallJoin(this));
   }
 
   @override
@@ -205,16 +215,26 @@ class MatrixVoipComponent
   Future<void> stopRingtone() async {}
 
   @override
-  Future<void> startCall(String roomId, CallType type, {String? userId}) {
-    WebrtcDefaultDevices.selectOutputDevice();
+  Future<void> startCall(String roomId, CallType type, {String? userId}) async {
+    final callManager = clientManager?.callManager;
+    if (callManager != null && !callManager.reserveCallJoin(this)) {
+      throw StateError("This device is already participating in a voice call.");
+    }
 
-    var callType = switch (type) {
-      CallType.voice => mx.CallType.kVoice,
-      CallType.video => mx.CallType.kVideo,
-    };
+    try {
+      WebrtcDefaultDevices.selectOutputDevice();
 
-    var room = client.getMatrixClient().getRoomById(roomId);
-    return voip.inviteToCall(room!, callType, userId: userId);
+      var callType = switch (type) {
+        CallType.voice => mx.CallType.kVoice,
+        CallType.video => mx.CallType.kVideo,
+      };
+
+      var room = client.getMatrixClient().getRoomById(roomId);
+      await voip.inviteToCall(room!, callType, userId: userId);
+    } catch (_) {
+      callManager?.releaseCallJoin(this);
+      rethrow;
+    }
   }
 
   @override
