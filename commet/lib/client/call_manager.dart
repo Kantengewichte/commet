@@ -46,7 +46,12 @@ class CallManager {
   // performing network work so two rooms cannot race through joinCall().
   Object? _pendingCallJoin;
 
+  bool get hasActiveOrPendingCall =>
+      _pendingCallJoin != null ||
+      currentSessions.any((session) => session.state != VoipState.ended);
+
   bool reserveCallJoin(Object owner) {
+    if (identical(_pendingCallJoin, owner)) return true;
     if (_pendingCallJoin != null ||
         currentSessions.any((session) => session.state != VoipState.ended)) {
       return false;
