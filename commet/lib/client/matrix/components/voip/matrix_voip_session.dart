@@ -135,10 +135,7 @@ class MatrixVoipSession implements VoipSession {
     final callManager = clientManager?.callManager;
     final reservation = Object();
     if (callManager != null &&
-        !await callManager.reserveCallJoinReplacing(
-          reservation,
-          keep: this,
-        )) {
+        !await callManager.reserveCallJoinReplacing(reservation, keep: this)) {
       throw StateError("Another call switch is already in progress.");
     }
 

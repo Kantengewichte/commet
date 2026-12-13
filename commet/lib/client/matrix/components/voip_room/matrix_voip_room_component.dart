@@ -71,19 +71,20 @@ class MatrixVoipRoomComponent
       return;
     }
 
-    final memberships = state.entries
-        .where(
-          (entry) =>
-              entry.value.senderId == userId &&
-              entry.value.content.isNotEmpty,
-        )
-        .toList()
-      ..sort((a, b) {
-        final timestamp = a.value.originServerTs.compareTo(
-          b.value.originServerTs,
-        );
-        return timestamp != 0 ? timestamp : a.key.compareTo(b.key);
-      });
+    final memberships =
+        state.entries
+            .where(
+              (entry) =>
+                  entry.value.senderId == userId &&
+                  entry.value.content.isNotEmpty,
+            )
+            .toList()
+          ..sort((a, b) {
+            final timestamp = a.value.originServerTs.compareTo(
+              b.value.originServerTs,
+            );
+            return timestamp != 0 ? timestamp : a.key.compareTo(b.key);
+          });
 
     // Concurrent joins from two devices can both pass the preflight check.
     // Keep the oldest membership deterministically and leave the later one.

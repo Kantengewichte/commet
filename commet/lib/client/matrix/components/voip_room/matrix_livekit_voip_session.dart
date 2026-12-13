@@ -302,7 +302,10 @@ class MatrixLivekitVoipSession implements VoipSession {
     if (!_holdsAndroidBackgroundExecution) return;
 
     _holdsAndroidBackgroundExecution = false;
-    _activeAndroidBackgroundSessions = max(0, _activeAndroidBackgroundSessions - 1);
+    _activeAndroidBackgroundSessions = max(
+      0,
+      _activeAndroidBackgroundSessions - 1,
+    );
     await _syncAndroidCallService();
   }
 
@@ -630,7 +633,11 @@ class MatrixLivekitVoipSession implements VoipSession {
     } catch (error, stackTrace) {
       // A homeserver may already have expired/removed the delayed event. That
       // is an expected teardown race, not a reason to abort leaving the call.
-      Log.onError(error, stackTrace, content: "Failed to cancel call heartbeat");
+      Log.onError(
+        error,
+        stackTrace,
+        content: "Failed to cancel call heartbeat",
+      );
     }
   }
 
@@ -673,7 +680,11 @@ class MatrixLivekitVoipSession implements VoipSession {
           data: jsonEncode({"action": "cancel"}),
         );
       } catch (error, stackTrace) {
-        Log.onError(error, stackTrace, content: "Failed to cancel late call heartbeat");
+        Log.onError(
+          error,
+          stackTrace,
+          content: "Failed to cancel late call heartbeat",
+        );
       }
       return;
     }
@@ -695,7 +706,11 @@ class MatrixLivekitVoipSession implements VoipSession {
           data: jsonEncode({"action": "restart"}),
         );
       } catch (error, stackTrace) {
-        Log.onError(error, stackTrace, content: "Failed to refresh call heartbeat");
+        Log.onError(
+          error,
+          stackTrace,
+          content: "Failed to refresh call heartbeat",
+        );
       }
     });
   }

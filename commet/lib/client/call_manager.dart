@@ -71,17 +71,25 @@ class CallManager {
     _pendingCallJoin = owner;
     try {
       final previousSessions = currentSessions
-          .where((session) =>
-              !identical(session, keep) && session.state != VoipState.ended)
+          .where(
+            (session) =>
+                !identical(session, keep) && session.state != VoipState.ended,
+          )
           .toList();
-      await Future.wait(previousSessions.map((session) async {
-        try {
-          await session.hangUpCall();
-        } catch (error, stackTrace) {
-          Log.onError(error, stackTrace, content: "Failed to leave previous call");
-          rethrow;
-        }
-      }));
+      await Future.wait(
+        previousSessions.map((session) async {
+          try {
+            await session.hangUpCall();
+          } catch (error, stackTrace) {
+            Log.onError(
+              error,
+              stackTrace,
+              content: "Failed to leave previous call",
+            );
+            rethrow;
+          }
+        }),
+      );
       return true;
     } catch (_) {
       releaseCallJoin(owner);
