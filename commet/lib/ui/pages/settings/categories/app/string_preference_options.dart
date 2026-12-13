@@ -9,6 +9,7 @@ class StringPreferenceOptionsPicker extends StatefulWidget {
     required this.title,
     this.description,
     this.onChanged,
+    this.optionLabels = const {},
     required this.options,
     super.key,
   });
@@ -19,6 +20,7 @@ class StringPreferenceOptionsPicker extends StatefulWidget {
   final String title;
   final String? description;
   final List<String> options;
+  final Map<String, String> optionLabels;
 
   @override
   State<StringPreferenceOptionsPicker> createState() =>
@@ -50,7 +52,7 @@ class _StringPreferenceOptionsPickerState
               color: ColorScheme.of(context).surfaceContainerLow,
               items: widget.options,
               itemBuilder: (item) {
-                return tiamat.Text(item);
+                return tiamat.Text(widget.optionLabels[item] ?? item);
               },
               onItemSelected: (item) {
                 setState(() {
