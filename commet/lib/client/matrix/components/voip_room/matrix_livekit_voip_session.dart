@@ -15,6 +15,7 @@ import 'package:commet/config/platform_utils.dart';
 import 'package:commet/debug/log.dart';
 import 'package:commet/main.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_background/flutter_background.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:matrix/matrix_api_lite.dart';
@@ -30,7 +31,11 @@ class MatrixLivekitVoipSession implements VoipSession {
   bool _holdsAndroidBackgroundExecution = false;
 
   static int _activeAndroidBackgroundSessions = 0;
-  static Future<bool>? _androidBackgroundInitialization;
+  static bool _androidCallServiceRunning = false;
+  static Future<void> _androidCallServiceQueue = Future<void>.value();
+  static const MethodChannel _androidCallServiceChannel = MethodChannel(
+    "chat.commet.commetapp/utils",
+  );
 
   MatrixLivekitEncryptionKeyProvider? keyProvider;
 
@@ -288,30 +293,9 @@ class MatrixLivekitVoipSession implements VoipSession {
   Future<void> _enableAndroidBackgroundExecution() async {
     if (_isEnding || _holdsAndroidBackgroundExecution) return;
 
-    try {
-      _androidBackgroundInitialization ??= FlutterBackground.initialize(
-        androidConfig: const FlutterBackgroundAndroidConfig(
-          notificationTitle: "Commet call active",
-          notificationText: "Keeping your voice call connected",
-          notificationImportance: AndroidNotificationImportance.normal,
-          shouldRequestBatteryOptimizationsOff: false,
-        ),
-      );
-
-      final initialized = await _androidBackgroundInitialization!;
-      if (!initialized || _isEnding) return;
-
-      _activeAndroidBackgroundSessions++;
-      _holdsAndroidBackgroundExecution = true;
-      if (!FlutterBackground.isBackgroundExecutionEnabled) {
-        final enabled = await FlutterBackground.enableBackgroundExecution();
-        if (!enabled) {
-          Log.e("Could not enable Android background execution for call");
-        }
-      }
-    } catch (error, stackTrace) {
-      Log.onError(error, stackTrace, content: "Failed to enable Android call background execution");
-    }
+    _holdsAndroidBackgroundExecution = true;
+    _activeAndroidBackgroundSessions++;
+    await _syncAndroidCallService();
   }
 
   Future<void> _releaseAndroidBackgroundExecution() async {
@@ -319,16 +303,32 @@ class MatrixLivekitVoipSession implements VoipSession {
 
     _holdsAndroidBackgroundExecution = false;
     _activeAndroidBackgroundSessions = max(0, _activeAndroidBackgroundSessions - 1);
-    if (_activeAndroidBackgroundSessions != 0 ||
-        !FlutterBackground.isBackgroundExecutionEnabled) {
-      return;
-    }
+    await _syncAndroidCallService();
+  }
 
-    try {
-      await FlutterBackground.disableBackgroundExecution();
-    } catch (error, stackTrace) {
-      Log.onError(error, stackTrace, content: "Failed to disable Android call background execution");
-    }
+  static Future<void> _syncAndroidCallService() {
+    // Serialize transitions so a quick hang-up/rejoin cannot stop a service
+    // after a new call has already requested it.
+    _androidCallServiceQueue = _androidCallServiceQueue
+        .then((_) async {
+          final shouldRun = _activeAndroidBackgroundSessions > 0;
+          if (shouldRun == _androidCallServiceRunning) return;
+
+          await _androidCallServiceChannel.invokeMethod<void>(
+            shouldRun
+                ? "startCallForegroundService"
+                : "stopCallForegroundService",
+          );
+          _androidCallServiceRunning = shouldRun;
+        })
+        .catchError((error, stackTrace) {
+          Log.onError(
+            error,
+            stackTrace,
+            content: "Failed to update Android call foreground service",
+          );
+        });
+    return _androidCallServiceQueue;
   }
 
   Future<void> _runCleanup(
