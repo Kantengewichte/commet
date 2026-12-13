@@ -59,6 +59,16 @@ class MatrixVoipRoomComponent
     if (state == null) return;
 
     final ownStateKey = "_${userId}_${deviceId}_m.call";
+    final ownMembership = state[ownStateKey];
+    // Another device may intentionally replace this device's membership.
+    // Once that removal arrives over sync, leave the local LiveKit room.
+    if (ownMembership == null ||
+        ownMembership.senderId != userId ||
+        ownMembership.content.isEmpty) {
+      unawaited(session.hangUpCall());
+      return;
+    }
+
     final memberships = state.entries
         .where(
           (entry) =>
@@ -115,8 +125,9 @@ class MatrixVoipRoomComponent
 
     final callManager = clientManager?.callManager;
     final reservation = Object();
-    if (callManager != null && !callManager.reserveCallJoin(reservation)) {
-      throw StateError("This device is already participating in a voice call.");
+    if (callManager != null &&
+        !await callManager.reserveCallJoinReplacing(reservation)) {
+      throw StateError("Another call switch is already in progress.");
     }
 
     try {
