@@ -180,10 +180,21 @@ class MatrixLivekitBackend {
       MatrixVoipRoomComponent.callMemberStateEvent
     ];
     if (ownUserId != null && existingMemberships != null) {
+      final now = DateTime.now();
+      const simultaneousJoinWindow = Duration(seconds: 5);
       for (final entry in existingMemberships.entries) {
-        if (entry.value.senderId == ownUserId &&
+        final isOtherActiveMembership =
+            entry.value.senderId == ownUserId &&
             entry.key != stateKey &&
-            entry.value.content.isNotEmpty) {
+            entry.value.content.isNotEmpty;
+        final isFreshMembership =
+            now.difference(entry.value.originServerTs) <
+            simultaneousJoinWindow;
+
+        // A fresh membership may belong to a device joining concurrently.
+        // Leave it intact so oldest_membership arbitration decides the race.
+        // Older memberships represent an established call and are replaced.
+        if (isOtherActiveMembership && !isFreshMembership) {
           await room.matrixRoom.client.setRoomStateWithKey(
             room.matrixRoom.id,
             MatrixVoipRoomComponent.callMemberStateEvent,
