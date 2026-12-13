@@ -100,6 +100,25 @@ class MatrixLivekitBackend {
   }
 
   Future<VoipSession?> join() async {
+    // MSC3401 memberships are device-scoped, but Commet deliberately allows
+    // only one membership for this Matrix account in a given call. This keeps
+    // one account from appearing as multiple participants when joining from
+    // multiple devices.
+    final ownUserId = room.matrixRoom.client.userID;
+    final memberships = room.matrixRoom.states[
+      MatrixVoipRoomComponent.callMemberStateEvent
+    ];
+    final alreadyJoinedFromAnotherDevice = memberships?.entries.any((entry) {
+      return entry.value.senderId == ownUserId &&
+          entry.value.content.isNotEmpty;
+    }) ?? false;
+
+    if (alreadyJoinedFromAnotherDevice) {
+      throw StateError(
+        "This account is already participating in this voice call on another device.",
+      );
+    }
+
     WebrtcDefaultDevices.selectOutputDevice();
 
     final fociUrl = await getFociUrl();
