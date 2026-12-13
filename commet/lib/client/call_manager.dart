@@ -87,33 +87,41 @@ class CallManager {
     currentSessions.add(event);
 
     if (event.state == VoipState.incoming) {
-      startRingtone();
+      // Room call invites are visible to every device of the sender.
+      // Keep the session, but don't alert the sender's other devices.
+      final isOwnAccountCall =
+          event.remoteUserId != null &&
+          event.remoteUserId == event.client.self?.identifier;
 
-      var member = room?.getMemberOrFallback(event.remoteUserId!);
+      if (!isOwnAccountCall) {
+        startRingtone();
 
-      NotificationManager.notify(
-        CallNotificationContent(
-          title: notificationTitleIncomingCall(event.roomName),
-          content: notificationContentUserIsCalling(
-            event.remoteUserName ?? event.remoteUserId!,
+        var member = room?.getMemberOrFallback(event.remoteUserId!);
+
+        NotificationManager.notify(
+          CallNotificationContent(
+            title: notificationTitleIncomingCall(event.roomName),
+            content: notificationContentUserIsCalling(
+              event.remoteUserName ?? event.remoteUserId!,
+            ),
+            roomId: event.roomId,
+            roomName: event.roomName,
+            senderName: member?.displayName ?? event.remoteUserId!,
+            roomImage: room?.avatar,
+            callId: event.sessionId,
+            senderId: event.remoteUserId!,
+            senderImage: member?.avatar,
+            senderImageId: member?.avatarId,
+            roomImageId: room?.avatarId,
+            clientId: event.client.identifier,
+            isDirectMessage:
+                event.client
+                    .getComponent<DirectMessagesComponent>()
+                    ?.isRoomDirectMessage(room!) ==
+                true,
           ),
-          roomId: event.roomId,
-          roomName: event.roomName,
-          senderName: member?.displayName ?? event.remoteUserId!,
-          roomImage: room?.avatar,
-          callId: event.sessionId,
-          senderId: event.remoteUserId!,
-          senderImage: member?.avatar,
-          senderImageId: member?.avatarId,
-          roomImageId: room?.avatarId,
-          clientId: event.client.identifier,
-          isDirectMessage:
-              event.client
-                  .getComponent<DirectMessagesComponent>()
-                  ?.isRoomDirectMessage(room!) ==
-              true,
-        ),
-      );
+        );
+      }
     }
 
     if (event.state == VoipState.outgoing) {
