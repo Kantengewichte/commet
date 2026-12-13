@@ -42,6 +42,25 @@ class CallManager {
     growable: true,
   );
 
+  // A device may only establish one call at a time. Reserve the slot before
+  // performing network work so two rooms cannot race through joinCall().
+  Object? _pendingCallJoin;
+
+  bool reserveCallJoin(Object owner) {
+    if (_pendingCallJoin != null ||
+        currentSessions.any((session) => session.state != VoipState.ended)) {
+      return false;
+    }
+    _pendingCallJoin = owner;
+    return true;
+  }
+
+  void releaseCallJoin(Object owner) {
+    if (identical(_pendingCallJoin, owner)) {
+      _pendingCallJoin = null;
+    }
+  }
+
   CallManager(this.clientManager) {
     clientManager.onClientAdded.stream.listen(_onClientAdded);
     clientManager.onClientRemoved.stream.listen(_onClientRemoved);
