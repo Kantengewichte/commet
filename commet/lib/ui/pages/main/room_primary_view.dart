@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:commet/client/components/calendar_room/calendar_room_component.dart';
+import 'package:commet/client/components/direct_messages/direct_message_component.dart';
 import 'package:commet/client/components/photo_album_room/photo_album_room_component.dart';
 import 'package:commet/client/components/voip_room/voip_room_component.dart';
 import 'package:commet/client/room.dart';
@@ -11,7 +14,7 @@ import 'package:commet/ui/organisms/photo_albums/photo_album_view.dart';
 import 'package:commet/ui/organisms/voip_room_view/voip_room_view.dart';
 import 'package:flutter/material.dart';
 
-class RoomPrimaryView extends StatelessWidget {
+class RoomPrimaryView extends StatefulWidget {
   const RoomPrimaryView(
     this.room, {
     super.key,
@@ -21,15 +24,55 @@ class RoomPrimaryView extends StatelessWidget {
   final bool bypassSpecialRoomTypes;
 
   @override
+  State<RoomPrimaryView> createState() => _RoomPrimaryViewState();
+}
+
+class _RoomPrimaryViewState extends State<RoomPrimaryView> {
+  StreamSubscription<void>? _voipSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscribeToVoipChanges();
+  }
+
+  @override
+  void didUpdateWidget(covariant RoomPrimaryView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.room != widget.room) {
+      _voipSubscription?.cancel();
+      _subscribeToVoipChanges();
+    }
+  }
+
+  void _subscribeToVoipChanges() {
+    final voip = widget.room.getComponent<VoipRoomComponent>();
+    _voipSubscription = voip?.onParticipantsChanged.listen((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _voipSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (!bypassSpecialRoomTypes) {
-      var photos = room.getComponent<PhotoAlbumRoom>();
-      var voip = room.getComponent<VoipRoomComponent>();
-      var calendar = room.getComponent<CalendarRoom>();
+    final room = widget.room;
+    final key = ValueKey("room-primary-view-${room.localId}");
+    final directMessages = room.client.getComponent<DirectMessagesComponent>();
+    final isDirectMessage = directMessages?.isRoomDirectMessage(room) == true;
+    final voip = room.getComponent<VoipRoomComponent>();
 
-      var key = ValueKey("room-primary-view-${room.localId}");
+    if (!widget.bypassSpecialRoomTypes) {
+      final photos = room.getComponent<PhotoAlbumRoom>();
+      final calendar = room.getComponent<CalendarRoom>();
 
-      if (voip != null) {
+      // Dedicated voice rooms replace the chat. A DM keeps its timeline visible
+      // and only shows the Element Call view while a session is active.
+      if (voip != null && !isDirectMessage) {
         return ScaledSafeArea(
           bottom: true,
           top: false,
@@ -50,6 +93,32 @@ class RoomPrimaryView extends StatelessWidget {
       room.client,
       room.identifier,
     );
+
+    if (isDirectMessage) {
+      final elementCallActive = voip?.currentSession != null;
+      return Column(
+        children: [
+          if (elementCallActive)
+            Expanded(
+              flex: 3,
+              child: ScaledSafeArea(
+                bottom: false,
+                top: false,
+                child: VoipRoomView(voip!, key: key),
+              ),
+            ),
+          Expanded(
+            flex: elementCallActive ? 2 : 1,
+            child: Column(
+              children: [
+                if (call != null) Flexible(child: CallWidget(call)),
+                Flexible(child: Chat(room, key: key)),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
 
     return Column(
       children: [

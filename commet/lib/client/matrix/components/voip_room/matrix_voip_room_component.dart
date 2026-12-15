@@ -33,7 +33,8 @@ class MatrixVoipRoomComponent
         "org.matrix.msc3417.call";
   }
 
-  StreamController _onParticipantsChanged = StreamController.broadcast();
+  final StreamController<void> _onParticipantsChanged =
+      StreamController<void>.broadcast();
 
   @override
   onSync(JoinedRoomUpdate update) {
@@ -43,7 +44,7 @@ class MatrixVoipRoomComponent
 
     for (var event in update.timeline!.events!) {
       if (event.type == callMemberStateEvent) {
-        _onParticipantsChanged.add(());
+        _onParticipantsChanged.add(null);
       }
     }
   }
@@ -55,18 +56,16 @@ class MatrixVoipRoomComponent
       return [];
     }
 
-    List<String> participants = List.empty(growable: true);
+    final participants = <String>[];
     for (var pair in state.entries) {
       if (pair.value.content.isEmpty) {
         continue;
       }
 
       final sender = pair.value.senderId;
-      if (participants.contains(sender)) {
-        continue;
+      if (!participants.contains(sender)) {
+        participants.add(sender);
       }
-
-      participants.add(sender);
     }
 
     return participants;
@@ -79,6 +78,7 @@ class MatrixVoipRoomComponent
   Future<VoipSession?> joinCall() async {
     currentSession = await backend.join();
     currentSession?.onStateChanged.listen(onStateChanged);
+    _onParticipantsChanged.add(null);
     return currentSession;
   }
 
@@ -94,6 +94,7 @@ class MatrixVoipRoomComponent
 
     if (state == VoipState.ended) {
       currentSession = null;
+      _onParticipantsChanged.add(null);
     }
   }
 
@@ -109,7 +110,7 @@ class MatrixVoipRoomComponent
       return;
     }
 
-    var futures = [
+    final futures = [
       for (var entry in state.entries)
         if (entry.value.senderId == client.matrixClient.userID)
           client.matrixClient.setRoomStateWithKey(
