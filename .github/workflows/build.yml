@@ -58,7 +58,7 @@ jobs:
         run: choco install unzip --no-progress -y
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -281,7 +281,7 @@ jobs:
           allow-unsafe-pr-checkout: true
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -367,7 +367,7 @@ jobs:
           allow-unsafe-pr-checkout: true
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -528,7 +528,7 @@ jobs:
           allow-unsafe-pr-checkout: true
 
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
