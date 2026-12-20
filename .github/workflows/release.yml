@@ -36,7 +36,7 @@ jobs:
         run: choco install unzip --no-progress -y
         
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -259,7 +259,7 @@ jobs:
           fetch-depth: 0
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -365,7 +365,7 @@ jobs:
           fetch-depth: 0
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -475,7 +475,7 @@ jobs:
           submodules: 'true'
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -684,7 +684,7 @@ jobs:
           submodules: 'true'
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
@@ -747,7 +747,7 @@ jobs:
           submodules: 'true'
         
       - name: Setup Flutter 
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version: '3.47.9'
           channel: 'stable'
