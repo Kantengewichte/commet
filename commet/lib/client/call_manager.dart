@@ -11,6 +11,7 @@ import 'package:commet/client/components/voip/voip_stream.dart';
 import 'package:commet/client/components/widgets/widget_component.dart';
 import 'package:commet/client/stale_info.dart';
 import 'package:commet/config/platform_utils.dart';
+import 'package:commet/debug/log.dart';
 import 'package:commet/main.dart';
 import 'package:commet/utils/notifying_list.dart';
 import 'package:commet/utils/overlay.dart';
@@ -41,6 +42,66 @@ class CallManager {
   NotifyingList<VoipSession> currentSessions = NotifyingList.empty(
     growable: true,
   );
+
+  // A device may only establish one call at a time. Reserve the slot before
+  // performing network work so two rooms cannot race through joinCall().
+  Object? _pendingCallJoin;
+
+  bool get hasActiveOrPendingCall =>
+      _pendingCallJoin != null ||
+      currentSessions.any((session) => session.state != VoipState.ended);
+
+  bool reserveCallJoin(Object owner) {
+    if (_pendingCallJoin != null ||
+        currentSessions.any((session) => session.state != VoipState.ended)) {
+      return false;
+    }
+    _pendingCallJoin = owner;
+    return true;
+  }
+
+  // Explicitly switching calls is different from a simultaneous join race:
+  // terminate every local session first, then hold the reservation while the
+  // requested call is being established.
+  Future<bool> reserveCallJoinReplacing(
+    Object owner, {
+    VoipSession? keep,
+  }) async {
+    if (_pendingCallJoin != null) return false;
+    _pendingCallJoin = owner;
+    try {
+      final previousSessions = currentSessions
+          .where(
+            (session) =>
+                !identical(session, keep) && session.state != VoipState.ended,
+          )
+          .toList();
+      await Future.wait(
+        previousSessions.map((session) async {
+          try {
+            await session.hangUpCall();
+          } catch (error, stackTrace) {
+            Log.onError(
+              error,
+              stackTrace,
+              content: "Failed to leave previous call",
+            );
+            rethrow;
+          }
+        }),
+      );
+      return true;
+    } catch (_) {
+      releaseCallJoin(owner);
+      rethrow;
+    }
+  }
+
+  void releaseCallJoin(Object owner) {
+    if (identical(_pendingCallJoin, owner)) {
+      _pendingCallJoin = null;
+    }
+  }
 
   CallManager(this.clientManager) {
     clientManager.onClientAdded.stream.listen(_onClientAdded);

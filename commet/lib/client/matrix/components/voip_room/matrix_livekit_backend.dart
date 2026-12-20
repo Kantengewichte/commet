@@ -100,6 +100,10 @@ class MatrixLivekitBackend {
   }
 
   Future<VoipSession?> join() async {
+    // A deliberate join on this account replaces its previous device
+    // membership in this room. The old device observes the empty state event
+    // and tears down its LiveKit session. Simultaneous new joins are still
+    // arbitrated by oldest_membership on the clients.
     WebrtcDefaultDevices.selectOutputDevice();
 
     final fociUrl = await getFociUrl();
@@ -170,6 +174,34 @@ class MatrixLivekitBackend {
     await lkRoom.prepareConnection(sfuUrl, jwt);
     final stateKey =
         "_${room.client.self!.identifier}_${room.matrixRoom.client.deviceID!}_m.call";
+
+    final ownUserId = room.matrixRoom.client.userID;
+    final existingMemberships =
+        room.matrixRoom.states[MatrixVoipRoomComponent.callMemberStateEvent];
+    if (ownUserId != null && existingMemberships != null) {
+      final now = DateTime.now();
+      const simultaneousJoinWindow = Duration(seconds: 5);
+      for (final entry in existingMemberships.entries) {
+        final isOtherActiveMembership =
+            entry.value.senderId == ownUserId &&
+            entry.key != stateKey &&
+            entry.value.content.isNotEmpty;
+        final isFreshMembership =
+            now.difference(entry.value.originServerTs) < simultaneousJoinWindow;
+
+        // A fresh membership may belong to a device joining concurrently.
+        // Leave it intact so oldest_membership arbitration decides the race.
+        // Older memberships represent an established call and are replaced.
+        if (isOtherActiveMembership && !isFreshMembership) {
+          await room.matrixRoom.client.setRoomStateWithKey(
+            room.matrixRoom.id,
+            MatrixVoipRoomComponent.callMemberStateEvent,
+            entry.key,
+            {},
+          );
+        }
+      }
+    }
 
     await room.matrixRoom.client.setRoomStateWithKey(
       room.matrixRoom.id,
