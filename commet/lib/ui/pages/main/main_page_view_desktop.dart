@@ -214,9 +214,7 @@ class MainPageViewDesktop extends StatelessWidget {
                 onTap: state.currentRoom?.permissions.canEditAnything == true
                     ? () => state.navigateRoomSettings()
                     : null,
-                menu: RoomQuickAccessMenuViewDesktop(
-                  room: state.currentRoom!,
-                ),
+                menu: RoomQuickAccessMenuViewDesktop(room: state.currentRoom!),
               ),
             ),
           ),
@@ -258,12 +256,12 @@ class MainPageViewDesktop extends StatelessWidget {
                     child: child,
                   );
 
-                /* if (state == SidePanelState.thread ||
+                  /* if (state == SidePanelState.thread ||
                     state == SidePanelState.calendar) {
                   result = Flexible(child: result);
                 } */
 
-                return result;
+                  return result;
                 },
               ),
             ],
