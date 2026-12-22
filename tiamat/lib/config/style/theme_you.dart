@@ -1,7 +1,8 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
+import 'package:tiamat/config/custom_theme/custom_borders.dart';
+import 'package:tiamat/config/custom_theme/custom_foundation.dart';
 import 'package:tiamat/config/style/theme_base.dart';
-import 'package:tiamat/config/style/theme_common.dart';
 import 'package:tiamat/config/style/theme_extensions.dart';
 import 'package:tiamat/config/style/theme_light.dart';
 import 'package:tiamat/config/style/theme_dark.dart';
@@ -32,7 +33,11 @@ class ThemeYou {
       extensions: [
         const ThemeSettings(),
         ExtraColors.fromScheme(scheme),
-        FoundationSettings(color: scheme.surfaceDim),
+         CustomThemeBorders({
+        "tile": CustomBorders(outerPadding: EdgeInsets.all(2), borderRadius: 4)
+      }),
+        FoundationSettings(
+            settings: CustomFoundation(color: scheme.surfaceDim)),
       ],
     );
   }
@@ -46,7 +51,8 @@ class ThemeYou {
       extensions: [
         const ThemeSettings(),
         ExtraColors.fromScheme(scheme),
-        FoundationSettings(color: scheme.surfaceDim),
+        FoundationSettings(
+            settings: CustomFoundation(color: scheme.surfaceDim)),
       ],
     );
   }
