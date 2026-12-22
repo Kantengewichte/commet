@@ -195,76 +195,75 @@ class MainPageViewDesktop extends StatelessWidget {
   Widget roomChatView() {
     return Column(
       key: ValueKey("room-chat-view-${state.currentRoom!.localId}"),
-      child: Column(
-        children: [
-          Tile.low(
-            caulkPadBottom: true,
-            caulkPadLeft: true,
-            caulkPadTop: true,
-            caulkClipTopLeft: true,
-            caulkClipBottomLeft: true,
-            caulkBorderLeft: true,
-            caulkBorderBottom: true,
-            child: ScaledSafeArea(
-              top: true,
-              bottom: false,
-              child: SizedBox(
-                height: 50,
-                child: RoomHeader(
-                  state.currentRoom!,
-                  onTap: state.currentRoom?.permissions.canEditAnything == true
-                      ? () => state.navigateRoomSettings()
-                      : null,
-                  menu: RoomQuickAccessMenuViewDesktop(
-                    room: state.currentRoom!,
-                  ),
+      children: [
+        Tile.low(
+          caulkPadBottom: true,
+          caulkPadLeft: true,
+          caulkPadTop: true,
+          caulkClipTopLeft: true,
+          caulkClipBottomLeft: true,
+          caulkBorderLeft: true,
+          caulkBorderBottom: true,
+          child: ScaledSafeArea(
+            top: true,
+            bottom: false,
+            child: SizedBox(
+              height: 50,
+              child: RoomHeader(
+                state.currentRoom!,
+                onTap: state.currentRoom?.permissions.canEditAnything == true
+                    ? () => state.navigateRoomSettings()
+                    : null,
+                menu: RoomQuickAccessMenuViewDesktop(
+                  room: state.currentRoom!,
                 ),
               ),
             ),
           ),
-          Expanded(
-            child: Flex(
-              direction: Axis.horizontal,
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                Expanded(
-                  child: Tile(
-                    caulkPadLeft: true,
-                    caulkClipTopLeft: true,
-                    caulkClipTopRight: true,
-                    caulkBorderRight: true,
-                    caulkPadBottom: true,
-                    caulkClipBottomLeft: true,
-                    caulkClipBottomRight: true,
-                    caulkBorderBottom: false,
-                    caulkBorderLeft: true,
-                    child: RoomPrimaryView(
-                      state.currentRoom!,
-                      bypassSpecialRoomTypes: state.showAsTextRoom,
-                    ),
+        ),
+        Expanded(
+          child: Flex(
+            direction: Axis.horizontal,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Expanded(
+                child: Tile(
+                  caulkPadLeft: true,
+                  caulkClipTopLeft: true,
+                  caulkClipTopRight: true,
+                  caulkBorderRight: true,
+                  caulkPadBottom: true,
+                  caulkClipBottomLeft: true,
+                  caulkClipBottomRight: true,
+                  caulkBorderBottom: false,
+                  caulkBorderLeft: true,
+                  child: RoomPrimaryView(
+                    state.currentRoom!,
+                    bypassSpecialRoomTypes: state.showAsTextRoom,
                   ),
                 ),
-                RoomSidePanel(
-                  key: ValueKey(
-                    "room-sidepanel-key-${state.currentRoom!.localId}",
-                  ),
-                  state: state,
-                  builder: (state, child) {
-                    Widget result = Tile.surfaceContainer(
-                      caulkPadLeft: true,
-                      caulkPadBottom: true,
-                      caulkBorderBottom: true,
-                      caulkClipBottomLeft: true,
-                      caulkClipTopLeft: true,
-                      child: child,
-                    );
+              ),
+              RoomSidePanel(
+                key: ValueKey(
+                  "room-sidepanel-key-${state.currentRoom!.localId}",
+                ),
+                state: state,
+                builder: (state, child) {
+                  Widget result = Tile.surfaceContainer(
+                    caulkPadLeft: true,
+                    caulkPadBottom: true,
+                    caulkBorderBottom: true,
+                    caulkClipBottomLeft: true,
+                    caulkClipTopLeft: true,
+                    child: child,
+                  );
 
-                  /* if (state == SidePanelState.thread ||
-                      state == SidePanelState.calendar) {
-                    result = Flexible(child: result);
-                  } */
+                /* if (state == SidePanelState.thread ||
+                    state == SidePanelState.calendar) {
+                  result = Flexible(child: result);
+                } */
 
-                  return result;
+                return result;
                 },
               ),
             ],
