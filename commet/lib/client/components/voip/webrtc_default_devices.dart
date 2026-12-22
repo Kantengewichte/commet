@@ -13,8 +13,8 @@ class WebrtcDefaultDevices {
     var devices = (await getDevices()).where((i) => i.kind == "audioinput");
 
     Map<String, dynamic> constraints = {
-      'echoCancellation': true,
-      'noiseSuppression': true,
+      'echoCancellation': preferences.voipEchoCancellationEnabled,
+      'noiseSuppression': preferences.voipNoiseSuppressionEnabled,
       'autoGainControl': false,
     };
 

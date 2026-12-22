@@ -158,6 +158,18 @@ class _VoipSettingsPage extends State<VoipSettingsPage> {
   String get labelVoipAudioOutput =>
       Intl.message("Audio Output", name: "labelVoipAudioOutput", desc: "");
 
+  String get labelVoipNoiseCancellation => Intl.message(
+    "Microphone noise cancellation",
+    name: "labelVoipNoiseCancellation",
+    desc: "Label for the microphone noise cancellation mode setting",
+  );
+
+  String get labelVoipNoiseCancellationDescription => Intl.message(
+    "Choose whether to suppress background noise and cancel echo from your speakers. Changes apply when the microphone is next initialized.",
+    name: "labelVoipNoiseCancellationDescription",
+    desc: "Description for microphone noise cancellation setting",
+  );
+
   String get labelVoipNoDefaultDevice => Intl.message(
     "No Default Selected",
     name: "labelVoipNoDefaultDevice",
@@ -257,6 +269,17 @@ class _VoipSettingsPage extends State<VoipSettingsPage> {
           mode: tiamat.TileType.surfaceContainerLow,
           child: Column(
             children: [
+              StringPreferenceOptionsPicker(
+                preference: preferences.voipAudioProcessing,
+                title: labelVoipNoiseCancellation,
+                description: labelVoipNoiseCancellationDescription,
+                options: ["off", "noise", "noise_echo"],
+                optionLabels: const {
+                  "off": "Off",
+                  "noise": "Noise cancellation",
+                  "noise_echo": "Noise and echo cancellation",
+                },
+              ),
               DoublePreferenceSlider(
                 preference: preferences.streamAudioBitrate,
                 title: labelVoipAudioBitrateSettings,
